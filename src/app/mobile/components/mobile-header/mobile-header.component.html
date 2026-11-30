@@ -28,16 +28,16 @@
       <span *ngIf="currentTheme === 'light'" class="text-sm">☀️</span>
     </button>
 
-    <!-- Language Selector (Dropdown EN ⌵) -->
+    <!-- Language Selector -->
     <div class="relative">
       <select
         [ngModel]="lang"
         (ngModelChange)="onLangSelect($event)"
-        class="h-8 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-1)] font-mono-tech text-xs font-semibold cursor-pointer focus:outline-none focus:border-[var(--accent)] transition-all shadow-xs"
+        class="h-8 px-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-1)] font-mono-tech text-xs font-semibold cursor-pointer focus:outline-none focus:border-[var(--accent)] transition-all shadow-xs"
       >
-        <option value="ENG">EN ⌵</option>
-        <option value="VI">VN ⌵</option>
-        <option value="ZH">ZH ⌵</option>
+        <option value="ENG">EN</option>
+        <option value="VI">VN</option>
+        <option value="ZH">ZH</option>
       </select>
     </div>
 
@@ -66,20 +66,6 @@
     <span class="text-[var(--accent)]">//</span> QUICK NAVIGATION
   </div>
   <a
-    href="#hero"
-    (click)="closeMenu()"
-    class="block py-2.5 px-3.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-1)] no-underline font-semibold transition-all"
-  >
-    [ TOPOLOGY ]
-  </a>
-  <a
-    href="#story"
-    (click)="closeMenu()"
-    class="block py-2.5 px-3.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-1)] no-underline font-semibold transition-all"
-  >
-    [ MY STORY ]
-  </a>
-  <a
     href="#skills"
     (click)="closeMenu()"
     class="block py-2.5 px-3.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-1)] no-underline font-semibold transition-all"
@@ -94,18 +80,18 @@
     [ ROADMAP ]
   </a>
   <a
-    href="#credentials"
-    (click)="closeMenu()"
-    class="block py-2.5 px-3.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-1)] no-underline font-semibold transition-all"
-  >
-    [ CREDENTIALS ]
-  </a>
-  <a
     href="#experience"
     (click)="closeMenu()"
     class="block py-2.5 px-3.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-1)] no-underline font-semibold transition-all"
   >
     [ EXPERIENCE ]
+  </a>
+  <a
+    href="#credentials"
+    (click)="closeMenu()"
+    class="block py-2.5 px-3.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-1)] no-underline font-semibold transition-all"
+  >
+    [ CREDENTIALS ]
   </a>
   <div class="pt-2 border-t border-[var(--border)] flex flex-col gap-2">
     <a
@@ -113,11 +99,11 @@
       (click)="closeMenu()"
       class="block py-2.5 px-3.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-1)] text-center no-underline font-bold"
     >
-      [ CONTACT TERMINAL ]
+      [ CONTACT ]
     </a>
     <button
       (click)="openResume(); closeMenu()"
-      class="w-full py-2.5 px-3.5 rounded-lg bg-[var(--accent)] text-[#0B0B0B] border border-[var(--accent)] text-center font-bold font-mono-tech text-xs tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer shadow-md"
+      class="w-full py-2.5 px-3.5 rounded-lg bg-[var(--accent)] text-[var(--btn-ink)] border border-[var(--accent)] text-center font-bold font-mono-tech text-xs tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer shadow-md"
     >
       <span>LET'S CONNECT / RESUME</span>
       <span>→</span>

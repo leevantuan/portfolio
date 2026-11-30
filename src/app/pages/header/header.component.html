@@ -1,7 +1,7 @@
 <header class="py-2.5 sm:py-3 w-full">
   <div class="flex items-center justify-between gap-4">
     <!-- Brand Name with Online Beacon -->
-    <a href="#" class="flex items-center gap-2.5 no-underline group">
+    <a href="#" (click)="setActiveSection('')" class="flex items-center gap-2.5 no-underline group shrink-0">
       <span class="relative flex h-2.5 w-2.5">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--accent)]"></span>
@@ -62,7 +62,7 @@
       <!-- Action Button: LET'S CONNECT / RESUME -->
       <button 
         (click)="openResume()"
-        class="h-8 px-3.5 rounded-sm font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent)] text-[#0B0B0B] hover:brightness-105 border border-[var(--accent)] transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+        class="h-8 px-3.5 rounded-sm font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent)] text-[var(--btn-ink)] hover:brightness-105 border border-[var(--accent)] transition-all flex items-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap"
       >
         <span>LET'S CONNECT</span>
         <span>→</span>

@@ -15,55 +15,6 @@
   </div>
 
   <!-- ======================================================== -->
-  <!-- FIXED QUICK TRIGGER: VIEW MY ARCHITECTURE (STICKY OVER SCROLL) -->
-  <!-- ======================================================== -->
-  <aside 
-    class="fixed top-[62px] right-4 sm:right-8 lg:right-12 z-40 flex items-center gap-2.5 bg-[var(--bg)]/90 backdrop-blur-md px-2 py-1 rounded-md border border-[var(--border)] shadow-lg pointer-events-auto"
-    aria-label="Architecture Quick Trigger"
-  >
-    <button 
-      (click)="openArchitectureModal()"
-      class="btn-view-architecture font-mono-tech text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-sm bg-[var(--accent)] text-[#0B0B0B] hover:brightness-110 hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-2 border border-[var(--accent)] shadow-xs"
-      title="Open Interactive Infrastructure Architecture Diagram"
-    >
-      <span class="relative flex h-2 w-2">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0B0B0B] opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#0B0B0B]"></span>
-      </span>
-      <span>&gt; VIEW MY ARCHITECTURE</span>
-    </button>
-    <div class="font-mono-tech text-[11px] text-[var(--text-3)] border border-[var(--border)] px-2.5 py-1.5 rounded-sm bg-[var(--surface)] hidden sm:flex items-center gap-1.5">
-      <span class="text-[var(--accent)] animate-pulse">●</span> 99.99% UPTIME
-    </div>
-  </aside>
-
-  <!-- ======================================================== -->
-  <!-- ACTIVE SCROLLSPY CHAPTER RAIL (FIXED LEFT SIDEBAR)        -->
-  <!-- Đi đến đâu sáng đến đó theo vị trí viewport             -->
-  <!-- ======================================================== -->
-  <aside 
-    class="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-1.5 font-mono-tech text-[11px] select-none pointer-events-auto bg-[var(--surface)]/90 backdrop-blur-md px-2 py-3.5 rounded-md border border-[var(--border)] shadow-xl"
-    aria-label="Chapter Navigator"
-  >
-    <ng-container *ngFor="let ch of chapters; let i = index; let last = last">
-      <button 
-        type="button"
-        (click)="scrollToChapter(ch.id)"
-        [attr.title]="ch.num + ' / ' + ch.title"
-        class="relative px-2 py-1 rounded transition-all duration-200 cursor-pointer flex items-center justify-center font-mono-tech"
-        [ngClass]="activeChapter === ch.id 
-          ? 'bg-[var(--accent)] text-[#0B0B0B] font-extrabold shadow-sm scale-110' 
-          : 'text-[var(--text-3)] hover:text-[var(--text-1)] font-medium'"
-      >
-        <span>{{ ch.num }}</span>
-      </button>
-
-      <!-- Divider line between items -->
-      <span *ngIf="!last" class="w-[1px] h-2.5 bg-[var(--border)] opacity-60"></span>
-    </ng-container>
-  </aside>
-
-  <!-- ======================================================== -->
   <!-- HERO SCREEN (PAGE 1): 100vw x 100vh FULL-BLEED TOPOLOGY  -->
   <!-- Covers background completely with bg-[var(--bg)]         -->
   <!-- ======================================================== -->

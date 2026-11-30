@@ -127,8 +127,8 @@ export const UIResourceENG = {
   },
 
   // Tech Matrix / Skills Component
-  tech_skill: 'Full-Spectrum Technical Matrix (5 Layers)',
-  tech_skill_desc: 'Comprehensive engineering coverage spanning physical hardware, network routing, cloud DevOps, distributed backend architectures, and AI craft.',
+  tech_skill: 'Full-Spectrum Technical Matrix (4 Layers)',
+  tech_skill_desc: 'Comprehensive engineering coverage spanning server infrastructure, enterprise networking, cloud DevOps, and distributed backend architectures.',
 
   // Credential Vault
   credentials_title: 'Credential Vault (International Certifications)',

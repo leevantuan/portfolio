@@ -19,18 +19,15 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
   @Output() langChange = new EventEmitter<string>();
 
   lang: string = 'ENG';
-  currentTheme: 'dark' | 'light' = 'dark';
 
   navItems: NavItem[] = [
-    { id: 'topology', label: 'Topology' },
-    { id: 'story', label: 'My Story' },
     { id: 'skills', label: 'Skills' },
     { id: 'roadmap', label: 'Roadmap' },
     { id: 'experience', label: 'Experience' },
     { id: 'credentials', label: 'Credentials' },
     { id: 'contact', label: 'Contact' },
   ];
-  activeSection: string = 'topology';
+  activeSection: string = '';
 
   private scrollHandler?: () => void;
   private scrollSpyTicking: boolean = false;
@@ -41,7 +38,10 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
     this.lang = this.sessionService.currentLang();
-    this.currentTheme = this.sessionService.currentTheme();
+  }
+
+  get currentTheme(): 'dark' | 'light' {
+    return this.sessionService.currentTheme();
   }
 
   ngAfterViewInit(): void {
@@ -87,8 +87,8 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const focusLine = 96;
-    let current = this.navItems[0].id;
+    const focusLine = 110;
+    let current = '';
     for (const item of this.navItems) {
       const el = this.document.getElementById(item.id);
       if (!el) continue;
@@ -112,7 +112,7 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
   }
 
   toggleTheme(): void {
-    this.currentTheme = this.sessionService.toggleTheme();
+    this.sessionService.toggleTheme();
   }
 
   onLangSelect(value: string): void {

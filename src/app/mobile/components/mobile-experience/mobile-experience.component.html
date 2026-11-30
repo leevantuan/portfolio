@@ -1,19 +1,23 @@
 <div class="w-full px-4 py-4 border-b border-[var(--border)]">
   <!-- Section Heading -->
   <div class="mb-5">
-    <div class="flex items-center gap-2 font-mono-tech text-[10px] text-[var(--accent)] font-bold tracking-wider uppercase mb-1">
-      <span>04 / TRACK RECORD</span>
+    <div class="flex items-center gap-2 font-mono-tech text-[10px] text-[var(--accent-text)] font-bold tracking-wider uppercase mb-1">
+      <span>06 / TRACK RECORD</span>
       <span class="w-4 h-[1px] bg-[var(--accent)]"></span>
     </div>
     <h2 class="font-mono-tech text-xl sm:text-2xl font-bold text-[var(--text-1)] tracking-tight">
       {{ UIResource?.experience_experience || 'Production Work Experience' }}
     </h2>
     <p class="text-xs text-[var(--text-2)] mt-1">
-      2 Years IT Systems &amp; Enterprise Networking · 1 Year Software Development &amp; Cloud.
+      {{ lang === 'VI'
+        ? 'Từ phát triển phần mềm .NET/Angular (2023–2025) đến vận hành IT Systems, tích hợp SDK phần cứng & DevOps (2025–Nay).'
+        : (lang === 'ZH'
+          ? '从 .NET/Angular 软件开发 (2023–2025) 到企业 IT 系统、硬件 SDK 集成与 DevOps 运维 (2025–至今)。'
+          : 'Chronological evolution from .NET software development (2023–2025) to IT Systems, hardware SDK integrations, and DevOps operations (2025–Present).') }}
     </p>
   </div>
 
-  <!-- Experience Cards Stack (Clean Static Layout) -->
+  <!-- Experience Cards Stack -->
   <div class="space-y-4">
     <div
       *ngFor="let exp of UIResource?.experience_list; trackBy: trackByExp"
@@ -39,7 +43,7 @@
 
       <!-- Highlights -->
       <div *ngIf="exp.highlights && exp.highlights.length > 0" class="space-y-2 mb-3">
-        <div 
+        <div
           *ngFor="let h of exp.highlights"
           class="p-2.5 rounded bg-[var(--surface-2)] border-l-2 border-[var(--accent)]"
         >

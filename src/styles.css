@@ -27,6 +27,7 @@
   --accent: #7ED957;
   --accent-glow: rgba(126, 217, 87, 0.22);
   --accent-text: #7ED957;
+  --btn-ink: #0B0B0B;
   --info: #2563EB;
   --warning: #F59E0B;
   --error: #EF4444;
@@ -70,6 +71,7 @@
   --accent: #0066FF;
   --accent-glow: rgba(0, 102, 255, 0.25);
   --accent-text: #0066FF;
+  --btn-ink: #FFFFFF;
   --info: #0066FF;
   --warning: #F59E0B;
   --error: #EF4444;

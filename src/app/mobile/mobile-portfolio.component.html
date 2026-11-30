@@ -1,4 +1,4 @@
-<div class="mobile-portfolio-root w-full min-h-screen text-[var(--text-1)] bg-[var(--bg)] selection:bg-[var(--accent)] selection:text-[#0B0B0B] overflow-x-hidden">
+<div class="mobile-portfolio-root w-full min-h-screen text-[var(--text-1)] bg-[var(--bg)] selection:bg-[var(--accent)] selection:text-[var(--btn-ink)] overflow-x-hidden">
   
   <!-- ======================================================== -->
   <!-- MOBILE HEADER BAR (STICKY AT TOP)                        -->
@@ -17,7 +17,7 @@
   </section>
 
   <!-- ======================================================== -->
-  <!-- STATIC MOBILE SECTIONS (ZERO HEAVY ANIMATIONS)           -->
+  <!-- STATIC MOBILE SECTIONS (ORDER MATCHED WITH DESKTOP)      -->
   <!-- ======================================================== -->
   <main class="w-full flex flex-col">
     <!-- My Story Section -->
@@ -30,19 +30,19 @@
       <app-mobile-skills [lang]="lang" [UIResource]="UIResource"></app-mobile-skills>
     </section>
 
-    <!-- Career Roadmap -->
+    <!-- Career Roadmap & Telemetry -->
     <section id="roadmap">
       <app-mobile-roadmap [lang]="lang" [UIResource]="UIResource"></app-mobile-roadmap>
+    </section>
+
+    <!-- Production Experience -->
+    <section id="experience">
+      <app-mobile-experience [lang]="lang" [UIResource]="UIResource"></app-mobile-experience>
     </section>
 
     <!-- Verified Credentials -->
     <section id="credentials">
       <app-mobile-credentials [lang]="lang" [UIResource]="UIResource"></app-mobile-credentials>
-    </section>
-
-    <!-- Professional Experience -->
-    <section id="experience">
-      <app-mobile-experience [lang]="lang" [UIResource]="UIResource"></app-mobile-experience>
     </section>
 
     <!-- Direct Contact Terminal -->
@@ -52,7 +52,7 @@
   </main>
 
   <!-- Engineering Footer -->
-  <app-mobile-footer [lang]="lang"></app-mobile-footer>
+  <app-mobile-footer [lang]="lang" [UIResource]="UIResource"></app-mobile-footer>
 
   <!-- Architecture Modal (Shared) -->
   <app-diagram-viewer

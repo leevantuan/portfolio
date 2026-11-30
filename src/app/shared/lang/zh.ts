@@ -127,8 +127,8 @@ export const UIResourceZH = {
   },
 
   // Tech Matrix / Skills Component
-  tech_skill: '五层全栈技术能力矩阵 (Tech Matrix)',
-  tech_skill_desc: '纵贯端到端技术链条：涵盖硬件设备、网络路由、云原生 DevOps、分布式后端应用以及前沿 AI 技术。',
+  tech_skill: '四层全栈技术能力矩阵 (Tech Matrix)',
+  tech_skill_desc: '纵贯端到端技术链条：涵盖服务器基础设施、企业网络、云原生 DevOps 与分布式后端架构。',
 
   // Credential Vault
   credentials_title: '国际权威认证库 (Credential Vault)',

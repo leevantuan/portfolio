@@ -6,9 +6,9 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './mobile-footer.component.html',
-  styleUrl: './mobile-footer.component.css'
+  styleUrl: './mobile-footer.component.css',
 })
 export class MobileFooterComponent {
   @Input() lang: string = 'ENG';
-  readonly currentYear: number = new Date().getFullYear();
+  @Input() UIResource: any;
 }

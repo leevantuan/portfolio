@@ -1,26 +1,30 @@
 <footer class="w-full px-4 py-8 bg-[var(--surface-2)] text-[var(--text-3)] font-mono-tech text-[11px] border-t border-[var(--border)]">
   <div class="space-y-3">
     <!-- Brand & Status -->
-    <div class="flex items-center justify-between">
+    <div class="flex items-center justify-between gap-2">
       <span class="font-bold text-[var(--text-1)]">LE VAN TUAN</span>
-      <span class="text-[var(--accent)] flex items-center gap-1.5 font-bold">
+      <span class="text-[var(--accent-text)] flex items-center gap-1.5 font-bold">
         <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
-        SYSTEM 99.99%
+        ONLINE 99.98%
       </span>
     </div>
 
-    <!-- Tech details -->
-    <div class="text-[10px] space-y-1">
-      <div>ARCH: ANGULAR 19 STANDALONE · TAILWIND V4</div>
-      <div>TONE: 07 TECHNICAL BLUEPRINT (LIGHT 07A / DARK 07B)</div>
-      <div>CORE: CISCO · LINUX · FORTINET · AZURE · ASP.NET CORE</div>
+    <!-- Tech & Copyright -->
+    <div class="text-[10.5px] text-[var(--text-2)] leading-relaxed">
+      {{ UIResource?.footer || '© 2026 Le Van Tuan · dev·archive. All rights reserved. Technical Blueprint Tone 07.' }}
     </div>
 
-    <!-- Copyright -->
-    <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-[10px]">
-      <span>© {{ currentYear }} Le Van Tuan.</span>
-      <a href="#" class="text-[var(--accent)] hover:underline no-underline">
-        TOP ↑
+    <!-- Quick Links & Top -->
+    <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[10px]">
+      <div class="flex items-center gap-3">
+        <a href="mailto:levantuan.work@gmail.com" class="text-[var(--text-2)] hover:text-[var(--accent-text)] no-underline">Email</a>
+        <span>·</span>
+        <a href="https://github.com/leevantuan" target="_blank" rel="noopener noreferrer" class="text-[var(--text-2)] hover:text-[var(--accent-text)] no-underline">GitHub</a>
+        <span>·</span>
+        <a href="https://www.linkedin.com/in/letuaan/" target="_blank" rel="noopener noreferrer" class="text-[var(--text-2)] hover:text-[var(--accent-text)] no-underline">LinkedIn</a>
+      </div>
+      <a href="#" class="text-[var(--accent-text)] hover:underline no-underline font-bold">
+        ↑ Top
       </a>
     </div>
   </div>

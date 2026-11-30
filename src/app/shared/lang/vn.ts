@@ -127,8 +127,8 @@ export const UIResourceVN = {
   },
 
   // Tech Matrix / Skills Component
-  tech_skill: 'Ma Trận Năng Lực Kỹ Thuật (5 Tầng)',
-  tech_skill_desc: 'Bao quát toàn diện chuỗi công nghệ từ phần cứng thiết bị, hạ tầng mạng, đám mây DevOps đến tầng ứng dụng backend và AI.',
+  tech_skill: 'Ma Trận Năng Lực Kỹ Thuật (4 Tầng)',
+  tech_skill_desc: 'Bao quát toàn diện chuỗi công nghệ từ hạ tầng máy chủ, mạng doanh nghiệp, đám mây DevOps đến kiến trúc backend phân tán.',
 
   // Credential Vault
   credentials_title: 'Kho Chứng Chỉ Quốc Tế (Credential Vault)',

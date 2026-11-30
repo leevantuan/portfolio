@@ -150,7 +150,7 @@
       <!-- ======================================================== -->
       <!-- CENTRAL FIREWALL BLOCK & SECURITY SHIELD EMBLEM          -->
       <!-- ======================================================== -->
-      <g id="m-firewall-center" class="mobile-shield-pulse">
+      <g id="m-firewall-center" class="mobile-shield-pulse cursor-pointer" (click)="selectNode('firewall')">
         <!-- 3D Isometric Wall / Brick Structure -->
         <!-- Top Surface -->
         <polygon points="180,222 210,208 240,222 210,236" fill="var(--iso-brick-top)" stroke="var(--border)" stroke-width="1" />
@@ -333,11 +333,11 @@
   </div>
 
   <!-- ======================================================== -->
-  <!-- MIDDLE STAGE: PERSONAL BRANDING & CORE IDENTITY          -->
+  <!-- MIDDLE STAGE: PERSONAL BRANDING, INTERACTIVE NODE & STATS -->
   <!-- ======================================================== -->
-  <div class="w-full flex flex-col items-center shrink-0 mt-0 mb-1 z-20">
+  <div class="w-full flex flex-col items-center shrink-0 mt-0 mb-2 z-20">
     <!-- Domain Slogan -->
-    <p class="font-mono-tech text-[10.5px] sm:text-xs text-[var(--accent)] font-bold tracking-widest text-center">
+    <p class="font-mono-tech text-[10.5px] sm:text-xs text-[var(--accent-text)] font-bold tracking-widest text-center">
       // BUILD • CONNECT • SECURE • SCALE
     </p>
 
@@ -351,10 +351,62 @@
       IT SYSTEM &amp; NETWORK ENGINEER
     </p>
 
-    <!-- Accent Divider Pill: Two-segment Cyber Pill matching reference image -->
+    <!-- Accent Divider Pill -->
     <div class="flex items-center gap-1.5 my-2.5">
       <div class="w-9 h-1 bg-[var(--accent)] rounded-full shadow-[0_0_8px_var(--accent)]"></div>
       <div class="w-9 h-1 bg-[var(--accent)]/30 rounded-full"></div>
+    </div>
+
+    <!-- Interactive Selected Topology Node Inspector Card -->
+    <div
+      *ngIf="currentInfo"
+      class="w-full max-w-md my-2 p-3 rounded-md border border-[var(--accent)] bg-[var(--surface)] shadow-md font-mono-tech text-left"
+    >
+      <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+          <span class="text-xs font-bold text-[var(--text-1)]">{{ currentInfo.title }}</span>
+          <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--accent-text)] border border-[var(--border)]">
+            {{ currentInfo.category }}
+          </span>
+        </div>
+        <button
+          type="button"
+          (click)="selectedNode = null"
+          class="text-xs text-[var(--text-3)] hover:text-[var(--text-1)] px-1 cursor-pointer"
+          aria-label="Close node details"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="text-[11px] font-semibold text-[var(--text-1)] leading-snug">{{ currentInfo.line1 }}</div>
+      <div class="text-[10.5px] text-[var(--text-2)] mt-0.5 leading-snug">{{ currentInfo.line2 }}</div>
+    </div>
+
+    <!-- Action Trigger: View Architecture Modal -->
+    <button
+      type="button"
+      (click)="onViewSpecs()"
+      class="mt-1 mb-2.5 h-9 px-4 rounded-sm font-mono-tech text-[11px] font-extrabold uppercase tracking-wider bg-[var(--accent)] text-[var(--btn-ink)] hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center gap-2 border border-[var(--accent)] shadow-sm"
+    >
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--btn-ink)] animate-ping"></span>
+      <span>&gt; VIEW MY ARCHITECTURE</span>
+    </button>
+
+    <!-- Key Credentials & Experience Counters (Synced with Desktop) -->
+    <div class="w-full max-w-md grid grid-cols-2 gap-1.5 font-mono-tech text-[10px] text-[var(--text-3)]">
+      <div class="px-2.5 py-1.5 rounded bg-[var(--surface)] border border-[var(--border)] text-center">
+        <span class="text-[var(--text-1)] font-bold">2+ YRS</span> IT INFRA &amp; NET
+      </div>
+      <div class="px-2.5 py-1.5 rounded bg-[var(--surface)] border border-[var(--border)] text-center">
+        <span class="text-[var(--text-1)] font-bold">1+ YRS</span> DEV &amp; CLOUD
+      </div>
+      <div class="px-2.5 py-1.5 rounded bg-[var(--surface)] border border-[var(--border)] text-center">
+        <span class="text-[var(--accent-text)] font-bold">11 CERTS</span> CISCO / LINUX / AZURE
+      </div>
+      <div class="px-2.5 py-1.5 rounded bg-[var(--surface)] border border-[var(--border)] text-center">
+        <span class="text-[var(--text-1)] font-bold">2 LANG</span> EN C1 • ZH HSK4
+      </div>
     </div>
   </div>
 

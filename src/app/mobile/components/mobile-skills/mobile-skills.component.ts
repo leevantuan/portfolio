@@ -1,16 +1,24 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+export interface SkillGroup {
+  key: 'group1_title' | 'group2_title' | 'group3_title';
+  fallbackTitle: string;
+  tag: string;
+  items: string[];
+}
+
 export interface SkillDomain {
   id: string;
   num: string;
-  title: string;
+  tabLabel: string;
+  resourceKey: 'systems' | 'networking' | 'cloud_devops' | 'backend';
+  fallbackTitle: string;
   subtitle: string;
   badge: string;
-  groups: {
-    title: string;
-    items: string[];
-  }[];
+  footerLeft: string;
+  footerRight: string;
+  groups: SkillGroup[];
 }
 
 @Component({
@@ -18,7 +26,7 @@ export interface SkillDomain {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './mobile-skills.component.html',
-  styleUrl: './mobile-skills.component.css'
+  styleUrl: './mobile-skills.component.css',
 })
 export class MobileSkillsComponent {
   @Input() lang: string = 'ENG';
@@ -30,74 +38,214 @@ export class MobileSkillsComponent {
     {
       id: 'systems',
       num: '01',
-      title: 'SYSTEM & SERVER INFRASTRUCTURE',
-      subtitle: 'Virtualization, Identity & High Availability',
+      tabLabel: '01. Systems',
+      resourceKey: 'systems',
+      fallbackTitle: 'Server Systems Administration & Enterprise Operations',
+      subtitle: 'Server Administration · Identity & Cloud · Virtualization · Backup',
       badge: 'CORE INFRA',
+      footerLeft: 'UPTIME: 99.99% SLA',
+      footerRight: 'RPO < 15m · RTO < 1h',
       groups: [
         {
-          title: 'OS & Centralized Identity',
-          items: ['Windows Server', 'Linux (Ubuntu/RHEL)', 'Active Directory / GPO', 'DNS / DHCP Failover', 'Microsoft Entra ID', 'M365 & Exchange']
+          key: 'group1_title',
+          fallbackTitle: '01. OPERATING SYSTEMS & IDENTITY',
+          tag: 'HYBRID AD',
+          items: [
+            'Windows Server',
+            'Linux (Ubuntu/RHEL)',
+            'Active Directory / GPO',
+            'DNS / DHCP Failover',
+            'Microsoft Entra ID',
+            'Microsoft 365 & Exchange',
+          ],
         },
         {
-          title: 'Virtualization & Backup',
-          items: ['VMware ESXi Cluster', 'vCenter Server HA', 'Proxmox VE', 'Veeam Backup & Replication', 'NAS Storage RAID 10', 'Disaster Recovery']
-        }
-      ]
+          key: 'group2_title',
+          fallbackTitle: '02. VIRTUALIZATION & DISASTER RECOVERY',
+          tag: 'HIGH AVAILABILITY',
+          items: [
+            'VMware vSphere ESXi',
+            'vCenter HA Cluster',
+            'Hyper-V Cluster',
+            'Proxmox VE',
+            'Veeam Backup (3-2-1)',
+            'Synology NAS RAID 10',
+          ],
+        },
+        {
+          key: 'group3_title',
+          fallbackTitle: '03. MONITORING, AUTOMATION & HARDWARE',
+          tag: 'OBSERVABILITY',
+          items: [
+            'Zabbix Enterprise',
+            'Grafana NOC Dashboards',
+            'PowerShell Scripting',
+            'Bash Shell Automation',
+            'Server Hardware & Storage',
+          ],
+        },
+      ],
     },
     {
-      id: 'network',
+      id: 'networking',
       num: '02',
-      title: 'ENTERPRISE NETWORKING & SECURITY',
-      subtitle: 'Routing, Switching, Firewall & Wireless',
+      tabLabel: '02. Network',
+      resourceKey: 'networking',
+      fallbackTitle: 'Enterprise Network Infrastructure & Network Security',
+      subtitle: 'Routing · Switching · Next-Gen Firewall · VPN · Network Ops',
       badge: 'CCNP LEVEL',
+      footerLeft: 'TRUNK: 10G FIBER LINK UP',
+      footerRight: 'ZERO TRUST ACL',
       groups: [
         {
-          title: 'Routing & Switching Core',
-          items: ['Cisco Catalyst 3850X / 2960X', 'VLAN 10/20/30 Segmentation', 'OSPF & BGP Routing', 'L2/L3 Switching & Trunking', 'UniFi Enterprise AP', 'QoS & Traffic Shaping']
+          key: 'group1_title',
+          fallbackTitle: '01. MULTI-VENDOR NETWORK HARDWARE',
+          tag: 'HARDWARE',
+          items: [
+            'Cisco Catalyst (3850/2960)',
+            'Cisco Nexus Datacenter',
+            'Fortinet FortiGate (1500D)',
+            'Ubiquiti UniFi (Switch & AP)',
+            'MikroTik RouterBOARD',
+          ],
         },
         {
-          title: 'Perimeter Defense & VPN',
-          items: ['Fortinet FortiGate 1500D', 'Palo Alto Networks', 'Site-to-Site IPsec VPN', 'Next-Gen Firewall (NGFW)', 'WAF & IDS/IPS Shield', 'SSL Inspection']
-        }
-      ]
+          key: 'group2_title',
+          fallbackTitle: '02. ROUTING & SWITCHING',
+          tag: 'L2/L3 PROTOCOLS',
+          items: [
+            'Routing L3 (OSPF, BGP, EIGRP)',
+            'VLAN Segmentation (802.1Q)',
+            'Spanning Tree (STP / RSTP)',
+            'LACP EtherChannel Trunk',
+            'Inter-VLAN SVI Routing',
+          ],
+        },
+        {
+          key: 'group3_title',
+          fallbackTitle: '03. PERIMETER SECURITY & DEFENSE',
+          tag: 'ZERO TRUST',
+          items: [
+            'Next-Gen Firewall UTM',
+            'IPsec Site-to-Site VPN',
+            'SSL VPN Remote Access',
+            'Network ACLs & Port Security',
+            '802.1X RADIUS Authentication',
+            'Network Topology Diagramming',
+          ],
+        },
+      ],
     },
     {
       id: 'cloud',
       num: '03',
-      title: 'HYBRID CLOUD & DEVOPS AUTOMATION',
-      subtitle: 'Containers, CI/CD & Observability',
+      tabLabel: '03. Cloud & DevOps',
+      resourceKey: 'cloud_devops',
+      fallbackTitle: 'Cloud Operations, DevOps & System Automation',
+      subtitle: 'Azure Cloud · Kubernetes / AKS · CI/CD · Infrastructure Automation',
       badge: 'DEVOPS / NOC',
+      footerLeft: 'CLUSTER: AKS-PROD-SEA',
+      footerRight: 'ZERO-DOWNTIME · 99.99%',
       groups: [
         {
-          title: 'Cloud & Orchestration',
-          items: ['Microsoft Azure (AZ-104)', 'AWS (EC2, S3, RDS, VPC)', 'Kubernetes (K8s)', 'Docker Containerization', 'Helm Charts', 'Clean Infrastructure']
+          key: 'group1_title',
+          fallbackTitle: '01. CLOUD PLATFORM & CONTAINERS',
+          tag: 'KUBERNETES',
+          items: [
+            'Microsoft Azure (AZ-104)',
+            'Docker & Compose',
+            'Kubernetes / Azure AKS',
+            'Helm Charts',
+            'Nginx / Reverse Proxy',
+          ],
         },
         {
-          title: 'CI/CD & Observability',
-          items: ['Jenkins Pipelines', 'GitHub Actions', 'Grafana NOC Dashboard', 'Prometheus Metrics', 'Zabbix Infrastructure', 'ELK / Log Analytics']
-        }
-      ]
+          key: 'group2_title',
+          fallbackTitle: '02. AUTOMATED CI/CD PIPELINES',
+          tag: 'PIPELINES',
+          items: [
+            'Jenkins CI/CD Pipeline',
+            'GitHub Actions',
+            'Automated Testing',
+            'Multi-stage Builds',
+            'Container Registry (ACR)',
+          ],
+        },
+        {
+          key: 'group3_title',
+          fallbackTitle: '03. INFRASTRUCTURE & OPERATIONS MONITORING',
+          tag: 'SCRIPTING',
+          items: [
+            'Infrastructure Automation',
+            'Linux (Ubuntu/RHEL)',
+            'PowerShell 7 Core',
+            'Bash Shell Scripting',
+            'Python Automation',
+            'Grafana & Prometheus',
+          ],
+        },
+      ],
     },
     {
-      id: 'software',
+      id: 'backend',
       num: '04',
-      title: 'SOFTWARE ARCHITECTURE & DATA',
-      subtitle: 'Backend Engineering & Distributed Data',
+      tabLabel: '04. Backend',
+      resourceKey: 'backend',
+      fallbackTitle: 'Backend Development & Distributed Systems with ASP.NET Core',
+      subtitle: 'Clean Architecture · CQRS / MediatR · Message Broker · Caching',
       badge: 'FULL-SPECTRUM',
+      footerLeft: 'LATENCY P95: 12ms',
+      footerRight: '.NET 8 LTS · CQRS',
       groups: [
         {
-          title: 'Backend Engineering',
-          items: ['ASP.NET Core 8 / C#', 'Clean Architecture', 'Microservices & CQRS', 'RESTful API & gRPC', 'RabbitMQ Event Bus', 'Redis Caching & SignalR']
+          key: 'group1_title',
+          fallbackTitle: '01. FRAMEWORK & ARCHITECTURE',
+          tag: 'ARCHITECTURE',
+          items: [
+            'ASP.NET Core 8 (.NET)',
+            'RESTful Web API',
+            'Clean Architecture',
+            'CQRS / MediatR Pattern',
+            'Microservices Patterns',
+          ],
         },
         {
-          title: 'Database & Data Resilience',
-          items: ['PostgreSQL & SQL Server', 'MongoDB & NoSQL', 'Database Load Balancing', 'Event Synchronization', 'Hardware SDK / DLL Integration', 'Claude AI Engineering']
-        }
-      ]
-    }
+          key: 'group2_title',
+          fallbackTitle: '02. STORAGE, CACHE & MESSAGE QUEUE',
+          tag: 'ASYNC BUS',
+          items: [
+            'RabbitMQ Message Bus',
+            'Redis In-Memory Cache',
+            'PostgreSQL (ACID)',
+            'MongoDB',
+            'Entity Framework Core',
+          ],
+        },
+        {
+          key: 'group3_title',
+          fallbackTitle: '03. SECURITY, REAL-TIME & TESTING',
+          tag: 'TESTING',
+          items: [
+            'SignalR / WebSockets',
+            'JWT & OAuth2 Security',
+            'API Gateway Integration',
+            'Unit & Integration Tests',
+            'Observability & Telemetry',
+          ],
+        },
+      ],
+    },
   ];
 
   selectDomain(id: string): void {
     this.activeDomainId = id;
+  }
+
+  getDomainTitle(d: SkillDomain): string {
+    return this.UIResource?.skills_page?.[d.resourceKey]?.title || d.fallbackTitle;
+  }
+
+  getGroupTitle(d: SkillDomain, g: SkillGroup): string {
+    return this.UIResource?.skills_page?.[d.resourceKey]?.[g.key] || g.fallbackTitle;
   }
 }
