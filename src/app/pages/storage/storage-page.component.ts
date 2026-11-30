@@ -50,7 +50,7 @@ import {
       transition: all 0.25s ease;
     }
     .dialogue-card:hover {
-      border-color: rgba(126, 217, 87, 0.4);
+      border-color: rgba(56, 189, 248, 0.4);
       background: rgba(22, 26, 33, 0.95);
     }
     @keyframes photonBusPulse {
@@ -97,14 +97,14 @@ import {
       filter: brightness(1.12);
     }
     .pillar-node.active-pillar {
-      filter: drop-shadow(0 0 12px rgba(126, 217, 87, 0.4));
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.4));
     }
     .scenario-step-item {
       transition: all 0.25s ease;
     }
     .scenario-step-item.step-active {
       border-left-width: 3px;
-      background: rgba(126, 217, 87, 0.08);
+      background: rgba(56, 189, 248, 0.08);
     }
     :host-context([data-theme="light"]) .orch-terminal {
       background: #FFFFFF !important;
@@ -176,8 +176,8 @@ import {
       stroke: #CBD5E1 !important;
     }
     :host-context([data-theme="light"]) #convergence-ecosystem .pillar-node.active-pillar rect[fill="#14181F"] {
-      fill: #F0FDF4 !important;
-      stroke: #16A34A !important;
+      fill: #EFF6FF !important;
+      stroke: #0066FF !important;
     }
     :host-context([data-theme="light"]) #convergence-ecosystem .pillar-node text[fill="#FFFFFF"] {
       fill: #0F172A !important;
@@ -240,7 +240,7 @@ import {
           <article class="p-5 sm:p-6 rounded-md border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] transition-all flex flex-col justify-between gap-5">
             <div>
               <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--border)] font-mono-tech text-[11px]">
-                <span class="px-2 py-0.5 rounded-sm font-bold bg-[var(--accent)] text-[#0B0B0B]">01 / COMMAND</span>
+                <span class="px-2 py-0.5 rounded-sm font-bold bg-[var(--accent)] text-[#090F1C]">01 / COMMAND</span>
                 <span class="text-[var(--text-3)]">/storage/command/</span>
               </div>
               <h2 class="font-mono-tech text-lg sm:text-xl font-bold text-[var(--text-1)] mb-1">
@@ -265,7 +265,7 @@ import {
             </div>
             <div class="pt-3 border-t border-[var(--border)] flex justify-end">
               <a href="/storage/command/index.html" target="_blank" rel="noopener noreferrer"
-                class="h-9 px-4 rounded-sm font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent)] text-[#0B0B0B] hover:brightness-110 border border-[var(--accent)] inline-flex items-center gap-2 no-underline">
+                class="h-9 px-4 rounded-sm font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent)] text-[#090F1C] hover:brightness-110 border border-[var(--accent)] inline-flex items-center gap-2 no-underline">
                 <span>OPEN COMMAND HUB</span><span>↗</span>
               </a>
             </div>
@@ -275,7 +275,7 @@ import {
           <article class="p-5 sm:p-6 rounded-md border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] transition-all flex flex-col justify-between gap-5">
             <div>
               <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--border)] font-mono-tech text-[11px]">
-                <span class="px-2 py-0.5 rounded-sm font-bold bg-[var(--accent)] text-[#0B0B0B]">02 / DESIGN SYSTEM</span>
+                <span class="px-2 py-0.5 rounded-sm font-bold bg-[var(--accent)] text-[#090F1C]">02 / DESIGN SYSTEM</span>
                 <span class="text-[var(--text-3)]">/storage/design_system/</span>
               </div>
               <h2 class="font-mono-tech text-lg sm:text-xl font-bold text-[var(--text-1)] mb-1">
@@ -296,14 +296,14 @@ import {
               <div class="p-2.5 rounded-sm bg-[var(--surface)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px]">
                 <span class="text-[var(--text-2)]">Demo: <strong class="text-[var(--accent-text)]">test01</strong> / <strong class="text-[var(--accent-text)]">12345678</strong></span>
                 <button type="button" (click)="copyCreds()"
-                  class="px-2 py-0.5 rounded-sm border border-[var(--accent)]/40 hover:bg-[var(--accent)] hover:text-[#0B0B0B] text-[10px] font-bold text-[var(--accent-text)] cursor-pointer">
+                  class="px-2 py-0.5 rounded-sm border border-[var(--accent)]/40 hover:bg-[var(--accent)] hover:text-[#090F1C] text-[10px] font-bold text-[var(--accent-text)] cursor-pointer">
                   {{ copied ? '✓ COPIED' : 'COPY' }}
                 </button>
               </div>
             </div>
             <div class="pt-3 border-t border-[var(--border)] flex justify-end">
               <a href="/storage/design_system/index.html" target="_blank" rel="noopener noreferrer"
-                class="h-9 px-4 rounded-sm font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent)] text-[#0B0B0B] hover:brightness-110 border border-[var(--accent)] inline-flex items-center gap-2 no-underline">
+                class="h-9 px-4 rounded-sm font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent)] text-[#090F1C] hover:brightness-110 border border-[var(--accent)] inline-flex items-center gap-2 no-underline">
                 <span>OPEN DESIGN CONSOLE</span><span>↗</span>
               </a>
             </div>
@@ -401,7 +401,7 @@ import {
                   </div>
 
                   <div class="flex items-center justify-around flex-wrap gap-2 text-center text-[10px] py-0.5">
-                    <span class="orch-eng-chip px-2 py-0.5 rounded bg-[#161a22] border border-[#2d3440] font-bold text-[#7ED957]">CLAUDE CODE CLI</span>
+                    <span class="orch-eng-chip px-2 py-0.5 rounded bg-[#161a22] border border-[#2d3440] font-bold text-[#7DD3FC]">CLAUDE CODE CLI</span>
                     <span class="text-[#777]">&bull;</span>
                     <span class="orch-eng-chip px-2 py-0.5 rounded bg-[#161a22] border border-[#2d3440] font-bold text-[#38bdf8]">CHATGPT o3-MINI</span>
                     <span class="text-[#777]">&bull;</span>
@@ -422,7 +422,7 @@ import {
                       type="button"
                       (click)="toggleAiSimulation()"
                       [class.bg-[var(--accent)]]="isAiSimulating"
-                      [style.color]="isAiSimulating ? (sessionService.currentTheme() === 'light' ? '#FFFFFF' : '#0B0B0B') : ''"
+                      [style.color]="isAiSimulating ? (sessionService.currentTheme() === 'light' ? '#FFFFFF' : '#090F1C') : ''"
                       class="px-2 py-0.5 text-[9px] rounded border border-[var(--accent)] font-bold text-[var(--accent-text)] hover:bg-[var(--accent)] transition-all cursor-pointer flex items-center gap-1"
                     >
                       <span *ngIf="!isAiSimulating">▶ AUTO SIMULATION</span>
@@ -454,12 +454,12 @@ import {
                     <line x1="135" y1="118" x2="185" y2="118" stroke="#222834" stroke-width="2" class="orch-idle-cable" />
                     <line x1="135" y1="118" x2="185" y2="118" stroke="#38bdf8" stroke-width="2" class="ai-cable-flow" />
                     <line x1="305" y1="118" x2="355" y2="118" stroke="#222834" stroke-width="2" class="orch-idle-cable" />
-                    <line x1="305" y1="118" x2="355" y2="118" stroke="#22c55e" stroke-width="2" class="ai-cable-flow" />
+                    <line x1="305" y1="118" x2="355" y2="118" stroke="#38BDF8" stroke-width="2" class="ai-cable-flow" />
                     <line x1="475" y1="118" x2="525" y2="118" stroke="#222834" stroke-width="2" class="orch-idle-cable" />
                     <line x1="475" y1="118" x2="525" y2="118" stroke="var(--accent)" stroke-width="2" class="ai-cable-flow" filter="url(#aiPulseGlow)" />
 
-                    <path d="M 585 138 Q 500 172 415 138" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="4 4" class="ai-cable-flow-reverse" filter="url(#aiPulseGlow)" />
-                    <text x="500" y="165" fill="#22c55e" font-size="8" font-weight="bold" text-anchor="middle" font-family="'IBM Plex Mono', monospace">Autonomous Self-Healing Loop ↺</text>
+                    <path d="M 585 138 Q 500 172 415 138" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4" class="ai-cable-flow-reverse" filter="url(#aiPulseGlow)" />
+                    <text x="500" y="165" fill="#38BDF8" font-size="8" font-weight="bold" text-anchor="middle" font-family="'IBM Plex Mono', monospace">Autonomous Self-Healing Loop ↺</text>
 
                     <g class="ai-stage-node" (click)="selectAiStep(1)" [class.active-node]="currentAiStep === 1">
                       <rect x="15" y="18" width="120" height="38" rx="4" [attr.fill]="currentAiStep === 1 ? '#10222e' : '#12161d'" [attr.stroke]="currentAiStep === 1 ? '#38bdf8' : '#262d38'" stroke-width="1.5" />
@@ -470,7 +470,7 @@ import {
                     </g>
 
                     <g class="ai-stage-node" (click)="selectAiStep(2)" [class.active-node]="currentAiStep === 2">
-                      <rect x="185" y="18" width="120" height="38" rx="4" [attr.fill]="currentAiStep === 2 ? '#16281a' : '#12161d'" [attr.stroke]="currentAiStep === 2 ? 'var(--accent)' : '#262d38'" stroke-width="1.5" />
+                      <rect x="185" y="18" width="120" height="38" rx="4" [attr.fill]="currentAiStep === 2 ? '#10222e' : '#12161d'" [attr.stroke]="currentAiStep === 2 ? 'var(--accent)' : '#262d38'" stroke-width="1.5" />
                       <circle cx="198" cy="37" r="3" fill="var(--accent)" />
                       <circle cx="198" cy="37" r="6" fill="var(--accent)" opacity="0.3" class="animate-ping" *ngIf="currentAiStep === 2" />
                       <text x="208" y="32" fill="#FFF" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">02. ARCHITECT</text>
@@ -502,15 +502,15 @@ import {
                     </g>
 
                     <g class="ai-stage-node" (click)="selectAiStep(6)" [class.active-node]="currentAiStep === 6">
-                      <rect x="185" y="100" width="120" height="38" rx="4" [attr.fill]="currentAiStep === 6 ? '#112918' : '#12161d'" [attr.stroke]="currentAiStep === 6 ? '#22C55E' : '#262d38'" stroke-width="1.5" />
-                      <circle cx="198" cy="119" r="3" fill="#22C55E" />
-                      <circle cx="198" cy="119" r="6" fill="#22C55E" opacity="0.3" class="animate-ping" *ngIf="currentAiStep === 6" />
+                      <rect x="185" y="100" width="120" height="38" rx="4" [attr.fill]="currentAiStep === 6 ? '#10222e' : '#12161d'" [attr.stroke]="currentAiStep === 6 ? '#38BDF8' : '#262d38'" stroke-width="1.5" />
+                      <circle cx="198" cy="119" r="3" fill="#38BDF8" />
+                      <circle cx="198" cy="119" r="6" fill="#38BDF8" opacity="0.3" class="animate-ping" *ngIf="currentAiStep === 6" />
                       <text x="208" y="114" fill="#FFF" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">06. SECURITY</text>
-                      <text x="208" y="126" fill="#22C55E" font-size="7.5" font-family="'IBM Plex Mono', monospace">SAST · Trivy · Audit</text>
+                      <text x="208" y="126" fill="#38BDF8" font-size="7.5" font-family="'IBM Plex Mono', monospace">SAST · Trivy · Audit</text>
                     </g>
 
                     <g class="ai-stage-node" (click)="selectAiStep(7)" [class.active-node]="currentAiStep === 7">
-                      <rect x="355" y="100" width="120" height="38" rx="4" [attr.fill]="currentAiStep === 7 ? '#16281a' : '#12161d'" [attr.stroke]="currentAiStep === 7 ? 'var(--accent)' : '#262d38'" stroke-width="1.5" />
+                      <rect x="355" y="100" width="120" height="38" rx="4" [attr.fill]="currentAiStep === 7 ? '#10222e' : '#12161d'" [attr.stroke]="currentAiStep === 7 ? 'var(--accent)' : '#262d38'" stroke-width="1.5" />
                       <circle cx="368" cy="119" r="3" fill="var(--accent)" />
                       <circle cx="368" cy="119" r="6" fill="var(--accent)" opacity="0.3" class="animate-ping" *ngIf="currentAiStep === 7" />
                       <text x="378" y="114" fill="#FFF" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">07. DEPLOY</text>
@@ -518,11 +518,11 @@ import {
                     </g>
 
                     <g class="ai-stage-node" (click)="selectAiStep(8)" [class.active-node]="currentAiStep === 8">
-                      <rect x="525" y="100" width="120" height="38" rx="4" [attr.fill]="currentAiStep === 8 ? '#16281a' : '#12161d'" [attr.stroke]="currentAiStep === 8 ? '#22C55E' : '#262d38'" stroke-width="1.5" />
-                      <circle cx="538" cy="119" r="3" fill="#22C55E" />
-                      <circle cx="538" cy="119" r="6" fill="#22C55E" opacity="0.3" class="animate-ping" *ngIf="currentAiStep === 8" />
+                      <rect x="525" y="100" width="120" height="38" rx="4" [attr.fill]="currentAiStep === 8 ? '#10222e' : '#12161d'" [attr.stroke]="currentAiStep === 8 ? '#38BDF8' : '#262d38'" stroke-width="1.5" />
+                      <circle cx="538" cy="119" r="3" fill="#38BDF8" />
+                      <circle cx="538" cy="119" r="6" fill="#38BDF8" opacity="0.3" class="animate-ping" *ngIf="currentAiStep === 8" />
                       <text x="548" y="114" fill="#FFF" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">08. OPERATE</text>
-                      <text x="548" y="126" fill="#22C55E" font-size="7.5" font-family="'IBM Plex Mono', monospace">Grafana · Self-Heal</text>
+                      <text x="548" y="126" fill="#38BDF8" font-size="7.5" font-family="'IBM Plex Mono', monospace">Grafana · Self-Heal</text>
                     </g>
                   </svg>
                 </div>
@@ -537,7 +537,7 @@ import {
                         [class.active-pill]="currentAiStep === s.step"
                         class="step-pill px-2 py-0.5 text-[9.5px] rounded border border-[#2d3442] hover:border-[var(--accent)] transition-all cursor-pointer"
                         [style.background]="currentAiStep === s.step ? 'var(--accent)' : 'transparent'"
-                        [style.color]="currentAiStep === s.step ? '#0B0B0B' : '#888'"
+                        [style.color]="currentAiStep === s.step ? '#090F1C' : '#888'"
                         [style.fontWeight]="currentAiStep === s.step ? 'bold' : 'normal'"
                       >
                         0{{ s.step }} {{ s.shortName }}
@@ -579,7 +579,7 @@ import {
                       <div class="dialogue-body text-[11px] text-[#DDD] leading-relaxed select-text">
                         {{ log.text }}
                       </div>
-                      <div *ngIf="log.codeSnippet" class="dialogue-code mt-1.5 p-1.5 rounded bg-[#080a0d] border border-[#222] text-[10px] text-[#7ED957] font-mono-tech select-all">
+                      <div *ngIf="log.codeSnippet" class="dialogue-code mt-1.5 p-1.5 rounded bg-[#080a0d] border border-[#222] text-[10px] text-[#7DD3FC] font-mono-tech select-all">
                         {{ log.codeSnippet }}
                       </div>
                     </div>
@@ -589,7 +589,7 @@ import {
 
               <div class="orch-divider pt-3 mt-3 border-t border-[#26292e] flex items-center justify-between flex-wrap gap-2 text-[10px] text-[#777]">
                 <span>PIPELINE: <span class="orch-title-text text-[#DDD]">Autonomous Multi-Agent Collaboration Engine</span></span>
-                <span class="text-[#7ED957] font-semibold">● MCP PROTOCOL ACTIVE</span>
+                <span class="text-[#7DD3FC] font-semibold">● MCP PROTOCOL ACTIVE</span>
               </div>
             </div>
           </div>
@@ -617,7 +617,7 @@ import {
                 <div class="flex flex-wrap gap-1.5 font-mono-tech text-[10px] shrink-0 self-start lg:self-center">
                   <button type="button" (click)="selectConvergenceTab('all')"
                     [class.bg-[var(--accent)]]="selectedConvergenceTab === 'all'"
-                    [style.color]="selectedConvergenceTab === 'all' ? (sessionService.currentTheme() === 'light' ? '#FFFFFF' : '#0b0b0b') : ''"
+                    [style.color]="selectedConvergenceTab === 'all' ? (sessionService.currentTheme() === 'light' ? '#FFFFFF' : '#090F1C') : ''"
                     [class.font-bold]="selectedConvergenceTab === 'all'"
                     [class.bg-[var(--surface)]]="selectedConvergenceTab !== 'all'"
                     [class.text-[var(--text-2)]]="selectedConvergenceTab !== 'all'"
@@ -625,17 +625,17 @@ import {
                     ● ALL CONVERGENCE
                   </button>
                   <button type="button" (click)="selectConvergenceTab('01')"
-                    [class.bg-[#7ED957]]="selectedConvergenceTab === '01'"
-                    [class.text-[#0b0b0b]]="selectedConvergenceTab === '01'"
+                    [class.bg-[#7DD3FC]]="selectedConvergenceTab === '01'"
+                    [class.text-[#090F1C]]="selectedConvergenceTab === '01'"
                     [class.font-bold]="selectedConvergenceTab === '01'"
                     [class.bg-[var(--surface)]]="selectedConvergenceTab !== '01'"
                     [class.text-[var(--text-2)]]="selectedConvergenceTab !== '01'"
-                    class="px-2.5 py-1.5 rounded border border-[var(--border)] transition-all hover:border-[#7ED957] cursor-pointer">
+                    class="px-2.5 py-1.5 rounded border border-[var(--border)] transition-all hover:border-[#7DD3FC] cursor-pointer">
                     01 INFRA
                   </button>
                   <button type="button" (click)="selectConvergenceTab('02')"
                     [class.bg-[#38BDF8]]="selectedConvergenceTab === '02'"
-                    [class.text-[#0b0b0b]]="selectedConvergenceTab === '02'"
+                    [class.text-[#090F1C]]="selectedConvergenceTab === '02'"
                     [class.font-bold]="selectedConvergenceTab === '02'"
                     [class.bg-[var(--surface)]]="selectedConvergenceTab !== '02'"
                     [class.text-[var(--text-2)]]="selectedConvergenceTab !== '02'"
@@ -644,7 +644,7 @@ import {
                   </button>
                   <button type="button" (click)="selectConvergenceTab('03')"
                     [class.bg-[#F59E0B]]="selectedConvergenceTab === '03'"
-                    [class.text-[#0b0b0b]]="selectedConvergenceTab === '03'"
+                    [class.text-[#090F1C]]="selectedConvergenceTab === '03'"
                     [class.font-bold]="selectedConvergenceTab === '03'"
                     [class.bg-[var(--surface)]]="selectedConvergenceTab !== '03'"
                     [class.text-[var(--text-2)]]="selectedConvergenceTab !== '03'"
@@ -653,7 +653,7 @@ import {
                   </button>
                   <button type="button" (click)="selectConvergenceTab('04')"
                     [class.bg-[#A855F7]]="selectedConvergenceTab === '04'"
-                    [class.text-[#0b0b0b]]="selectedConvergenceTab === '04'"
+                    [class.text-[#090F1C]]="selectedConvergenceTab === '04'"
                     [class.font-bold]="selectedConvergenceTab === '04'"
                     [class.bg-[var(--surface)]]="selectedConvergenceTab !== '04'"
                     [class.text-[var(--text-2)]]="selectedConvergenceTab !== '04'"
@@ -662,7 +662,7 @@ import {
                   </button>
                   <button type="button" (click)="selectConvergenceTab('ai')"
                     [class.bg-[var(--accent)]]="selectedConvergenceTab === 'ai'"
-                    [style.color]="selectedConvergenceTab === 'ai' ? (sessionService.currentTheme() === 'light' ? '#FFFFFF' : '#0b0b0b') : ''"
+                    [style.color]="selectedConvergenceTab === 'ai' ? (sessionService.currentTheme() === 'light' ? '#FFFFFF' : '#090F1C') : ''"
                     [class.font-bold]="selectedConvergenceTab === 'ai'"
                     [class.bg-[var(--surface)]]="selectedConvergenceTab !== 'ai'"
                     [class.text-[var(--text-2)]]="selectedConvergenceTab !== 'ai'"
@@ -679,12 +679,12 @@ import {
                 <svg viewBox="0 0 760 370" class="w-full h-auto overflow-visible font-mono-tech">
                   <defs>
                     <radialGradient id="aiHubGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#7ED957" stop-opacity="0.35" />
-                      <stop offset="60%" stop-color="#7ED957" stop-opacity="0.08" />
-                      <stop offset="100%" stop-color="#7ED957" stop-opacity="0" />
+                      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.35" />
+                      <stop offset="60%" stop-color="#7DD3FC" stop-opacity="0.08" />
+                      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0" />
                     </radialGradient>
                     <linearGradient id="cableGrad01to02" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#7ED957" />
+                      <stop offset="0%" stop-color="#7DD3FC" />
                       <stop offset="100%" stop-color="#38BDF8" />
                     </linearGradient>
                     <linearGradient id="cableGrad03to04" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -705,40 +705,40 @@ import {
                   <path d="M 615 115 L 615 255" fill="none" stroke="url(#cableGrad03to04)" stroke-width="2.5" class="convergence-cable-flow" />
                   <text x="500" y="185" fill="#888" font-size="9" font-weight="bold" text-anchor="end">AKS Deployment · OCI Images</text>
 
-                  <path d="M 260 70 L 500 70" fill="none" stroke="#7ED957" stroke-width="1.8" stroke-opacity="0.6" class="convergence-cable-cross" />
-                  <text x="380" y="62" fill="#7ED957" font-size="9" font-weight="bold" text-anchor="middle">Entra ID Sync · Hybrid Runners</text>
+                  <path d="M 260 70 L 500 70" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-opacity="0.6" class="convergence-cable-cross" />
+                  <text x="380" y="62" fill="#7DD3FC" font-size="9" font-weight="bold" text-anchor="middle">Entra ID Sync · Hybrid Runners</text>
 
                   <path d="M 260 300 L 500 300" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-opacity="0.6" class="convergence-cable-cross" />
                   <text x="380" y="318" fill="#38BDF8" font-size="9" font-weight="bold" text-anchor="middle">FortiGate WAF · TLS 1.3 · Rate Limit</text>
 
-                  <line x1="380" y1="185" x2="260" y2="85" stroke="#7ED957" stroke-width="2" class="convergence-cable-flow" />
+                  <line x1="380" y1="185" x2="260" y2="85" stroke="#7DD3FC" stroke-width="2" class="convergence-cable-flow" />
                   <line x1="380" y1="185" x2="260" y2="285" stroke="#38BDF8" stroke-width="2" class="convergence-cable-flow" />
                   <line x1="380" y1="185" x2="500" y2="85" stroke="#F59E0B" stroke-width="2" class="convergence-cable-flow" />
                   <line x1="380" y1="185" x2="500" y2="285" stroke="#A855F7" stroke-width="2" class="convergence-cable-flow" />
 
                   <g class="convergence-radar-sweep" opacity="0.35">
-                    <line x1="380" y1="185" x2="380" y2="45" stroke="#7ED957" stroke-width="2" />
+                    <line x1="380" y1="185" x2="380" y2="45" stroke="#7DD3FC" stroke-width="2" />
                   </g>
 
                   <circle cx="380" cy="185" r="70" fill="url(#aiHubGlow)" />
-                  <circle cx="380" cy="185" r="36" fill="none" stroke="#7ED957" stroke-width="1.5" class="convergence-core-ripple" />
+                  <circle cx="380" cy="185" r="36" fill="none" stroke="#7DD3FC" stroke-width="1.5" class="convergence-core-ripple" />
 
                   <g class="pillar-node" [class.active-pillar]="selectedConvergenceTab === 'ai'" (click)="selectConvergenceTab('ai')">
-                    <circle cx="380" cy="185" r="42" fill="#14181F" stroke="#7ED957" stroke-width="2.5" />
-                    <circle cx="380" cy="185" r="35" fill="#1B222C" stroke="rgba(126, 217, 87, 0.4)" stroke-width="1" />
-                    <text x="380" y="177" fill="#7ED957" font-size="10" font-weight="900" text-anchor="middle" letter-spacing="1">AI ORCHESTRATOR</text>
+                    <circle cx="380" cy="185" r="42" fill="#14181F" stroke="#7DD3FC" stroke-width="2.5" />
+                    <circle cx="380" cy="185" r="35" fill="#1B222C" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1" />
+                    <text x="380" y="177" fill="#7DD3FC" font-size="10" font-weight="900" text-anchor="middle" letter-spacing="1">AI ORCHESTRATOR</text>
                     <text x="380" y="191" fill="#FFF" font-size="8.5" font-weight="bold" text-anchor="middle">MCP NEURAL CORE</text>
                     <text x="380" y="202" fill="#888" font-size="7.5" text-anchor="middle">Claude · ChatGPT · Gemini</text>
                   </g>
 
                   <g class="pillar-node" [class.active-pillar]="selectedConvergenceTab === '01'" (click)="selectConvergenceTab('01')">
                     <rect x="30" y="25" width="230" height="90" rx="8" fill="#14181F"
-                      [attr.stroke]="selectedConvergenceTab === '01' ? '#7ED957' : 'rgba(126, 217, 87, 0.4)'"
+                      [attr.stroke]="selectedConvergenceTab === '01' ? '#7DD3FC' : 'rgba(56, 189, 248, 0.4)'"
                       [attr.stroke-width]="selectedConvergenceTab === '01' ? '2.5' : '1.5'" />
-                    <rect x="42" y="37" width="24" height="14" rx="3" fill="rgba(126, 217, 87, 0.2)" />
-                    <text x="54" y="48" fill="#7ED957" font-size="9" font-weight="bold" text-anchor="middle">01</text>
+                    <rect x="42" y="37" width="24" height="14" rx="3" fill="rgba(56, 189, 248, 0.2)" />
+                    <text x="54" y="48" fill="#7DD3FC" font-size="9" font-weight="bold" text-anchor="middle">01</text>
                     <text x="74" y="48" fill="#FFFFFF" font-size="11" font-weight="bold">SYSTEMS &amp; SERVERS</text>
-                    <text x="42" y="68" fill="#7ED957" font-size="8.5" font-weight="bold">Windows Server · Linux · Hyper-V</text>
+                    <text x="42" y="68" fill="#7DD3FC" font-size="8.5" font-weight="bold">Windows Server · Linux · Hyper-V</text>
                     <text x="42" y="82" fill="#8E99A8" font-size="8">Active Directory · Veeam · Zabbix</text>
                     <text x="42" y="100" fill="#667080" font-size="8" font-weight="bold">Uptime SLA: 99.98% · RPO &lt; 15m</text>
                   </g>
@@ -783,7 +783,7 @@ import {
 
               <div class="flex flex-wrap items-center justify-between text-[11px] font-mono-tech text-[var(--text-3)] pt-2 border-t border-[var(--border)] px-2 gap-2">
                 <div class="flex flex-wrap items-center gap-4">
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-1 bg-[#7ED957] rounded-full inline-block"></span><span>Infra &amp; Systems Bus</span></span>
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-1 bg-[#7DD3FC] rounded-full inline-block"></span><span>Infra &amp; Systems Bus</span></span>
                   <span class="flex items-center gap-1.5"><span class="w-2.5 h-1 bg-[#38BDF8] rounded-full inline-block"></span><span>Network &amp; Security Bus</span></span>
                   <span class="flex items-center gap-1.5"><span class="w-2.5 h-1 bg-[#F59E0B] rounded-full inline-block"></span><span>Cloud Delivery Pipeline</span></span>
                   <span class="flex items-center gap-1.5"><span class="w-2.5 h-1 bg-[#A855F7] rounded-full inline-block"></span><span>Distributed Event Bus</span></span>
@@ -796,7 +796,7 @@ import {
             <div *ngIf="selectedDomainData" class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 mb-8 transition-all">
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border)] pb-4 mb-5">
                 <div class="flex items-center gap-3">
-                  <span class="px-3 py-1 rounded font-mono-tech text-xs font-bold" [style.backgroundColor]="selectedDomainData.accentColor" style="color: #0b0b0b;">
+                  <span class="px-3 py-1 rounded font-mono-tech text-xs font-bold" [style.backgroundColor]="selectedDomainData.accentColor" style="color: #090F1C;">
                     {{ selectedDomainData.num }}
                   </span>
                   <div>
@@ -856,7 +856,7 @@ import {
                 </div>
               </div>
 
-              <div class="p-4 rounded-lg border border-[rgba(126,217,87,0.3)] bg-[rgba(126,217,87,0.06)] flex items-start gap-3">
+              <div class="p-4 rounded-lg border border-[rgba(56,189,248,0.3)] bg-[rgba(56,189,248,0.06)] flex items-start gap-3">
                 <span class="text-xl">⚡</span>
                 <div>
                   <div class="font-mono-tech text-xs font-bold text-[var(--accent-text)] uppercase mb-1">
@@ -869,12 +869,12 @@ import {
 
             <!-- 4-Domain Synergy Matrix Grid -->
             <div *ngIf="selectedConvergenceTab === 'all'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-              <div (click)="selectConvergenceTab('01')" class="p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[#7ED957] transition-all cursor-pointer group">
+              <div (click)="selectConvergenceTab('01')" class="p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[#7DD3FC] transition-all cursor-pointer group">
                 <div class="flex items-center justify-between mb-3">
-                  <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-bold bg-[#7ED957] text-[#0b0b0b]">01</span>
-                  <span class="text-[10px] font-mono-tech text-[#7ED957] font-semibold">FOUNDATION</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-bold bg-[#7DD3FC] text-[#090F1C]">01</span>
+                  <span class="text-[10px] font-mono-tech text-[#7DD3FC] font-semibold">FOUNDATION</span>
                 </div>
-                <h5 class="font-mono-tech text-sm font-bold text-[var(--text-1)] group-hover:text-[#7ED957] transition-colors">SYSTEMS &amp; SERVERS</h5>
+                <h5 class="font-mono-tech text-sm font-bold text-[var(--text-1)] group-hover:text-[#7DD3FC] transition-colors">SYSTEMS &amp; SERVERS</h5>
                 <p class="text-xs text-[var(--text-2)] mt-1.5 leading-relaxed">{{ convergenceDomains[0].headline }}</p>
                 <div class="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-[10px] font-mono-tech text-[var(--text-3)]">
                   <span>Uptime SLA: 99.98%</span>
@@ -884,7 +884,7 @@ import {
 
               <div (click)="selectConvergenceTab('02')" class="p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[#38BDF8] transition-all cursor-pointer group">
                 <div class="flex items-center justify-between mb-3">
-                  <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-bold bg-[#38BDF8] text-[#0b0b0b]">02</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-bold bg-[#38BDF8] text-[#090F1C]">02</span>
                   <span class="text-[10px] font-mono-tech text-[#38BDF8] font-semibold">BACKBONE</span>
                 </div>
                 <h5 class="font-mono-tech text-sm font-bold text-[var(--text-1)] group-hover:text-[#38BDF8] transition-colors">ENTERPRISE NETWORK</h5>
@@ -897,7 +897,7 @@ import {
 
               <div (click)="selectConvergenceTab('03')" class="p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[#F59E0B] transition-all cursor-pointer group">
                 <div class="flex items-center justify-between mb-3">
-                  <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-bold bg-[#F59E0B] text-[#0b0b0b]">03</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-bold bg-[#F59E0B] text-[#090F1C]">03</span>
                   <span class="text-[10px] font-mono-tech text-[#F59E0B] font-semibold">CI/CD ENGINE</span>
                 </div>
                 <h5 class="font-mono-tech text-sm font-bold text-[var(--text-1)] group-hover:text-[#F59E0B] transition-colors">CLOUD &amp; DEVOPS</h5>
@@ -910,7 +910,7 @@ import {
 
               <div (click)="selectConvergenceTab('04')" class="p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[#A855F7] transition-all cursor-pointer group">
                 <div class="flex items-center justify-between mb-3">
-                  <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-bold bg-[#A855F7] text-[#0b0b0b]">04</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-bold bg-[#A855F7] text-[#090F1C]">04</span>
                   <span class="text-[10px] font-mono-tech text-[#A855F7] font-semibold">APPLICATION</span>
                 </div>
                 <h5 class="font-mono-tech text-sm font-bold text-[var(--text-1)] group-hover:text-[#A855F7] transition-colors">BACKEND &amp; CQRS</h5>
@@ -935,7 +935,7 @@ import {
                   <button *ngFor="let sc of convergenceScenarios; let i = index; trackBy: trackByScenario" type="button"
                     (click)="selectScenario(i)"
                     [class.bg-[var(--accent)]]="activeScenarioIndex === i"
-                    [style.color]="activeScenarioIndex === i ? (sessionService.currentTheme() === 'light' ? '#FFFFFF' : '#0b0b0b') : ''"
+                    [style.color]="activeScenarioIndex === i ? (sessionService.currentTheme() === 'light' ? '#FFFFFF' : '#090F1C') : ''"
                     [class.font-bold]="activeScenarioIndex === i"
                     [class.bg-[var(--surface-2)]]="activeScenarioIndex !== i"
                     [class.text-[var(--text-2)]]="activeScenarioIndex !== i"
@@ -945,7 +945,7 @@ import {
 
                   <button type="button" (click)="toggleScenarioPlay()"
                     class="px-3 py-1.5 rounded font-mono-tech text-xs font-bold border border-[var(--accent)] transition-all text-[var(--accent-text)] cursor-pointer"
-                    [class.bg-[rgba(126,217,87,0.15)]]="isScenarioAutoPlaying">
+                    [class.bg-[rgba(56,189,248,0.15)]]="isScenarioAutoPlaying">
                     {{ isScenarioAutoPlaying ? '⏸ PAUSE' : '▶ RUN SIMULATION FLOW' }}
                   </button>
                 </div>
@@ -954,7 +954,7 @@ import {
               <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono-tech">
                 <div>
                   <div class="flex items-center gap-2 mb-1 flex-wrap">
-                    <span class="px-2 py-0.5 rounded text-[10px] font-bold" [style.backgroundColor]="activeScenario.badgeColor" style="color: #0b0b0b;">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold" [style.backgroundColor]="activeScenario.badgeColor" style="color: #090F1C;">
                       {{ activeScenario.badge }}
                     </span>
                     <span class="text-xs font-bold text-[var(--text-1)]">{{ activeScenario.title }}</span>
@@ -977,11 +977,11 @@ import {
                         [class.bg-[var(--border)]]="activeScenarioStepIdx !== sIdx"
                         [class.text-[var(--text-2)]]="activeScenarioStepIdx !== sIdx"
                         [style.backgroundColor]="activeScenarioStepIdx === sIdx ? step.badgeColor : null"
-                        [style.color]="activeScenarioStepIdx === sIdx ? '#0b0b0b' : null">
+                        [style.color]="activeScenarioStepIdx === sIdx ? '#090F1C' : null">
                         {{ sIdx + 1 }}
                       </span>
                       <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0" [style.color]="step.badgeColor"
-                        [style.backgroundColor]="'rgba(' + (step.domainNum === '01' ? '126,217,87' : step.domainNum === '02' ? '56,189,248' : step.domainNum === '03' ? '245,158,11' : step.domainNum === '04' ? '168,85,247' : '126,217,87') + ', 0.15)'">
+                        [style.backgroundColor]="'rgba(' + (step.domainNum === '01' ? '125,211,252' : step.domainNum === '02' ? '56,189,248' : step.domainNum === '03' ? '245,158,11' : step.domainNum === '04' ? '168,85,247' : '125,211,252') + ', 0.15)'">
                         [{{ step.domainNum }}] {{ step.domainName }}
                       </span>
                       <span class="text-xs sm:text-sm font-bold text-[var(--text-1)]">{{ step.action }}</span>

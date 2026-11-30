@@ -1,24 +1,29 @@
 <div class="my-story-container w-full max-w-[1500px] mx-auto py-2 sm:py-4">
   <!-- Blueprint Main Card with Cyber Technical Frame (No overflow-hidden so cards can fly from outside) -->
-  <div class="relative rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-7 lg:p-8 shadow-sm">
-    
+  <div
+    class="relative rounded-xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-md p-4 sm:p-7 lg:p-8 shadow-[0_12px_40px_rgba(9,15,28,0.55)]">
+
     <!-- Top Decorative Technical Header Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4 mb-6 sm:mb-8 font-mono-tech text-[10px] sm:text-xs">
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4 mb-6 sm:mb-8 font-mono-tech text-[10px] sm:text-xs">
       <div class="flex items-center gap-2 text-[var(--accent-text)] font-bold uppercase tracking-wider">
-        <span class="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
+        <span
+          class="w-2 h-2 rounded-full bg-[var(--accent-cyan,var(--accent))] shadow-[0_0_6px_rgba(56,189,248,0.8)] animate-pulse"></span>
         <span>{{ storyData?.kicker || 'SYS.CHRONICLE // ORIGIN & TRAJECTORY' }}</span>
       </div>
       <div class="flex items-center gap-4 text-[var(--text-3)]">
         <span class="hidden sm:inline">COORDS: [10.7769° N, 106.7009° E]</span>
-        <span class="px-2 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-2)] font-semibold">
+        <span
+          class="px-2.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-2)] font-semibold">
           STORY // NODE-01
         </span>
       </div>
     </div>
 
-    <!-- Section Title & Subtitle (Image 1:1 match) -->
+    <!-- Section Title & Subtitle -->
     <div class="mb-8">
-      <h2 class="font-mono-tech text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-1)] tracking-tight mb-2">
+      <h2
+        class="font-mono-tech text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-1)] tracking-tight mb-2">
         {{ storyData?.title || 'My story' }}
       </h2>
       <p class="font-mono-tech text-sm sm:text-base text-[var(--accent-text)] font-medium">
@@ -26,11 +31,10 @@
       </p>
     </div>
 
-    <!-- Story Narrative Grid: 4 Core Evolutionary Milestones (4-corner slide-in/out across screen) -->
+    <!-- Story Narrative Grid: 4 Core Evolutionary Milestones -->
     <div #storyGrid class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-10 p-1 relative z-10">
-      <div 
-        *ngFor="let stage of storyData?.stages; let idx = index"
-        class="story-card-corner relative z-10 p-4 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)]/90 backdrop-blur-xs flex flex-col justify-between hover:border-[var(--accent)] group"
+      <div *ngFor="let stage of storyData?.stages; let idx = index"
+        class="story-card-corner relative z-10 p-4 sm:p-5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]/85 backdrop-blur-sm flex flex-col justify-between hover:border-[var(--accent-cyan,var(--accent))] hover:shadow-[0_0_24px_rgba(56,189,248,0.16)] group"
         [ngClass]="{
           'corner-tl': idx === 0,
           'corner-tr': idx === 1,
@@ -38,22 +42,24 @@
           'corner-br': idx === 3,
           'corner-active': storyState === 'active',
           'corner-exit-above': storyState === 'above'
-        }"
-      >
+        }">
         <div class="space-y-3">
           <!-- Step Header & Badge -->
           <div class="flex items-center justify-between">
-            <span class="font-mono-tech text-[11px] font-bold text-[var(--accent-text)] uppercase tracking-widest flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
+            <span
+              class="font-mono-tech text-[11px] font-bold text-[var(--accent-text)] uppercase tracking-widest flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-cyan,var(--accent))]"></span>
               {{ stage.step }}
             </span>
-            <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/30 font-semibold tracking-wider">
+            <span
+              class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-[var(--accent-cyan,var(--accent))]/10 text-[var(--accent-text)] border border-[var(--accent-cyan,var(--accent))]/35 font-semibold tracking-wider">
               {{ stage.badge }}
             </span>
           </div>
 
           <!-- Stage Title -->
-          <h3 class="font-mono-tech text-sm sm:text-base font-bold text-[var(--text-1)] group-hover:text-[var(--accent-text)] transition-colors leading-snug">
+          <h3
+            class="font-mono-tech text-sm sm:text-base font-bold text-[var(--text-1)] group-hover:text-[var(--accent-text)] transition-colors leading-snug">
             {{ stage.title }}
           </h3>
 
@@ -64,11 +70,10 @@
         </div>
 
         <!-- Tags / Technology Stack Footer -->
-        <div class="mt-4 pt-3 border-t border-[var(--border)]/60 flex flex-wrap items-center gap-1.5 font-mono-tech text-[11px]">
-          <span 
-            *ngFor="let tag of stage.tags"
-            class="px-2 py-0.5 rounded bg-[var(--surface)] text-[var(--text-1)] border border-[var(--border)] font-semibold text-[11px] hover:border-[var(--accent)] hover:text-[var(--accent-text)] transition-colors"
-          >
+        <div
+          class="mt-4 pt-3 border-t border-[var(--border)]/60 flex flex-wrap items-center gap-1.5 font-mono-tech text-[11px]">
+          <span *ngFor="let tag of stage.tags"
+            class="px-2 py-0.5 rounded bg-[var(--bg)]/75 text-[var(--text-1)] border border-[var(--border)] font-semibold text-[11px] hover:border-[var(--accent-cyan,var(--accent))] hover:text-[var(--accent-text)] transition-colors">
             {{ tag }}
           </span>
         </div>
@@ -77,17 +82,19 @@
 
     <!-- ======================================================== -->
     <!-- BLUEPRINT VECTOR ARTWORK BANNER                          -->
-    <!-- Schematic illustration of Architecture, Infra & AI       -->
     <!-- ======================================================== -->
-    <div class="w-full rounded-md border border-[var(--border)] bg-[var(--surface-2)]/40 p-4 sm:p-6 overflow-hidden relative">
-      <div class="flex items-center justify-between text-[10px] font-mono-tech text-[var(--text-3)] mb-2 uppercase tracking-wider">
-        <span>{{ storyData?.schematic_title || '// SCHEMATIC ARCHITECTURE :: SOFTWARE · INFRASTRUCTURE · HARDWARE · AI' }}</span>
+    <div class="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)]/60 p-4 sm:p-6 overflow-hidden relative">
+      <div
+        class="flex items-center justify-between text-[10px] font-mono-tech text-[var(--text-3)] mb-2 uppercase tracking-wider">
+        <span>{{ storyData?.schematic_title || '// SCHEMATIC ARCHITECTURE :: SOFTWARE · INFRASTRUCTURE · HARDWARE · AI'
+          }}</span>
         <span class="text-[var(--accent-text)]">{{ storyData?.schematic_spec || 'SYS-SPEC #2025-PROD' }}</span>
       </div>
 
       <!-- Vector Blueprint SVG Scene -->
       <div class="w-full flex items-center justify-center">
-        <svg viewBox="0 0 900 180" class="w-full h-auto max-h-[160px] select-none pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 900 180" class="w-full h-auto max-h-[160px] select-none pointer-events-none"
+          xmlns="http://www.w3.org/2000/svg">
           <defs>
             <!-- Blueprint grid pattern -->
             <pattern id="patternStoryGrid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -109,27 +116,33 @@
           <!-- Left Sector: Software & Clean Architecture Blueprint -->
           <g transform="translate(160, 90)">
             <!-- Outer dashed radar circle -->
-            <circle cx="0" cy="0" r="56" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.6" />
+            <circle cx="0" cy="0" r="56" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="6 4"
+              opacity="0.6" />
             <!-- Architecture concentric rings -->
             <circle cx="0" cy="0" r="44" fill="var(--surface)" stroke="var(--border)" stroke-width="2" />
-            <circle cx="0" cy="0" r="32" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3" />
+            <circle cx="0" cy="0" r="32" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.2"
+              stroke-dasharray="3 3" />
             <circle cx="0" cy="0" r="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
-            
+
             <!-- Code Bracket Glyph in Center -->
-            <text x="0" y="5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="800" fill="var(--accent)">
+            <text x="0" y="5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="14"
+              font-weight="800" fill="var(--accent)">
               &lt;/&gt;
             </text>
 
             <!-- Orbital pulse dot -->
             <circle cx="0" cy="0" r="3" fill="var(--accent)" filter="url(#glowEffect)">
-              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite" />
+              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s"
+                repeatCount="indefinite" />
             </circle>
 
             <!-- Technical label -->
-            <text x="0" y="74" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" font-weight="700" fill="var(--text-1)">
+            <text x="0" y="74" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9"
+              font-weight="700" fill="var(--text-1)">
               SOFTWARE // ARCH
             </text>
-            <text x="0" y="86" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.5" fill="var(--text-3)">
+            <text x="0" y="86" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.5"
+              fill="var(--text-3)">
               .NET · REST API · DATABASE
             </text>
           </g>
@@ -137,17 +150,22 @@
           <!-- Middle Sector: Infrastructure Highway Traces & System Bus -->
           <g>
             <!-- Bus lines with 45 degree bends -->
-            <path d="M 220 90 L 320 90 L 350 60 L 550 60 L 580 90 L 680 90" fill="none" stroke="var(--border)" stroke-width="2" />
-            <path d="M 220 105 L 310 105 L 345 130 L 555 130 L 590 105 L 680 105" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.75" />
-            
+            <path d="M 220 90 L 320 90 L 350 60 L 550 60 L 580 90 L 680 90" fill="none" stroke="var(--border)"
+              stroke-width="2" />
+            <path d="M 220 105 L 310 105 L 345 130 L 555 130 L 590 105 L 680 105" fill="none" stroke="var(--accent)"
+              stroke-width="1.5" stroke-dasharray="8 6" opacity="0.75" />
+
             <!-- Central Node (Infrastructure Console Anchor) -->
             <g transform="translate(450, 95)">
-              <rect x="-75" y="-30" width="150" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" />
+              <rect x="-75" y="-30" width="150" height="42" rx="4" fill="var(--surface)" stroke="var(--border)"
+                stroke-width="1.5" />
               <rect x="-75" y="-30" width="150" height="12" rx="3" fill="var(--surface-2)" />
-              <text x="0" y="-21" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.5" font-weight="bold" fill="var(--accent)">
+              <text x="0" y="-21" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.5"
+                font-weight="bold" fill="var(--accent)">
                 VMWARE · HYPER-V · DEVOPS
               </text>
-              <text x="0" y="-1" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="var(--text-1)">
+              <text x="0" y="-1" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5"
+                font-weight="700" fill="var(--text-1)">
                 SYSTEM INFRASTRUCTURE
               </text>
               <!-- Circuit connector pins -->
@@ -158,22 +176,27 @@
 
             <!-- Traveling Data Packets along the bus -->
             <circle r="3.5" fill="var(--accent)" filter="url(#glowEffect)">
-              <animateMotion dur="4s" repeatCount="indefinite" path="M 220 90 L 320 90 L 350 60 L 550 60 L 580 90 L 680 90" />
+              <animateMotion dur="4s" repeatCount="indefinite"
+                path="M 220 90 L 320 90 L 350 60 L 550 60 L 580 90 L 680 90" />
             </circle>
             <circle r="3" fill="var(--accent)" opacity="0.8">
-              <animateMotion dur="5.5s" repeatCount="indefinite" path="M 680 105 L 590 105 L 555 130 L 345 130 L 310 105 L 220 105" />
+              <animateMotion dur="5.5s" repeatCount="indefinite"
+                path="M 680 105 L 590 105 L 555 130 L 345 130 L 310 105 L 220 105" />
             </circle>
           </g>
 
           <!-- Right Sector: Hardware & AI Integration Core -->
           <g transform="translate(740, 90)">
             <!-- Outer dashed radar circle -->
-            <circle cx="0" cy="0" r="56" fill="none" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7" />
-            
+            <circle cx="0" cy="0" r="56" fill="none" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 4"
+              opacity="0.7" />
+
             <!-- Microchip & AI Neural Die Structure -->
-            <rect x="-26" y="-26" width="52" height="52" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8" />
-            <rect x="-18" y="-18" width="36" height="36" rx="2" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1" />
-            
+            <rect x="-26" y="-26" width="52" height="52" rx="4" fill="var(--surface)" stroke="var(--accent)"
+              stroke-width="1.8" />
+            <rect x="-18" y="-18" width="36" height="36" rx="2" fill="var(--surface-2)" stroke="var(--border)"
+              stroke-width="1" />
+
             <!-- Chip Pins -->
             <!-- Top / Bottom pins -->
             <line x1="-15" y1="-32" x2="-15" y2="-26" stroke="var(--accent)" stroke-width="1.5" />
@@ -196,19 +219,25 @@
             <circle cx="0" cy="0" r="3" fill="#ffffff" />
 
             <!-- Technical label -->
-            <text x="0" y="74" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" font-weight="700" fill="var(--text-1)">
+            <text x="0" y="74" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9"
+              font-weight="700" fill="var(--text-1)">
               INTEGRATION // HARDWARE · AI
             </text>
-            <text x="0" y="86" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.5" fill="var(--text-3)">
+            <text x="0" y="86" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.5"
+              fill="var(--text-3)">
               SDK / DLL · AUTOMATION · AI
             </text>
           </g>
 
           <!-- Technical Corner Coordinates & Markers -->
-          <text x="20" y="25" font-family="'IBM Plex Mono', monospace" font-size="8" fill="var(--text-3)">[PIPELINE: CODE ⇄ INFRA ⇄ HARDWARE ⇄ AI]</text>
-          <text x="880" y="25" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="8" fill="var(--text-3)">SYS-SPEC: FULL-SPECTRUM</text>
-          <text x="20" y="165" font-family="'IBM Plex Mono', monospace" font-size="8" fill="var(--text-3)">NODE-01: FOUNDATION → NODE-04: INTEGRATION</text>
-          <text x="880" y="165" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="8" fill="var(--accent)">STATUS // OPERATIONAL</text>
+          <text x="20" y="25" font-family="'IBM Plex Mono', monospace" font-size="8" fill="var(--text-3)">[PIPELINE:
+            CODE ⇄ INFRA ⇄ HARDWARE ⇄ AI]</text>
+          <text x="880" y="25" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="8"
+            fill="var(--text-3)">SYS-SPEC: FULL-SPECTRUM</text>
+          <text x="20" y="165" font-family="'IBM Plex Mono', monospace" font-size="8" fill="var(--text-3)">NODE-01:
+            FOUNDATION → NODE-04: INTEGRATION</text>
+          <text x="880" y="165" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="8"
+            fill="var(--accent)">STATUS // OPERATIONAL</text>
         </svg>
       </div>
     </div>

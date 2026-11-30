@@ -94,7 +94,7 @@ export const AI_ORCHESTRATOR_STEPS: AiStepDetail[] = [
       {
         sender: 'Filesystem MCP',
         senderRole: 'Workspace Inspection',
-        badgeColor: '#7ED957',
+        badgeColor: '#7DD3FC',
         text: 'Completed extraction of the existing project structure. Handed off the context pack to the Architect Agent.',
       },
     ],
@@ -106,14 +106,14 @@ export const AI_ORCHESTRATOR_STEPS: AiStepDetail[] = [
     leadAi: 'Claude 3.7 (Thinking) & ChatGPT',
     role: 'Lead System Architect',
     statusBadge: 'BLUEPRINT SIGNED',
-    statusColor: '#7ED957',
+    statusColor: '#7DD3FC',
     description:
       'Design a distributed Clean Architecture with CQRS & MediatR, structure the RabbitMQ Topic Exchange, model PostgreSQL + Redis data, and size the Azure AKS infrastructure.',
     logs: [
       {
         sender: 'Claude (Lead Architect)',
         senderRole: 'Distributed System Design',
-        badgeColor: '#7ED957',
+        badgeColor: '#7DD3FC',
         text: 'Established the blueprint: Ingress Nginx (TLS 1.3) -> ASP.NET Core 8 Web API -> RabbitMQ Topic Exchange -> Worker Consumers -> PostgreSQL ACID + Redis Cache.',
       },
       {
@@ -125,7 +125,7 @@ export const AI_ORCHESTRATOR_STEPS: AiStepDetail[] = [
       {
         sender: 'Claude (Lead Architect)',
         senderRole: 'Self-Correction & Prompts',
-        badgeColor: '#7ED957',
+        badgeColor: '#7DD3FC',
         text: 'Self-correction complete: integrated Transactional Outbox & Idempotent Consumer into the system directive. Generated system prompts for the Coder.',
       },
     ],
@@ -188,7 +188,7 @@ export const AI_ORCHESTRATOR_STEPS: AiStepDetail[] = [
       {
         sender: 'QA Testing Subagent',
         senderRole: 'End-to-End Playwright Verification',
-        badgeColor: '#7ED957',
+        badgeColor: '#7DD3FC',
         text: 'Playwright browser test: order placement, inventory deduction, and SignalR WebSocket event broadcast all succeeded 100%. QA loop complete!',
       },
     ],
@@ -219,7 +219,7 @@ export const AI_ORCHESTRATOR_STEPS: AiStepDetail[] = [
       {
         sender: 'Azure Container Registry',
         senderRole: 'Artifact Verification',
-        badgeColor: '#7ED957',
+        badgeColor: '#7DD3FC',
         text: 'Pushed image: registry.azurecr.io/orders-api:v1.4.2 (Digest SHA256: 8f9b4a... verified).',
       },
     ],
@@ -231,26 +231,26 @@ export const AI_ORCHESTRATOR_STEPS: AiStepDetail[] = [
     leadAi: 'DevSecOps Security Agent',
     role: 'Vulnerability & Policy Enforcement',
     statusBadge: '0 VULNERABILITIES',
-    statusColor: '#22C55E',
+    statusColor: '#38BDF8',
     description:
       'Multi-layer security checks: static SAST source scanning (SonarQube), Trivy dependency vulnerability scanning, Gitleaks secret-leak scanning, and OWASP Top 10 compliance verification.',
     logs: [
       {
         sender: 'SonarQube SAST Scanner',
         senderRole: 'Static Code Analysis',
-        badgeColor: '#22C55E',
+        badgeColor: '#38BDF8',
         text: 'Scanned 42 source files: 0 Security Hotspots, 0 Code Smells, Quality Gate status: PASSED (Grade A).',
       },
       {
         sender: 'Trivy Container Scanner',
         senderRole: 'CVE Vulnerability Scan',
-        badgeColor: '#22C55E',
+        badgeColor: '#38BDF8',
         text: 'Scanned image registry.azurecr.io/orders-api:v1.4.2: 0 Critical, 0 High vulnerabilities.',
       },
       {
         sender: 'Gitleaks Secret Scanner',
         senderRole: 'Secret & Key Audit',
-        badgeColor: '#7ED957',
+        badgeColor: '#7DD3FC',
         text: 'Secret-leak detection scan: 0 API keys, 0 JWT tokens found in commit history. DevSecOps standard achieved!',
       },
     ],
@@ -262,14 +262,14 @@ export const AI_ORCHESTRATOR_STEPS: AiStepDetail[] = [
     leadAi: 'Deployment Orchestrator',
     role: 'Zero-Downtime Infrastructure Rollout',
     statusBadge: '3/3 PODS READY',
-    statusColor: '#7ED957',
+    statusColor: '#7DD3FC',
     description:
       'Deploy to Staging for smoke testing, trigger an uninterrupted rolling update on the Azure AKS cluster, and automatically configure Cisco Core Switch VLAN 10 and FortiGate firewall rules.',
     logs: [
       {
         sender: 'Helm Deployment Agent',
         senderRole: 'Kubernetes Rolling Update',
-        badgeColor: '#7ED957',
+        badgeColor: '#7DD3FC',
         text: 'Helm upgrade --install orders-api ./chart: 3/3 Pods Running, Readiness Probes OK, Zero Downtime.',
       },
       {
@@ -293,14 +293,14 @@ export const AI_ORCHESTRATOR_STEPS: AiStepDetail[] = [
     leadAi: 'AI-Ops Telemetry & SRE Auto-Healer',
     role: 'Observability & Autonomous Recovery',
     statusBadge: '99.99% HEALTHY',
-    statusColor: '#22C55E',
+    statusColor: '#38BDF8',
     description:
       'Monitor Prometheus/Grafana NOC, Zabbix SNMP, and analyze anomalous logs. Upon detecting an incident, AI automatically diagnoses it, triggers the Self-Healing Loop, and restores the system to 100%.',
     logs: [
       {
         sender: 'Prometheus & Grafana NOC',
         senderRole: 'Real-time Metrics Observability',
-        badgeColor: '#22C55E',
+        badgeColor: '#38BDF8',
         text: 'Monitoring the production system: throughput 6,420 req/s, P99 latency 12.4ms, CPU 42%, memory 61%.',
       },
       {
@@ -312,7 +312,7 @@ export const AI_ORCHESTRATOR_STEPS: AiStepDetail[] = [
       {
         sender: 'AI Auto-Healer Agent',
         senderRole: 'Autonomous Self-Healing Loop',
-        badgeColor: '#7ED957',
+        badgeColor: '#7DD3FC',
         text: 'Self-healing triggered: automatically scaled +1 pod and evicted stale Redis cache keys. System fully recovered in 4 seconds!',
       },
     ],
@@ -326,7 +326,7 @@ export const CONVERGENCE_DOMAINS: ConvergenceDomain[] = [
     title: 'Systems & Server Infrastructure',
     shortTitle: 'SYSTEMS / SERVERS',
     categoryBadge: 'CORE FOUNDATION',
-    accentColor: '#7ED957',
+    accentColor: '#7DD3FC',
     headline: 'Physical server infrastructure, enterprise virtualization, identity access management, and comprehensive data backup.',
     coreSkills: [
       'Windows Server & Linux (Ubuntu/RHEL)',
@@ -531,7 +531,7 @@ export const CONVERGENCE_DOMAINS: ConvergenceDomain[] = [
     title: 'AI Orchestrator & Autonomous Toolchain',
     shortTitle: 'AI ORCHESTRATOR',
     categoryBadge: 'FORCE MULTIPLIER (10X)',
-    accentColor: '#7ED957',
+    accentColor: '#7DD3FC',
     headline: 'A multi-agent AI orchestration brain connected via MCP, with deep expertise linking all 4 technical pillars.',
     coreSkills: [
       'Claude 3.7 Sonnet (Thinking & Code CLI)',
@@ -574,9 +574,9 @@ export const CONVERGENCE_SCENARIOS: ConvergenceScenario[] = [
       'Simulates a Backend pod suffering a memory leak that crashes the API overnight. Cross-discipline coordination and the AI agent trigger instant self-recovery.',
     steps: [
       { domainNum: '04', domainName: 'Backend CQRS', badgeColor: '#A855F7', action: 'OOM memory spike error on the Checkout Pod', telemetry: 'Pod /api/v1/checkout fails its liveness probe, returning HTTP 503 Service Unavailable.', status: 'CRITICAL' },
-      { domainNum: '01', domainName: 'Server Telemetry', badgeColor: '#7ED957', action: 'Prometheus & Zabbix trigger Alertmanager', telemetry: 'Alertmanager fires a webhook to the Alert Dispatcher: pod crash count > 3 within 60 seconds.', status: 'TRIGGERED' },
+      { domainNum: '01', domainName: 'Server Telemetry', badgeColor: '#7DD3FC', action: 'Prometheus & Zabbix trigger Alertmanager', telemetry: 'Alertmanager fires a webhook to the Alert Dispatcher: pod crash count > 3 within 60 seconds.', status: 'TRIGGERED' },
       { domainNum: '02', domainName: 'Network Security', badgeColor: '#38BDF8', action: 'FortiGate & Ingress perform intelligent traffic failover', telemetry: "Immediately isolates the failed pod's IP and shifts 100% of payment traffic to the standby replica in Zone B.", status: 'ISOLATED' },
-      { domainNum: 'AI', domainName: 'AI Orchestrator', badgeColor: '#7ED957', action: 'Claude Subagent analyzes the crash dump & logs', telemetry: 'Reads the core dump: detects an event-bus loop failing to release memory in the handler. Automatically generates a hotfix commit.', status: 'DIAGNOSED' },
+      { domainNum: 'AI', domainName: 'AI Orchestrator', badgeColor: '#7DD3FC', action: 'Claude Subagent analyzes the crash dump & logs', telemetry: 'Reads the core dump: detects an event-bus loop failing to release memory in the handler. Automatically generates a hotfix commit.', status: 'DIAGNOSED' },
       { domainNum: '03', domainName: 'Cloud / DevOps', badgeColor: '#F59E0B', action: 'Jenkins CI & rolling restart of the AKS cluster', telemetry: 'Builds the hotfix container image, runs automated tests, and performs a zero-downtime AKS rolling update.', status: 'RESOLVED' },
     ],
   },
@@ -593,8 +593,8 @@ export const CONVERGENCE_SCENARIOS: ConvergenceScenario[] = [
       { domainNum: '02', domainName: 'Network Backbone', badgeColor: '#38BDF8', action: 'Cisco L3 & FortiGate absorb 15,000 req/s', telemetry: 'Bandwidth usage rises from 450Mbps to 3.2Gbps. FortiGate activates SYN flood protection & rate limiting.', status: 'PEAK INGRESS' },
       { domainNum: '04', domainName: 'Backend CQRS', badgeColor: '#A855F7', action: 'RabbitMQ Buffer & Redis Cache Boost', telemetry: 'Order-write commands are queued into RabbitMQ; the Read API serves 98.4% of requests from Redis RAM without touching the database.', status: 'BUFFERED' },
       { domainNum: '03', domainName: 'Cloud / DevOps', badgeColor: '#F59E0B', action: 'AKS Horizontal Pod Autoscaling (HPA)', telemetry: 'Kubernetes HPA scales from 4 pods to 24 pods within 35 seconds based on CPU & queue-depth metrics.', status: 'AUTOSCALED' },
-      { domainNum: '01', domainName: 'Systems & Servers', badgeColor: '#7ED957', action: 'Hyper-V Dynamic Memory & I/O Tuning', telemetry: 'Dynamically allocates an extra 32GB RAM to the database server node, keeping disk I/O stable at < 2ms latency.', status: 'STABILIZED' },
-      { domainNum: 'AI', domainName: 'AI Orchestrator', badgeColor: '#7ED957', action: 'Traffic Monitoring & Cost Optimization', telemetry: 'Predicts the post-flash-sale traffic drop-off point and schedules a scale-down to reduce cloud compute costs.', status: 'OPTIMIZED' },
+      { domainNum: '01', domainName: 'Systems & Servers', badgeColor: '#7DD3FC', action: 'Hyper-V Dynamic Memory & I/O Tuning', telemetry: 'Dynamically allocates an extra 32GB RAM to the database server node, keeping disk I/O stable at < 2ms latency.', status: 'STABILIZED' },
+      { domainNum: 'AI', domainName: 'AI Orchestrator', badgeColor: '#7DD3FC', action: 'Traffic Monitoring & Cost Optimization', telemetry: 'Predicts the post-flash-sale traffic drop-off point and schedules a scale-down to reduce cloud compute costs.', status: 'OPTIMIZED' },
     ],
   },
   {
@@ -602,16 +602,16 @@ export const CONVERGENCE_SCENARIOS: ConvergenceScenario[] = [
     title: 'Comprehensive Multi-Layer Zero-Trust Security (End-to-End Zero-Trust)',
     subtitle: 'Blocking intrusion attacks from the network perimeter down to every command line',
     badge: 'ZERO-TRUST DEFENSE',
-    badgeColor: '#7ED957',
+    badgeColor: '#7DD3FC',
     totalTime: '< 10 Seconds',
     description:
       'Protects enterprise digital assets with 4 layers of defense-in-depth, from user authentication to application segmentation.',
     steps: [
-      { domainNum: '01', domainName: 'Identity & Access', badgeColor: '#7ED957', action: 'Microsoft Entra ID & Conditional Access', telemetry: 'Enforces FIDO2/MFA identity verification and checks device compliance status before issuing a token.', status: 'AUTHENTICATED' },
+      { domainNum: '01', domainName: 'Identity & Access', badgeColor: '#7DD3FC', action: 'Microsoft Entra ID & Conditional Access', telemetry: 'Enforces FIDO2/MFA identity verification and checks device compliance status before issuing a token.', status: 'AUTHENTICATED' },
       { domainNum: '02', domainName: 'Network Hardening', badgeColor: '#38BDF8', action: '802.1X NAC & FortiGate Micro-segmentation', telemetry: 'Devices are placed into their designated VLAN, blocking all lateral-movement connections between client machines and the database.', status: 'SEGMENTED' },
       { domainNum: '03', domainName: 'DevSecOps Gate', badgeColor: '#F59E0B', action: 'Trivy & SonarQube Pipeline Scan', telemetry: "Scans find 0 critical CVEs on the container image; a cosign digital signature verifies the build's secure provenance.", status: 'VERIFIED' },
       { domainNum: '04', domainName: 'Backend Security', badgeColor: '#A855F7', action: 'JWT Claims & Anti-Tamper Audit Log', telemetry: 'Encrypts sensitive at-rest data with AES-256 and writes tamper-proof immutable audit logs.', status: 'PROTECTED' },
-      { domainNum: 'AI', domainName: 'AI Security Agent', badgeColor: '#7ED957', action: 'Real-Time Anomalous Behavior Review', telemetry: 'Applies heuristic analysis to the request stream, automatically blocking an IP upon detecting a brute-force or SQLi attack.', status: 'SHIELDED' },
+      { domainNum: 'AI', domainName: 'AI Security Agent', badgeColor: '#7DD3FC', action: 'Real-Time Anomalous Behavior Review', telemetry: 'Applies heuristic analysis to the request stream, automatically blocking an IP upon detecting a brute-force or SQLi attack.', status: 'SHIELDED' },
     ],
   },
 ];

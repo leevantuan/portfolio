@@ -12,7 +12,6 @@
     <app-mobile-hero
       [lang]="lang"
       [UIResource]="UIResource"
-      (viewArchitecture)="openArchitectureModal()"
     ></app-mobile-hero>
   </section>
 
@@ -20,11 +19,6 @@
   <!-- STATIC MOBILE SECTIONS (ORDER MATCHED WITH DESKTOP)      -->
   <!-- ======================================================== -->
   <main class="w-full flex flex-col">
-    <!-- My Story Section -->
-    <section id="story" class="px-3.5">
-      <app-my-story [lang]="lang" [UIResource]="UIResource"></app-my-story>
-    </section>
-
     <!-- Skills Matrix -->
     <section id="skills">
       <app-mobile-skills [lang]="lang" [UIResource]="UIResource"></app-mobile-skills>
@@ -53,11 +47,4 @@
 
   <!-- Engineering Footer -->
   <app-mobile-footer [lang]="lang" [UIResource]="UIResource"></app-mobile-footer>
-
-  <!-- Architecture Modal (Shared) -->
-  <app-diagram-viewer
-    [isOpen]="isDiagramOpen"
-    [lang]="lang"
-    (close)="closeArchitectureModal()"
-  ></app-diagram-viewer>
 </div>
