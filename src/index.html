@@ -16,7 +16,7 @@
       try {
         var manual = localStorage.getItem('theme_manual');
         var saved = localStorage.getItem('theme');
-        var theme = (manual && saved) ? saved : 'dark';
+        var theme = (manual && (saved === 'dark' || saved === 'light')) ? saved : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
         if (theme === 'dark') {
           document.documentElement.classList.add('dark');
