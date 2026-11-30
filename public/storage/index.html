@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storage Vault · Le Van Tuan</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var manual = localStorage.getItem('theme_manual');
+        var saved = localStorage.getItem('theme');
+        var theme = (manual && saved) ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0B0B0B; --surface: #111111; --surface-2: #181818;
+      --border: #333333; --text-1: #F5F5F5; --text-2: #A0A0A0; --text-3: #777777;
+      --accent: #7ED957; --accent-text: #7ED957; --btn-ink: #0B0B0B;
+      --term-bg: #0e1116; --panel-bg: #101318; --panel-border: #262c36;
+      --chip-bg: #161a22; --chip-border: #2d3440;
+      --canvas-bg: #0b0e12; --canvas-border: #222832; --cable-idle: #222834;
+      --node-bg: #12161d; --node-stroke: #262d38; --node-text: #FFFFFF;
+      --console-bg: #11141a; --console-border: #262c38; --console-sub: #202530;
+      --dialogue-bg: rgba(18, 21, 26, 0.85); --dialogue-hover: rgba(22, 26, 33, 0.95);
+      --dialogue-border: rgba(255, 255, 255, 0.08); --dialogue-body: #DDDDDD;
+      --code-bg: #080a0d; --code-border: #222222; --code-text: #7ED957;
+      --pill-border: #2d3442; --pill-text: #888888;
+      --conv-node-bg: #14181F; --conv-core-inner: #1B222C; --conv-sub: #8E99A8; --conv-foot: #667080;
+    }
+    [data-theme="light"] {
+      --bg: #FFFFFF; --surface: #F8FAFC; --surface-2: #F1F5F9;
+      --border: #E2E8F0; --text-1: #0F172A; --text-2: #475569; --text-3: #64748B;
+      --accent: #0066FF; --accent-text: #0066FF; --btn-ink: #FFFFFF;
+      --term-bg: #FFFFFF; --panel-bg: #F8FAFC; --panel-border: #E2E8F0;
+      --chip-bg: #FFFFFF; --chip-border: #CBD5E1;
+      --canvas-bg: #F8FAFC; --canvas-border: #E2E8F0; --cable-idle: #CBD5E1;
+      --node-bg: #FFFFFF; --node-stroke: #CBD5E1; --node-text: #0F172A;
+      --console-bg: #F8FAFC; --console-border: #E2E8F0; --console-sub: #E2E8F0;
+      --dialogue-bg: #FFFFFF; --dialogue-hover: #FFFFFF;
+      --dialogue-border: #E2E8F0; --dialogue-body: #1E293B;
+      --code-bg: #F1F5F9; --code-border: #E2E8F0; --code-text: #0F172A;
+      --pill-border: #CBD5E1; --pill-text: #64748B;
+      --conv-node-bg: #FFFFFF; --conv-core-inner: #EFF6FF; --conv-sub: #475569; --conv-foot: #64748B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-image: linear-gradient(to right, rgba(128,128,128,.07) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(128,128,128,.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      min-height: 100vh;
+    }
+    .mono { font-family: "IBM Plex Mono", Consolas, monospace; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .bar {
+      max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .back { color: var(--text-1); text-decoration: none; font-weight: 700; font-size: 13px; }
+    .back:hover { color: var(--accent-text); }
+    .btn-theme {
+      height: 32px; padding: 0 10px; border-radius: 4px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-1);
+      font-size: 12px; font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 40px 20px 72px; }
+    .kicker { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--accent-text); text-transform: uppercase; margin-bottom: 8px; }
+    h1 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 8px; letter-spacing: -.02em; }
+    .sub { color: var(--text-2); font-size: 14px; margin: 0 0 28px; max-width: 720px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .card:hover { border-color: var(--accent); }
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); font-size: 11px;
+    }
+    .code { background: var(--accent); color: var(--btn-ink); padding: 2px 8px; border-radius: 3px; font-weight: 700; }
+    .path { color: var(--text-3); }
+    h2 { font-size: 19px; margin: 0 0 6px; }
+    .meta { font-size: 12px; color: var(--accent-text); font-weight: 600; margin-bottom: 10px; }
+    p { font-size: 13.5px; color: var(--text-2); line-height: 1.6; margin: 0 0 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      font-size: 11.5px; padding: 4px 10px; border-radius: 4px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text-1); text-decoration: none;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent-text); }
+    .creds {
+      font-size: 11.5px; padding: 8px 10px; border-radius: 4px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2);
+    }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 4px; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .05em; text-decoration: none;
+      background: var(--accent); color: var(--btn-ink); border: 1px solid var(--accent);
+    }
+    .cta:hover { filter: brightness(1.08); }
+
+    /* Shared section spacing */
+    .orch-section { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--border); }
+    .orch-kicker {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: .08em;
+      color: var(--accent-text); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .orch-badge {
+      padding: 2px 8px; border-radius: 4px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .orch-line { width: 32px; height: 2px; background: var(--accent); display: inline-block; }
+    .orch-title { font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; letter-spacing: -.02em; }
+    .orch-sub { font-size: 12.5px; color: var(--accent-text); font-weight: 600; margin: 0 0 28px; }
+    .orch-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: stretch; }
+    @media (min-width: 960px) { .orch-grid { grid-template-columns: 5fr 7fr; } }
+    .orch-left {
+      padding: 22px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .group-block + .group-block { margin-top: 22px; }
+    .group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .group-title { font-size: 11px; font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: .06em; }
+    .group-tag { font-size: 10px; color: var(--text-3); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11.5px; padding: 4px 8px; border-radius: 4px;
+      background: var(--surface-2); color: var(--text-1); border: 1px solid var(--border); font-weight: 500;
+    }
+    .tag:hover { border-color: var(--accent); }
+    .orch-foot {
+      margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
+      font-size: 11.5px; color: var(--text-3); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .dot-pulse {
+      width: 8px; height: 8px; border-radius: 999px; background: var(--accent); display: inline-block;
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    .orch-right {
+      padding: 18px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--term-bg); color: var(--text-1); font-size: 12px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(0,0,0,.14);
+    }
+    .ctrl-box { padding: 10px; border-radius: 5px; background: var(--panel-bg); border: 1px solid var(--panel-border); margin-bottom: 12px; }
+    .ctrl-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--console-sub); font-size: 10px;
+    }
+    .engines { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 6px; font-size: 10px; padding: 2px 0; }
+    .eng-chip { padding: 2px 8px; border-radius: 4px; background: var(--chip-bg); border: 1px solid var(--chip-border); font-weight: 700; }
+    .mcp-bus { text-align: center; font-size: 9px; color: var(--text-3); margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .svg-box { padding: 12px; border-radius: 5px; background: var(--canvas-bg); border: 1px solid var(--canvas-border); margin-bottom: 12px; }
+    .svg-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 10px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--console-sub);
+    }
+    .sim-btn {
+      padding: 4px 10px; font-size: 10px; border-radius: 4px; cursor: pointer;
+      border: 1px solid var(--accent); background: transparent; color: var(--accent-text); font-weight: 700;
+    }
+    .sim-btn.active, .sim-btn:hover { background: var(--accent); color: var(--btn-ink); }
+    .orch-svg { width: 100%; height: auto; display: block; user-select: none; overflow: visible; }
+    .cable-idle { stroke: var(--cable-idle); }
+    @keyframes aiCablePulse { 0% { stroke-dashoffset: 48; } 100% { stroke-dashoffset: 0; } }
+    .ai-cable-flow { stroke-dasharray: 6 8; animation: aiCablePulse 1.4s linear infinite; }
+    .ai-cable-flow-reverse { stroke-dasharray: 4 6; animation: aiCablePulse 1.8s linear infinite reverse; }
+    .ai-stage-node { cursor: pointer; transition: transform .25s ease, filter .25s ease; }
+    .ai-stage-node:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .ai-stage-node.active-node { transform: translateY(-2px); }
+    .ai-stage-node rect.node-rect { fill: var(--node-bg); stroke: var(--node-stroke); stroke-width: 1.5; }
+    .ai-stage-node text.node-title { fill: var(--node-text); }
+    .ai-ping { display: none; transform-box: fill-box; transform-origin: center; }
+    .ai-stage-node.active-node .ai-ping { display: inline; animation: pingRing 1.2s cubic-bezier(0,0,.2,1) infinite; }
+    @keyframes pingRing { 75%, 100% { transform: scale(2); opacity: 0; } }
+    .console-box { padding: 14px; border-radius: 5px; background: var(--console-bg); border: 1px solid var(--console-border); }
+    .pills-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--console-sub);
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 4px; }
+    .step-pill {
+      padding: 3px 8px; font-size: 9.5px; border-radius: 4px; cursor: pointer;
+      border: 1px solid var(--pill-border); background: transparent; color: var(--pill-text);
+    }
+    .step-pill:hover { border-color: var(--accent); color: var(--text-1); }
+    .step-pill.active { background: var(--accent); color: var(--btn-ink); border-color: var(--accent); font-weight: 700; }
+    .status-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; border: 1px solid currentColor; }
+    .step-title { font-size: 12.5px; font-weight: 700; color: var(--text-1); }
+    .step-lead { font-size: 10px; font-weight: 600; color: var(--accent-text); margin-top: 2px; }
+    .step-desc { font-size: 11px; color: var(--text-2); margin: 5px 0 10px; line-height: 1.55; }
+    .logs-wrap { display: flex; flex-direction: column; gap: 8px; max-height: 210px; overflow-y: auto; padding-right: 4px; }
+    .dialogue-card {
+      padding: 8px 10px; background: var(--dialogue-bg); border: 1px solid var(--dialogue-border);
+      border-left-width: 3px; border-radius: 5px;
+    }
+    .dialogue-card:hover { border-color: var(--accent); background: var(--dialogue-hover); }
+    .log-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 10px; }
+    .log-sender { font-weight: 700; }
+    .log-role { font-size: 9px; color: var(--text-3); }
+    .log-text { font-size: 11px; color: var(--dialogue-body); line-height: 1.5; }
+    .log-code {
+      margin-top: 6px; padding: 6px 8px; border-radius: 4px; font-size: 10px;
+      background: var(--code-bg); border: 1px solid var(--code-border); color: var(--code-text); overflow-x: auto;
+    }
+    .console-foot {
+      padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--console-sub);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 10px; color: var(--text-3);
+    }
+
+    /* Grand Unified Convergence Ecosystem */
+    .conv-shell {
+      padding: 28px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); box-shadow: 0 10px 28px rgba(0,0,0,.08);
+    }
+    .conv-head { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
+    .conv-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 10px; }
+    .conv-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .conv-pill {
+      padding: 6px 10px; font-size: 10px; border-radius: 4px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+    }
+    .conv-pill:hover { border-color: var(--accent); color: var(--text-1); }
+    .conv-canvas-wrap {
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      padding: 16px; margin-bottom: 24px; overflow-x: auto;
+    }
+    .conv-canvas-inner { min-width: 700px; max-width: 960px; margin: 0 auto; }
+    .conv-legend {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-3);
+    }
+    .conv-legend-left { display: flex; flex-wrap: wrap; gap: 16px; }
+    .conv-dot-line { width: 12px; height: 4px; border-radius: 99px; display: inline-block; margin-right: 6px; vertical-align: middle; }
+
+    @keyframes photonBusPulse { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
+    @keyframes photonBusPulseReverse { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 40; } }
+    @keyframes coreRipple { 0% { r: 28; opacity: 0.8; } 70% { r: 52; opacity: 0; } 100% { r: 52; opacity: 0; } }
+    @keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .convergence-cable-flow { stroke-dasharray: 5 7; animation: photonBusPulse 1.5s linear infinite; }
+    .convergence-cable-cross { stroke-dasharray: 4 6; animation: photonBusPulseReverse 2s linear infinite; }
+    .convergence-core-ripple { animation: coreRipple 2.2s cubic-bezier(.2,.8,.2,1) infinite; transform-box: view-box; transform-origin: 380px 185px; }
+    .convergence-radar-sweep { animation: radarSpin 12s linear infinite; transform-box: view-box; transform-origin: 380px 185px; }
+    .pillar-node { cursor: pointer; transition: transform .25s ease, filter .25s ease; }
+    .pillar-node:hover { transform: scale(1.02); filter: brightness(1.08); }
+    .pillar-node.active-pillar { filter: drop-shadow(0 0 12px rgba(126,217,87,.45)); }
+    .pillar-rect { fill: var(--conv-node-bg); }
+    .pillar-title { fill: var(--node-text); }
+    .pillar-sub { fill: var(--conv-sub); }
+    .pillar-foot { fill: var(--conv-foot); }
+    .core-outer { fill: var(--conv-node-bg); stroke: var(--accent); stroke-width: 2.5; }
+    .core-inner { fill: var(--conv-core-inner); stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 1; }
+
+    .matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .matrix-card {
+      padding: 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      cursor: pointer; transition: border-color .2s ease; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .matrix-card:hover { border-color: var(--accent); }
+    .detail-box {
+      padding: 22px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); margin-bottom: 24px;
+    }
+    .detail-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .detail-cols { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 20px; }
+    @media (min-width: 900px) { .detail-cols { grid-template-columns: 2fr 1fr; } }
+    .metrics-col { display: grid; gap: 10px; }
+    .metric-card { padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); }
+    .syn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .syn-card { padding: 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); }
+    .super-box {
+      padding: 14px; border-radius: 8px; border: 1px solid rgba(126,217,87,.35);
+      background: rgba(126,217,87,.07); display: flex; align-items: flex-start; gap: 12px;
+    }
+
+    .scen-box { padding: 22px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+    .scen-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .scen-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scen-tab {
+      padding: 6px 12px; font-size: 11px; border-radius: 4px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+    }
+    .scen-tab.active { background: var(--accent); color: var(--btn-ink); border-color: var(--accent); font-weight: 700; }
+    .scen-banner {
+      padding: 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;
+    }
+    .scen-steps { display: flex; flex-direction: column; gap: 10px; }
+    .scen-step {
+      padding: 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); transition: background .2s ease;
+    }
+    .scen-step.step-active { border-left-width: 3px; background: color-mix(in srgb, var(--accent) 8%, var(--surface-2)); }
+    .scen-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .scen-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .scen-num {
+      width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; background: var(--border); color: var(--text-2);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar mono">
+      <a class="back" href="/">← Le Van Tuan · Portfolio</a>
+      <button class="btn-theme mono" id="themeBtn" type="button">THEME</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="kicker mono">// STORAGE VAULT · /storage</div>
+    <h1 class="mono">Static Storage &amp; Knowledge Vault</h1>
+    <p class="sub">Direct access to self-contained engineering documentation, Cisco CCNA–CCNP command &amp; English study hubs, Design Console UI system, 8-Phase AI Orchestration Pipeline, and the Grand Unified Convergence Ecosystem.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="top mono">
+            <span class="code">01 / COMMAND</span>
+            <span class="path">/storage/command/</span>
+          </div>
+          <h2 class="mono">Study Hub · English &amp; Cisco</h2>
+          <div class="meta mono">78 English Lessons · 77 Cisco Commands · 60 Labs · 13 CCNA Guides</div>
+          <p>Self-contained interactive study portal covering Cisco CCNA–CCNP CLI commands, Jeremy's IT Lab practice scenarios, CCNA handbooks, and English for IT (A1–C1).</p>
+          <div class="links mono">
+            <a class="chip" href="/storage/command/cisco.html">Cisco Study Hub ↗</a>
+            <a class="chip" href="/storage/command/english.html">English Hub ↗</a>
+          </div>
+        </div>
+        <div>
+          <a class="cta mono" href="/storage/command/index.html">OPEN COMMAND HUB ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="top mono">
+            <span class="code">02 / DESIGN SYSTEM</span>
+            <span class="path">/storage/design_system/</span>
+          </div>
+          <h2 class="mono">Design Console · UI &amp; IT Fleet</h2>
+          <div class="meta mono">Tone 01–08 Studio · Semantic Tokens · IT Operations Dashboard</div>
+          <p>Unified design system and enterprise IT console featuring design tokens, component matrices, Tone 07/08 technical blueprints, and fleet monitoring views.</p>
+          <div class="links mono">
+            <a class="chip" href="/storage/design_system/tone_design_elt.html">All Tones Explorer ↗</a>
+          </div>
+          <div class="creds mono">Demo login: <strong>test01</strong> / <strong>12345678</strong></div>
+        </div>
+        <div>
+          <a class="cta mono" href="/storage/design_system/index.html">OPEN DESIGN CONSOLE ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- 8-PHASE AI ORCHESTRATOR -->
+    <section id="ai-orchestrator" class="orch-section">
+      <div class="orch-kicker mono">
+        <span class="orch-badge">AI AUTOMATION</span>
+        <span>8-PHASE AI AUTOMATION ORCHESTRATOR</span>
+        <span class="orch-line"></span>
+      </div>
+      <h2 class="orch-title mono">An 8-Phase Orchestration System From Discovery to Self-Healing</h2>
+      <p class="orch-sub mono">Claude Code · ChatGPT · Gemini · MCP &amp; Skills · 8-Phase Lifecycle · Autonomous Self-Healing</p>
+
+      <div class="orch-grid">
+        <div class="orch-left">
+          <div>
+            <div class="group-block">
+              <div class="group-head mono">
+                <span class="group-title">AI Models &amp; Coding Agents</span>
+                <span class="group-tag">MULTI-MODEL</span>
+              </div>
+              <div class="tags mono">
+                <span class="tag">Claude Code CLI</span>
+                <span class="tag">Claude 3.7 Sonnet</span>
+                <span class="tag">ChatGPT o3-mini</span>
+                <span class="tag">Gemini 2.0 Pro</span>
+                <span class="tag">Cursor &amp; Antigravity IDE</span>
+              </div>
+            </div>
+
+            <div class="group-block">
+              <div class="group-head mono">
+                <span class="group-title">MCP Protocol &amp; Agent Tooling</span>
+                <span class="group-tag">MCP STACK</span>
+              </div>
+              <div class="tags mono">
+                <span class="tag">Model Context Protocol (MCP)</span>
+                <span class="tag">Custom MCP Server Dev</span>
+                <span class="tag">Multi-Agent Orchestration</span>
+                <span class="tag">Subagent Swarm Dispatch</span>
+                <span class="tag">Context &amp; Prompt Specs</span>
+              </div>
+            </div>
+
+            <div class="group-block">
+              <div class="group-head mono">
+                <span class="group-title">Autonomous Lifecycle &amp; Self-Healing</span>
+                <span class="group-tag">8-PHASE LOOP</span>
+              </div>
+              <div class="tags mono">
+                <span class="tag">8-Phase End-to-End Pipeline</span>
+                <span class="tag">Automated TDD &amp; xUnit Tests</span>
+                <span class="tag">DevSecOps SAST &amp; Trivy Scan</span>
+                <span class="tag">Zero-Downtime Deployment</span>
+                <span class="tag">Autonomous Self-Healing Loop</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="orch-foot mono">
+            <span style="display:flex;align-items:center;gap:6px;">
+              <span class="dot-pulse"></span>
+              AUTONOMY: <strong style="color:var(--text-1)">8-PHASE CLOSED LOOP</strong>
+            </span>
+            <span>MTTR: <strong style="color:var(--accent-text)">&lt; 4s AUTO-FIX</strong></span>
+          </div>
+        </div>
+
+        <div class="orch-right mono">
+          <div>
+            <div class="ctrl-box">
+              <div class="ctrl-top">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="dot-pulse"></span>
+                  <strong style="color:var(--text-1)">AI ENGINEERING ORCHESTRATION LAYER</strong>
+                </div>
+                <span style="color:var(--accent-text);font-weight:700;">08/08 PHASES ACTIVE</span>
+              </div>
+              <div class="engines">
+                <span class="eng-chip" style="color:#22C55E;">CLAUDE CODE CLI</span>
+                <span style="color:var(--text-3);">&bull;</span>
+                <span class="eng-chip" style="color:#0284C7;">CHATGPT o3-MINI</span>
+                <span style="color:var(--text-3);">&bull;</span>
+                <span class="eng-chip" style="color:#D97706;">GEMINI 2.0 PRO</span>
+              </div>
+              <div class="mcp-bus">
+                <span>═══════</span>
+                <span>MCP PROTOCOL &amp; SUBAGENTS DISPATCH</span>
+                <span>═══════</span>
+              </div>
+            </div>
+
+            <div class="svg-box">
+              <div class="svg-head">
+                <span style="color:#0284C7;font-weight:700;">8-PHASE AUTOMATED ENGINEERING PIPELINE</span>
+                <button class="sim-btn mono" id="simBtn" type="button">▶ AUTO SIMULATION</button>
+              </div>
+              <svg viewBox="0 0 680 175" class="orch-svg">
+                <defs>
+                  <filter id="aiPulseGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="2.5" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+
+                <line x1="135" y1="36" x2="185" y2="36" class="cable-idle" stroke-width="2" />
+                <line x1="135" y1="36" x2="185" y2="36" stroke="#38bdf8" stroke-width="2" class="ai-cable-flow" />
+                <line x1="305" y1="36" x2="355" y2="36" class="cable-idle" stroke-width="2" />
+                <line x1="305" y1="36" x2="355" y2="36" stroke="var(--accent)" stroke-width="2" class="ai-cable-flow" filter="url(#aiPulseGlow)" />
+                <line x1="475" y1="36" x2="525" y2="36" class="cable-idle" stroke-width="2" />
+                <line x1="475" y1="36" x2="525" y2="36" stroke="#F59E0B" stroke-width="2" class="ai-cable-flow" />
+
+                <path d="M 585 58 Q 500 84 415 58" fill="none" stroke="#A855F7" stroke-width="1.5" class="ai-cable-flow-reverse" />
+                <text x="500" y="80" fill="#A855F7" font-size="7" text-anchor="middle" font-family="'IBM Plex Mono', monospace">QA Fix Loop ↺</text>
+
+                <path d="M 645 36 Q 675 36 675 78 T 645 118 L 135 118" fill="none" class="cable-idle" stroke-width="2" />
+                <path d="M 645 36 Q 675 36 675 78 T 645 118 L 135 118" fill="none" stroke="#38bdf8" stroke-width="2" class="ai-cable-flow" />
+
+                <line x1="135" y1="118" x2="185" y2="118" class="cable-idle" stroke-width="2" />
+                <line x1="135" y1="118" x2="185" y2="118" stroke="#38bdf8" stroke-width="2" class="ai-cable-flow" />
+                <line x1="305" y1="118" x2="355" y2="118" class="cable-idle" stroke-width="2" />
+                <line x1="305" y1="118" x2="355" y2="118" stroke="#22c55e" stroke-width="2" class="ai-cable-flow" />
+                <line x1="475" y1="118" x2="525" y2="118" class="cable-idle" stroke-width="2" />
+                <line x1="475" y1="118" x2="525" y2="118" stroke="var(--accent)" stroke-width="2" class="ai-cable-flow" filter="url(#aiPulseGlow)" />
+
+                <path d="M 585 138 Q 500 172 415 138" fill="none" stroke="#22c55e" stroke-width="2" class="ai-cable-flow-reverse" filter="url(#aiPulseGlow)" />
+                <text x="500" y="165" fill="#22c55e" font-size="8" font-weight="bold" text-anchor="middle" font-family="'IBM Plex Mono', monospace">Autonomous Self-Healing Loop ↺</text>
+
+                <g class="ai-stage-node" data-step="1" data-color="#38bdf8" data-darkbg="#10222e">
+                  <rect class="node-rect" x="15" y="18" width="120" height="38" rx="4" />
+                  <circle cx="28" cy="37" r="3" fill="#38bdf8" />
+                  <circle cx="28" cy="37" r="6" fill="#38bdf8" opacity="0.3" class="ai-ping" />
+                  <text class="node-title" x="38" y="32" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">01. DISCOVER</text>
+                  <text x="38" y="44" fill="#38bdf8" font-size="7.5" font-family="'IBM Plex Mono', monospace">Researcher · Gemini</text>
+                </g>
+
+                <g class="ai-stage-node" data-step="2" data-color="var(--accent)" data-darkbg="#16281a">
+                  <rect class="node-rect" x="185" y="18" width="120" height="38" rx="4" />
+                  <circle cx="198" cy="37" r="3" fill="var(--accent)" />
+                  <circle cx="198" cy="37" r="6" fill="var(--accent)" opacity="0.3" class="ai-ping" />
+                  <text class="node-title" x="208" y="32" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">02. ARCHITECT</text>
+                  <text x="208" y="44" fill="var(--accent)" font-size="7.5" font-family="'IBM Plex Mono', monospace">Claude 3.7 · Specs</text>
+                </g>
+
+                <g class="ai-stage-node" data-step="3" data-color="#F59E0B" data-darkbg="#2b1f0d">
+                  <rect class="node-rect" x="355" y="18" width="120" height="38" rx="4" />
+                  <circle cx="368" cy="37" r="3" fill="#F59E0B" />
+                  <circle cx="368" cy="37" r="6" fill="#F59E0B" opacity="0.3" class="ai-ping" />
+                  <text class="node-title" x="378" y="32" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">03. IMPLEMENT</text>
+                  <text x="378" y="44" fill="#F59E0B" font-size="7.5" font-family="'IBM Plex Mono', monospace">Claude Code · MCP</text>
+                </g>
+
+                <g class="ai-stage-node" data-step="4" data-color="#A855F7" data-darkbg="#25132d">
+                  <rect class="node-rect" x="525" y="18" width="120" height="38" rx="4" />
+                  <circle cx="538" cy="37" r="3" fill="#A855F7" />
+                  <circle cx="538" cy="37" r="6" fill="#A855F7" opacity="0.3" class="ai-ping" />
+                  <text class="node-title" x="548" y="32" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">04. VERIFY</text>
+                  <text x="548" y="44" fill="#A855F7" font-size="7.5" font-family="'IBM Plex Mono', monospace">QA · xUnit · Tests</text>
+                </g>
+
+                <g class="ai-stage-node" data-step="5" data-color="#38bdf8" data-darkbg="#10222e">
+                  <rect class="node-rect" x="15" y="100" width="120" height="38" rx="4" />
+                  <circle cx="28" cy="119" r="3" fill="#38bdf8" />
+                  <circle cx="28" cy="119" r="6" fill="#38bdf8" opacity="0.3" class="ai-ping" />
+                  <text class="node-title" x="38" y="114" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">05. BUILD</text>
+                  <text x="38" y="126" fill="#38bdf8" font-size="7.5" font-family="'IBM Plex Mono', monospace">Jenkins CI · Docker</text>
+                </g>
+
+                <g class="ai-stage-node" data-step="6" data-color="#22C55E" data-darkbg="#112918">
+                  <rect class="node-rect" x="185" y="100" width="120" height="38" rx="4" />
+                  <circle cx="198" cy="119" r="3" fill="#22C55E" />
+                  <circle cx="198" cy="119" r="6" fill="#22C55E" opacity="0.3" class="ai-ping" />
+                  <text class="node-title" x="208" y="114" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">06. SECURITY</text>
+                  <text x="208" y="126" fill="#22C55E" font-size="7.5" font-family="'IBM Plex Mono', monospace">SAST · Trivy · Audit</text>
+                </g>
+
+                <g class="ai-stage-node" data-step="7" data-color="var(--accent)" data-darkbg="#16281a">
+                  <rect class="node-rect" x="355" y="100" width="120" height="38" rx="4" />
+                  <circle cx="368" cy="119" r="3" fill="var(--accent)" />
+                  <circle cx="368" cy="119" r="6" fill="var(--accent)" opacity="0.3" class="ai-ping" />
+                  <text class="node-title" x="378" y="114" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">07. DEPLOY</text>
+                  <text x="378" y="126" fill="var(--accent)" font-size="7.5" font-family="'IBM Plex Mono', monospace">Azure AKS · Cisco</text>
+                </g>
+
+                <g class="ai-stage-node" data-step="8" data-color="#22C55E" data-darkbg="#16281a">
+                  <rect class="node-rect" x="525" y="100" width="120" height="38" rx="4" />
+                  <circle cx="538" cy="119" r="3" fill="#22C55E" />
+                  <circle cx="538" cy="119" r="6" fill="#22C55E" opacity="0.3" class="ai-ping" />
+                  <text class="node-title" x="548" y="114" font-size="8.5" font-weight="bold" font-family="'IBM Plex Mono', monospace">08. OPERATE</text>
+                  <text x="548" y="126" fill="#22C55E" font-size="7.5" font-family="'IBM Plex Mono', monospace">Grafana · Self-Heal</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="console-box">
+              <div class="pills-bar">
+                <div class="pills" id="stepPills"></div>
+                <span class="status-badge" id="stepStatusBadge"></span>
+              </div>
+              <div class="step-title" id="stepTitle"></div>
+              <div class="step-lead" id="stepLead"></div>
+              <div class="step-desc" id="stepDesc"></div>
+              <div class="logs-wrap" id="stepLogs"></div>
+            </div>
+          </div>
+
+          <div class="console-foot">
+            <span>PIPELINE: <strong style="color:var(--text-1)">Autonomous Multi-Agent Collaboration Engine</strong></span>
+            <span style="color:#22C55E;font-weight:700;">● MCP PROTOCOL ACTIVE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAND UNIFIED CONVERGENCE ECOSYSTEM -->
+    <section id="convergence-ecosystem" class="orch-section">
+      <div class="conv-shell">
+        <div class="conv-head">
+          <div class="kicker mono" style="margin-bottom:6px;">
+            <span class="dot-pulse" style="margin-right:6px;"></span>
+            // GRAND UNIFIED ENTERPRISE BLUEPRINT
+          </div>
+          <h2 class="orch-title mono">Grand Unified Convergence Ecosystem (4 Domains + AI Layer)</h2>
+          <div class="conv-head-row">
+            <p style="max-width:640px;margin:0;font-size:13px;">
+              Not merely fragmented skills — but a coherent, resonant integration between Systems Infrastructure (01), Enterprise Networking &amp; Security (02), Cloud &amp; DevOps (03), and Backend CQRS Microservices (04), amplified 10x by the AI Orchestrator Brain.
+            </p>
+            <div class="conv-pills mono" id="convPills">
+              <button type="button" class="conv-pill mono" data-tab="all" data-color="var(--accent)">● ALL CONVERGENCE</button>
+              <button type="button" class="conv-pill mono" data-tab="01" data-color="#7ED957">01 INFRA</button>
+              <button type="button" class="conv-pill mono" data-tab="02" data-color="#38BDF8">02 NETWORK</button>
+              <button type="button" class="conv-pill mono" data-tab="03" data-color="#F59E0B">03 DEVOPS</button>
+              <button type="button" class="conv-pill mono" data-tab="04" data-color="#A855F7">04 BACKEND</button>
+              <button type="button" class="conv-pill mono" data-tab="ai" data-color="var(--accent)">✦ AI LAYER</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="conv-canvas-wrap">
+          <div class="conv-canvas-inner">
+            <svg viewBox="0 0 760 370" class="orch-svg mono">
+              <defs>
+                <radialGradient id="aiHubGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#7ED957" stop-opacity="0.35" />
+                  <stop offset="60%" stop-color="#7ED957" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#7ED957" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="cableGrad01to02" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#7ED957" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+                <linearGradient id="cableGrad03to04" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F59E0B" />
+                  <stop offset="100%" stop-color="#A855F7" />
+                </linearGradient>
+              </defs>
+
+              <g opacity="0.12" stroke="currentColor" stroke-dasharray="2 6">
+                <line x1="20" y1="185" x2="740" y2="185" />
+                <line x1="380" y1="20" x2="380" y2="350" />
+                <circle cx="380" cy="185" r="140" fill="none" />
+              </g>
+
+              <path d="M 145 115 L 145 255" fill="none" stroke="url(#cableGrad01to02)" stroke-width="2.5" class="convergence-cable-flow" />
+              <text x="155" y="185" fill="var(--text-3)" font-size="9" font-weight="bold">LACP 802.3ad · 20Gbps</text>
+
+              <path d="M 615 115 L 615 255" fill="none" stroke="url(#cableGrad03to04)" stroke-width="2.5" class="convergence-cable-flow" />
+              <text x="500" y="185" fill="var(--text-3)" font-size="9" font-weight="bold" text-anchor="end">AKS Deployment · OCI Images</text>
+
+              <path d="M 260 70 L 500 70" fill="none" stroke="#7ED957" stroke-width="1.8" stroke-opacity="0.6" class="convergence-cable-cross" />
+              <text x="380" y="62" fill="#16A34A" font-size="9" font-weight="bold" text-anchor="middle">Entra ID Sync · Hybrid Runners</text>
+
+              <path d="M 260 300 L 500 300" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-opacity="0.6" class="convergence-cable-cross" />
+              <text x="380" y="318" fill="#0284C7" font-size="9" font-weight="bold" text-anchor="middle">FortiGate WAF · TLS 1.3 · Rate Limit</text>
+
+              <line x1="380" y1="185" x2="260" y2="85" stroke="#7ED957" stroke-width="2" class="convergence-cable-flow" />
+              <line x1="380" y1="185" x2="260" y2="285" stroke="#38BDF8" stroke-width="2" class="convergence-cable-flow" />
+              <line x1="380" y1="185" x2="500" y2="85" stroke="#F59E0B" stroke-width="2" class="convergence-cable-flow" />
+              <line x1="380" y1="185" x2="500" y2="285" stroke="#A855F7" stroke-width="2" class="convergence-cable-flow" />
+
+              <g class="convergence-radar-sweep" opacity="0.35">
+                <line x1="380" y1="185" x2="380" y2="45" stroke="#7ED957" stroke-width="2" />
+              </g>
+
+              <circle cx="380" cy="185" r="70" fill="url(#aiHubGlow)" />
+              <circle cx="380" cy="185" r="36" fill="none" stroke="#7ED957" stroke-width="1.5" class="convergence-core-ripple" />
+
+              <g class="pillar-node" data-tab="ai" data-accent="var(--accent)">
+                <circle cx="380" cy="185" r="42" class="core-outer" />
+                <circle cx="380" cy="185" r="35" class="core-inner" />
+                <text x="380" y="177" fill="var(--accent-text)" font-size="10" font-weight="900" text-anchor="middle" letter-spacing="1">AI ORCHESTRATOR</text>
+                <text x="380" y="191" class="pillar-title" font-size="8.5" font-weight="bold" text-anchor="middle">MCP NEURAL CORE</text>
+                <text x="380" y="202" fill="var(--text-3)" font-size="7.5" text-anchor="middle">Claude · ChatGPT · Gemini</text>
+              </g>
+
+              <g class="pillar-node" data-tab="01" data-accent="#7ED957">
+                <rect class="pillar-rect" x="30" y="25" width="230" height="90" rx="8" stroke="rgba(126, 217, 87, 0.45)" stroke-width="1.5" />
+                <rect x="42" y="37" width="24" height="14" rx="3" fill="rgba(126, 217, 87, 0.2)" />
+                <text x="54" y="48" fill="#16A34A" font-size="9" font-weight="bold" text-anchor="middle">01</text>
+                <text class="pillar-title" x="74" y="48" font-size="11" font-weight="bold">SYSTEMS &amp; SERVERS</text>
+                <text x="42" y="68" fill="#16A34A" font-size="8.5" font-weight="bold">Windows Server · Linux · Hyper-V</text>
+                <text class="pillar-sub" x="42" y="82" font-size="8">Active Directory · Veeam · Zabbix</text>
+                <text class="pillar-foot" x="42" y="100" font-size="8" font-weight="bold">Uptime SLA: 99.98% · RPO &lt; 15m</text>
+              </g>
+
+              <g class="pillar-node" data-tab="02" data-accent="#38BDF8">
+                <rect class="pillar-rect" x="30" y="255" width="230" height="90" rx="8" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.5" />
+                <rect x="42" y="267" width="24" height="14" rx="3" fill="rgba(56, 189, 248, 0.2)" />
+                <text x="54" y="278" fill="#0284C7" font-size="9" font-weight="bold" text-anchor="middle">02</text>
+                <text class="pillar-title" x="74" y="278" font-size="11" font-weight="bold">ENTERPRISE NETWORK</text>
+                <text x="42" y="298" fill="#0284C7" font-size="8.5" font-weight="bold">Cisco L3 · FortiGate · UniFi SDN</text>
+                <text class="pillar-sub" x="42" y="312" font-size="8">VLAN Trunks · OSPF · IPsec · 802.1X</text>
+                <text class="pillar-foot" x="42" y="330" font-size="8" font-weight="bold">Core Bandwidth: 20Gbps · Zero-Trust</text>
+              </g>
+
+              <g class="pillar-node" data-tab="03" data-accent="#F59E0B">
+                <rect class="pillar-rect" x="500" y="25" width="230" height="90" rx="8" stroke="rgba(245, 158, 11, 0.45)" stroke-width="1.5" />
+                <rect x="512" y="37" width="24" height="14" rx="3" fill="rgba(245, 158, 11, 0.2)" />
+                <text x="524" y="48" fill="#D97706" font-size="9" font-weight="bold" text-anchor="middle">03</text>
+                <text class="pillar-title" x="544" y="48" font-size="11" font-weight="bold">CLOUD &amp; DEVOPS</text>
+                <text x="512" y="68" fill="#D97706" font-size="8.5" font-weight="bold">Azure AKS · Docker · Helm</text>
+                <text class="pillar-sub" x="512" y="82" font-size="8">Jenkins · GitHub Actions · Terraform</text>
+                <text class="pillar-foot" x="512" y="100" font-size="8" font-weight="bold">Lead Time: &lt; 4m · 100% CI Scan</text>
+              </g>
+
+              <g class="pillar-node" data-tab="04" data-accent="#A855F7">
+                <rect class="pillar-rect" x="500" y="255" width="230" height="90" rx="8" stroke="rgba(168, 85, 247, 0.45)" stroke-width="1.5" />
+                <rect x="512" y="267" width="24" height="14" rx="3" fill="rgba(168, 85, 247, 0.2)" />
+                <text x="524" y="278" fill="#9333EA" font-size="9" font-weight="bold" text-anchor="middle">04</text>
+                <text class="pillar-title" x="544" y="278" font-size="11" font-weight="bold">BACKEND &amp; CQRS</text>
+                <text x="512" y="298" fill="#9333EA" font-size="8.5" font-weight="bold">ASP.NET Core 8 · Clean Arch · CQRS</text>
+                <text class="pillar-sub" x="512" y="312" font-size="8">RabbitMQ Bus · PostgreSQL · Redis</text>
+                <text class="pillar-foot" x="512" y="330" font-size="8" font-weight="bold">10k+ RPS · P99 &lt; 35ms · Outbox</text>
+              </g>
+            </svg>
+          </div>
+          <div class="conv-legend mono">
+            <div class="conv-legend-left">
+              <span><span class="conv-dot-line" style="background:#7ED957;"></span>Infra &amp; Systems Bus</span>
+              <span><span class="conv-dot-line" style="background:#38BDF8;"></span>Network &amp; Security Bus</span>
+              <span><span class="conv-dot-line" style="background:#F59E0B;"></span>Cloud Delivery Pipeline</span>
+              <span><span class="conv-dot-line" style="background:#A855F7;"></span>Distributed Event Bus</span>
+            </div>
+            <span style="color:var(--accent-text);font-weight:700;">● REAL-TIME SYNAPSE PROTOCOL ACTIVE</span>
+          </div>
+        </div>
+
+        <div id="convDetailBox" class="detail-box hidden"></div>
+        <div id="convMatrixGrid" class="matrix-grid"></div>
+
+        <div class="scen-box">
+          <div class="scen-head">
+            <div>
+              <div class="kicker mono" style="margin-bottom:4px;font-size:10px;">// CROSS-DISCIPLINE REAL-WORLD EVIDENCE</div>
+              <h3 class="mono" style="margin:0 0 4px;font-size:18px;">End-to-End System Operation Scenarios</h3>
+              <p style="margin:0;font-size:12px;">Demonstrating how the 4 disciplines and the AI Agent collaborate seamlessly under demanding scenarios.</p>
+            </div>
+            <div class="scen-tabs mono" id="scenTabs"></div>
+          </div>
+          <div class="scen-banner mono" id="scenBanner"></div>
+          <div class="scen-steps mono" id="scenSteps"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeBtn');
+      function sync() {
+        var t = document.documentElement.getAttribute('data-theme') || 'dark';
+        btn.textContent = t === 'dark' ? '🌙 DARK' : '☀️ LIGHT';
+      }
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', cur);
+        try { localStorage.setItem('theme', cur); localStorage.setItem('theme_manual', 'true'); } catch (e) {}
+        sync();
+        renderStep();
+        renderConvergence();
+      });
+      sync();
+
+      function el(tag, cls, text) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      /* 8-Phase AI Orchestrator */
+      var aiSteps = [
+        {
+          step: 1, title: '01. DISCOVER & REQUIREMENT ANALYSIS', shortName: 'DISCOVER',
+          leadAi: 'Researcher Agent (Gemini 2.0 & ChatGPT)', role: 'Context Research & Scope Boundary',
+          statusBadge: 'SRS VERIFIED', statusColor: '#0284C7',
+          description: 'Research business requirements, search 1M+ tokens of RFC documentation, audit the current codebase, define feature boundaries, and verify technical dependencies.',
+          logs: [
+            { sender: 'Researcher Subagent', senderRole: 'Requirement Engineering', badgeColor: '#0284C7', text: 'Problem received: Upgrade the payment and order-processing flow to sustain 10,000 req/s of uninterrupted distributed load.' },
+            { sender: 'Gemini 2.0 (Context Engine)', senderRole: 'Deep Codebase & RFC Scan', badgeColor: '#D97706', text: 'Scanned 120 pages of RFC documentation, the legacy database schema, and JWT auth specs: confirmed microservice boundaries and the authorization mechanism.' },
+            { sender: 'Filesystem MCP', senderRole: 'Workspace Inspection', badgeColor: '#16A34A', text: 'Completed extraction of the existing project structure. Handed off the context pack to the Architect Agent.' }
+          ]
+        },
+        {
+          step: 2, title: '02. ARCHITECT & SYSTEM BLUEPRINTING', shortName: 'ARCHITECT',
+          leadAi: 'Claude 3.7 (Thinking) & ChatGPT', role: 'Lead System Architect',
+          statusBadge: 'BLUEPRINT SIGNED', statusColor: '#16A34A',
+          description: 'Design a distributed Clean Architecture with CQRS & MediatR, structure the RabbitMQ Topic Exchange, model PostgreSQL + Redis data, and size the Azure AKS infrastructure.',
+          logs: [
+            { sender: 'Claude (Lead Architect)', senderRole: 'Distributed System Design', badgeColor: '#16A34A', text: 'Established the blueprint: Ingress Nginx (TLS 1.3) -> ASP.NET Core 8 Web API -> RabbitMQ Topic Exchange -> Worker Consumers -> PostgreSQL ACID + Redis Cache.' },
+            { sender: 'ChatGPT (Adversarial Critic)', senderRole: 'Risk & Edge-Case Review', badgeColor: '#0284C7', text: 'Critique: Flagged a duplicate-order risk during network instability between the message bus and the database. Requested adding the Outbox Pattern.' },
+            { sender: 'Claude (Lead Architect)', senderRole: 'Self-Correction & Prompts', badgeColor: '#16A34A', text: 'Self-correction complete: integrated Transactional Outbox & Idempotent Consumer into the system directive. Generated system prompts for the Coder.' }
+          ]
+        },
+        {
+          step: 3, title: '03. IMPLEMENTATION & CODE SYNTHESIS', shortName: 'IMPLEMENT',
+          leadAi: 'Claude Code CLI & Coding Subagents', role: 'Hands-on Synthesizer (MCP Enabled)',
+          statusBadge: 'CODE SYNTHESIZED', statusColor: '#D97706',
+          description: 'Claude Code connects MCP tools (Git, Database, Filesystem, Terminal) to create a feature branch, generate C# .NET 8 source code, and configure Entity Framework and Kubernetes YAML.',
+          logs: [
+            { sender: 'Claude Code CLI', senderRole: 'MCP Git Tool', badgeColor: '#D97706', text: 'Executed command: git checkout -b feature/event-driven-orders' },
+            { sender: 'Claude Code CLI', senderRole: 'Code Generation', badgeColor: '#D97706', text: 'Generated complete source: CreateOrderCommandHandler.cs (CQRS + MediatR + FluentValidation + Redis Cache).', codeSnippet: 'public async Task<OrderResponse> Handle(CreateOrderCommand cmd, CancellationToken ct) { ... }' },
+            { sender: 'Claude Code CLI', senderRole: 'Infrastructure as Code', badgeColor: '#D97706', text: 'Initialized k8s-deployment.yaml and Helm values configuring CPU limits 500m, memory 1Gi on Azure AKS.' }
+          ]
+        },
+        {
+          step: 4, title: '04. VERIFY, TESTING & QA FAIL LOOP', shortName: 'VERIFY',
+          leadAi: 'Reviewer Agent & QA Subagent', role: 'Automated Testing & Self-Healing',
+          statusBadge: '16/16 TESTS PASSED', statusColor: '#9333EA',
+          description: 'Run comprehensive testing: Unit Tests (xUnit), Integration Tests (TestContainers), API endpoint tests, and E2E browser tests (Playwright). On failure, bugs are automatically routed back to the Coder for an immediate fix.',
+          logs: [
+            { sender: 'Reviewer Subagent', senderRole: 'Code Style & Linter Audit', badgeColor: '#9333EA', text: 'Verified Clean Architecture compliance: 0 linter warnings, correctly layered Domain/Application/Infrastructure.' },
+            { sender: 'QA Testing Subagent', senderRole: 'xUnit Test Runner', badgeColor: '#9333EA', text: 'Ran command: dotnet test --filter Category=UnitAndIntegration (16/16 tests PASSED — 1.84s).' },
+            { sender: 'QA Testing Subagent', senderRole: 'End-to-End Playwright Verification', badgeColor: '#16A34A', text: 'Playwright browser test: order placement, inventory deduction, and SignalR WebSocket event broadcast all succeeded 100%. QA loop complete!' }
+          ]
+        },
+        {
+          step: 5, title: '05. BUILD & CONTAINER REGISTRY CI/CD', shortName: 'BUILD',
+          leadAi: 'Release Agent & Jenkins Pipeline', role: 'Automated CI/CD Packaging',
+          statusBadge: 'IMAGE PUSHED ACR', statusColor: '#0284C7',
+          description: 'A git push triggers the Jenkins CI webhook: compiles the source code, runs automated tests, builds a size-optimized multi-stage Docker image, and pushes it to Azure Container Registry.',
+          logs: [
+            { sender: 'Jenkins CI Engine', senderRole: 'Pipeline Trigger', badgeColor: '#0284C7', text: 'Webhook received: commit #b84f29a. Starting pipeline #142 (Stage: Checkout -> Compile -> Test -> Docker Build).' },
+            { sender: 'Docker Buildx Engine', senderRole: 'Multi-stage Container Build', badgeColor: '#0284C7', text: 'Container build complete: Alpine .NET 8 runtime base image, optimized to 114MB.' },
+            { sender: 'Azure Container Registry', senderRole: 'Artifact Verification', badgeColor: '#16A34A', text: 'Pushed image: registry.azurecr.io/orders-api:v1.4.2 (Digest SHA256: 8f9b4a... verified).' }
+          ]
+        },
+        {
+          step: 6, title: '06. SECURITY, SAST & DEVSECOPS SCAN', shortName: 'SECURITY',
+          leadAi: 'DevSecOps Security Agent', role: 'Vulnerability & Policy Enforcement',
+          statusBadge: '0 VULNERABILITIES', statusColor: '#16A34A',
+          description: 'Multi-layer security checks: static SAST source scanning (SonarQube), Trivy dependency vulnerability scanning, Gitleaks secret-leak scanning, and OWASP Top 10 compliance verification.',
+          logs: [
+            { sender: 'SonarQube SAST Scanner', senderRole: 'Static Code Analysis', badgeColor: '#16A34A', text: 'Scanned 42 source files: 0 Security Hotspots, 0 Code Smells, Quality Gate status: PASSED (Grade A).' },
+            { sender: 'Trivy Container Scanner', senderRole: 'CVE Vulnerability Scan', badgeColor: '#16A34A', text: 'Scanned image registry.azurecr.io/orders-api:v1.4.2: 0 Critical, 0 High vulnerabilities.' },
+            { sender: 'Gitleaks Secret Scanner', senderRole: 'Secret & Key Audit', badgeColor: '#16A34A', text: 'Secret-leak detection scan: 0 API keys, 0 JWT tokens found in commit history. DevSecOps standard achieved!' }
+          ]
+        },
+        {
+          step: 7, title: '07. DEPLOY, AKS ROLLOUT & NETWORK CONFIG', shortName: 'DEPLOY',
+          leadAi: 'Deployment Orchestrator', role: 'Zero-Downtime Infrastructure Rollout',
+          statusBadge: '3/3 PODS READY', statusColor: '#16A34A',
+          description: 'Deploy to Staging for smoke testing, trigger an uninterrupted rolling update on the Azure AKS cluster, and automatically configure Cisco Core Switch VLAN 10 and FortiGate firewall rules.',
+          logs: [
+            { sender: 'Helm Deployment Agent', senderRole: 'Kubernetes Rolling Update', badgeColor: '#16A34A', text: 'Helm upgrade --install orders-api ./chart: 3/3 Pods Running, Readiness Probes OK, Zero Downtime.' },
+            { sender: 'Cisco Network Controller', senderRole: 'L3 Switch Trunk Config', badgeColor: '#D97706', text: 'Automatically configured Core Switch Gi1/0/12 tagged VLAN 10 (Datacenter subnet 192.168.10.0/24). Link UP/UP.' },
+            { sender: 'FortiGate Security Gateway', senderRole: 'Firewall Policy Routing', badgeColor: '#0284C7', text: 'Activated UTM ingress rule: TLS 1.3 inspection, anti-DDoS rate limiting at 10k req/s.' }
+          ]
+        },
+        {
+          step: 8, title: '08. OPERATE, OBSERVABILITY & SELF-HEALING', shortName: 'OPERATE',
+          leadAi: 'AI-Ops Telemetry & SRE Auto-Healer', role: 'Observability & Autonomous Recovery',
+          statusBadge: '99.99% HEALTHY', statusColor: '#16A34A',
+          description: 'Monitor Prometheus/Grafana NOC, Zabbix SNMP, and analyze anomalous logs. Upon detecting an incident, AI automatically diagnoses it, triggers the Self-Healing Loop, and restores the system to 100%.',
+          logs: [
+            { sender: 'Prometheus & Grafana NOC', senderRole: 'Real-time Metrics Observability', badgeColor: '#16A34A', text: 'Monitoring the production system: throughput 6,420 req/s, P99 latency 12.4ms, CPU 42%, memory 61%.' },
+            { sender: 'SRE Incident Detection', senderRole: 'Anomaly Alerting', badgeColor: '#D97706', text: '[Incident simulation]: Detected a micro-spike on Pod #2 due to elevated cache memory usage.' },
+            { sender: 'AI Auto-Healer Agent', senderRole: 'Autonomous Self-Healing Loop', badgeColor: '#16A34A', text: 'Self-healing triggered: automatically scaled +1 pod and evicted stale Redis cache keys. System fully recovered in 4 seconds!' }
+          ]
+        }
+      ];
+
+      var currentStep = 1;
+      var simTimer = null;
+      var nodes = document.querySelectorAll('.ai-stage-node');
+      var pillsWrap = document.getElementById('stepPills');
+      var statusBadge = document.getElementById('stepStatusBadge');
+      var stepTitle = document.getElementById('stepTitle');
+      var stepLead = document.getElementById('stepLead');
+      var stepDesc = document.getElementById('stepDesc');
+      var stepLogs = document.getElementById('stepLogs');
+      var simBtn = document.getElementById('simBtn');
+
+      aiSteps.forEach(function (s) {
+        var b = el('button', 'step-pill mono', '0' + s.step + ' ' + s.shortName);
+        b.type = 'button';
+        b.setAttribute('data-step', String(s.step));
+        b.addEventListener('click', function () { currentStep = s.step; renderStep(); });
+        pillsWrap.appendChild(b);
+      });
+
+      nodes.forEach(function (node) {
+        node.addEventListener('click', function () {
+          currentStep = Number(node.getAttribute('data-step'));
+          renderStep();
+        });
+      });
+
+      simBtn.addEventListener('click', function () {
+        if (simTimer) {
+          clearInterval(simTimer); simTimer = null;
+          simBtn.classList.remove('active');
+          simBtn.textContent = '▶ AUTO SIMULATION';
+        } else {
+          simBtn.classList.add('active');
+          simBtn.textContent = '⏸ PAUSE';
+          simTimer = setInterval(function () {
+            currentStep = currentStep < 8 ? currentStep + 1 : 1;
+            renderStep();
+          }, 2500);
+        }
+      });
+
+      function renderStep() {
+        var data = aiSteps[currentStep - 1] || aiSteps[0];
+        var isLight = document.documentElement.getAttribute('data-theme') !== 'dark';
+        nodes.forEach(function (node) {
+          var stepNum = Number(node.getAttribute('data-step'));
+          var rect = node.querySelector('rect.node-rect');
+          var active = stepNum === currentStep;
+          node.classList.toggle('active-node', active);
+          if (rect) {
+            rect.style.fill = active ? (isLight ? '#EFF6FF' : node.getAttribute('data-darkbg')) : '';
+            rect.style.stroke = active ? (isLight ? '#0066FF' : node.getAttribute('data-color')) : '';
+          }
+        });
+        Array.prototype.forEach.call(pillsWrap.children, function (pill) {
+          pill.classList.toggle('active', Number(pill.getAttribute('data-step')) === currentStep);
+        });
+        statusBadge.textContent = '● ' + data.statusBadge;
+        statusBadge.style.color = data.statusColor;
+        statusBadge.style.borderColor = data.statusColor + '55';
+        statusBadge.style.backgroundColor = data.statusColor + '15';
+        stepTitle.textContent = data.title;
+        stepLead.textContent = 'Lead Engine: ' + data.leadAi + ' · (' + data.role + ')';
+        stepDesc.textContent = data.description;
+        stepLogs.textContent = '';
+        data.logs.forEach(function (log) {
+          var card = el('div', 'dialogue-card');
+          card.style.borderLeftColor = log.badgeColor;
+          var head = el('div', 'log-head');
+          var sender = el('span', 'log-sender', '[' + log.sender + ']');
+          sender.style.color = log.badgeColor;
+          head.appendChild(sender);
+          head.appendChild(el('span', 'log-role', log.senderRole));
+          card.appendChild(head);
+          card.appendChild(el('div', 'log-text', log.text));
+          if (log.codeSnippet) card.appendChild(el('div', 'log-code mono', log.codeSnippet));
+          stepLogs.appendChild(card);
+        });
+      }
+
+      /* Grand Unified Convergence Ecosystem */
+      var domains = [
+        {
+          id: '01', num: '01', badgeTag: 'FOUNDATION', shortCardTitle: 'SYSTEMS & SERVERS', footMetric: 'Uptime SLA: 99.98%',
+          title: 'Systems & Server Infrastructure', categoryBadge: 'CORE FOUNDATION', accentColor: '#7ED957',
+          headline: 'Physical server infrastructure, enterprise virtualization, identity access management, and comprehensive data backup.',
+          coreSkills: ['Windows Server & Linux (Ubuntu/RHEL)', 'Active Directory & Microsoft Entra ID', 'VMware ESXi, Hyper-V & Proxmox VE Clustering', 'Veeam Backup & Disaster Recovery', 'RustDesk & MeshCentral Remote Support', 'Zabbix & Grafana Telemetry'],
+          operationalRole: 'Ensures 99.98% availability across physical and virtualized servers, holds full control over Identity & Access Management, and administers compute resources and secure enterprise data storage.',
+          metrics: [
+            { label: 'UPTIME SLA', value: '99.98%', sub: 'High Availability Cluster' },
+            { label: 'RPO / RTO', value: '< 15m / 1h', sub: 'Veeam Disaster Recovery' },
+            { label: 'IDENTITY OBJECTS', value: '1,500+ Users', sub: 'Entra ID & AD DS Sync' }
+          ],
+          synergies: [
+            { partnerNum: '02', title: 'NIC Teaming & LACP VLAN Trunks', description: 'Bonds dual 10GbE SFP+ interfaces to the Cisco Core Switch using IEEE 802.3ad LACP, isolating Management, vMotion, and SAN iSCSI traffic.', protocol: 'LACP 802.3ad / iSCSI' },
+            { partnerNum: '03', title: 'Hybrid Cloud Identity & Storage', description: 'Syncs Active Directory to Microsoft Entra ID via Azure AD Connect, and mounts NFS/SMB storage volumes for Azure Kubernetes Service (AKS).', protocol: 'Entra Connect / NFSv4' },
+            { partnerNum: '04', title: 'Bare-Metal & VM Host Runtime Tuning', description: 'Tunes Linux kernel parameters (sysctl somaxconn, nofile limits) optimized for ASP.NET Core 8 Kestrel runtime and PostgreSQL clusters.', protocol: 'POSIX / Systemd cgroups' }
+          ],
+          aiSupercharge: 'Claude Code & AI Subagents analyze syslog / Event Viewer streams, forecast disk exhaustion 7 days ahead, and generate automated PowerShell/Bash maintenance scripts.'
+        },
+        {
+          id: '02', num: '02', badgeTag: 'BACKBONE', shortCardTitle: 'ENTERPRISE NETWORK', footMetric: 'Capacity: 20Gbps',
+          title: 'Enterprise Networking & Network Security', categoryBadge: 'ZERO-TRUST BACKBONE', accentColor: '#38BDF8',
+          headline: 'Layered L2/L3 network infrastructure, FortiGate perimeter security, inter-branch VPN links, and micro-segmentation.',
+          coreSkills: ['Cisco Catalyst L3 Routing & Switching', 'FortiGate NGFW (IPS/IDS, Antivirus, WAF)', 'UniFi Enterprise SDN APs & Controller', 'OSPF / BGP Dynamic Routing & IPsec Site-to-Site', '802.1X Network Access Control & ACL Hardening'],
+          operationalRole: 'Designs a bottleneck-free Core-Distribution-Access hierarchical network, controls packet flow through next-generation firewalls, isolates sensitive network segments, and defends against intrusion.',
+          metrics: [
+            { label: 'BACKBONE CAPACITY', value: '20 Gbps', sub: 'Redundant Core Switching' },
+            { label: 'FIREWALL THROUGHPUT', value: '4.5 Gbps', sub: 'Deep Packet Inspection' },
+            { label: 'VPN ENCRYPTION', value: 'AES-256 GCM', sub: 'IPsec Site-to-Site Mesh' }
+          ],
+          synergies: [
+            { partnerNum: '01', title: 'Hardware Isolation & Secure Management', description: 'Isolates VLAN 10 (Management), VLAN 20 (Production Servers), and VLAN 30 (vMotion/iSCSI) with strict ACLs via a Bastion Host.', protocol: '802.1Q / PBR ACL' },
+            { partnerNum: '03', title: 'DirectCloud & IPsec Tunnel to Azure', description: 'Establishes IPsec Site-to-Site VPN from FortiGate to Azure Virtual Network Gateway so CI/CD runners deploy into private subnets.', protocol: 'IPsec IKEv2 / BGP' },
+            { partnerNum: '04', title: 'Reverse Proxy, TLS 1.3 & WAF Protection', description: 'Routes public traffic through FortiGate WAF for OWASP Top 10 filtering, per-IP rate limiting, and TLS 1.3 termination.', protocol: 'TLS 1.3 / HTTPS / WAF' }
+          ],
+          aiSupercharge: 'AI agents cross-check OSPF/BGP routing tables, scan for exposed port risks, and verify ACL policies against Zero-Trust rules.'
+        },
+        {
+          id: '03', num: '03', badgeTag: 'CI/CD ENGINE', shortCardTitle: 'CLOUD & DEVOPS', footMetric: 'Lead Time: < 4 Minutes',
+          title: 'Cloud, DevOps & System Automation', categoryBadge: 'CONTINUOUS DELIVERY ENGINE', accentColor: '#F59E0B',
+          headline: 'Containerized Kubernetes operations, infrastructure automation, and internationally standardized CI/CD delivery pipelines.',
+          coreSkills: ['Microsoft Azure & AKS (Azure Kubernetes Service)', 'Docker & Multi-Stage Containerization', 'Jenkins & GitHub Actions CI/CD Pipeline', 'Helm Charts & Kubernetes Ingress Controllers', 'Infrastructure as Code (Terraform / Ansible)'],
+          operationalRole: 'Shortens release cycles from weeks to minutes, standardizes immutable build-test-scan-deploy pipelines, and scales workloads elastically.',
+          metrics: [
+            { label: 'DEPLOY LEAD TIME', value: '< 4 Minutes', sub: 'Commit to Production' },
+            { label: 'CONTAINER SCALE', value: '1 -> 30 Pods', sub: 'HPA Autoscaling < 30s' },
+            { label: 'SECURITY GATING', value: '100% Passed', sub: 'Trivy & SonarQube Gate' }
+          ],
+          synergies: [
+            { partnerNum: '01', title: 'Hybrid Runner & Telemetry Aggregation', description: 'Uses on-premise Linux as self-hosted GitHub Actions runners and pushes AKS metrics to Zabbix/Grafana via Prometheus Node Exporter.', protocol: 'Prometheus / OpenMetrics' },
+            { partnerNum: '02', title: 'Software-Defined Network & Service Mesh', description: 'Integrates Azure CNI to assign real subnet IPs per pod and syncs Network Security Groups with on-premise firewall policies.', protocol: 'Azure CNI / Calico' },
+            { partnerNum: '04', title: 'Zero-Downtime Rolling Release & Outbox', description: 'Packages ASP.NET Core 8 into distroless <120MB containers and deploys Helm releases wired to database health probes.', protocol: 'Helm / OCI Image' }
+          ],
+          aiSupercharge: 'AI Subagents audit Helm YAML, resolve Docker cache issues, optimize pod memory limits, and scaffold Jenkins/GitHub Actions pipelines.'
+        },
+        {
+          id: '04', num: '04', badgeTag: 'APPLICATION', shortCardTitle: 'BACKEND & CQRS', footMetric: 'Throughput: 10k+ RPS',
+          title: 'Backend Systems & Distributed Architecture', categoryBadge: 'TRANSACTION & LOGIC POWER', accentColor: '#A855F7',
+          headline: 'Distributed architecture design with Clean Architecture, CQRS, Event-Driven patterns, and large-scale database administration.',
+          coreSkills: ['ASP.NET Core 8 Web API & C# (.NET 8)', 'Clean Architecture & CQRS Pattern (MediatR)', 'RabbitMQ Message Broker & Event-Driven Pub/Sub', 'PostgreSQL & SQL Server with EF Core Optimization', 'Redis Distributed Caching & Distributed Locking'],
+          operationalRole: 'Handles complex business logic, guarantees ACID data integrity, and scales horizontally for tens of thousands of concurrent transactions.',
+          metrics: [
+            { label: 'THROUGHPUT', value: '10,000+ RPS', sub: 'Distributed Async Flow' },
+            { label: 'P99 LATENCY', value: '< 35 ms', sub: 'Redis Caching & CQRS Read' },
+            { label: 'EVENT RELIABILITY', value: '99.999%', sub: 'Transactional Outbox Pattern' }
+          ],
+          synergies: [
+            { partnerNum: '01', title: 'Kernel Thread Tuning & DB Disk I/O', description: 'Tunes Linux vm.dirty_ratio and NVMe SSD mounts for PostgreSQL WAL logs to sustain peak database IOPS.', protocol: 'POSIX / NVMe Direct' },
+            { partnerNum: '02', title: 'TCP Keepalive & Encrypted Payload', description: 'Optimizes TCP socket pooling and graceful degradation under packet loss between distributed services.', protocol: 'gRPC / HTTP/2' },
+            { partnerNum: '03', title: 'Cloud-Native 12-Factor Compliance', description: 'Externalizes configuration cleanly, emits structured JSON logs for Fluentd, and exposes /healthz endpoints for Kubernetes.', protocol: '12-Factor App / OTLP' }
+          ],
+          aiSupercharge: 'Claude Code connects to MCP schemas to generate CQRS handlers, flag N+1 queries, and produce xUnit/Playwright suites covering 90% of logic.'
+        },
+        {
+          id: 'ai', num: 'AI', badgeTag: '10X CORE', shortCardTitle: 'AI ORCHESTRATOR', footMetric: 'Self-Heal: < 90s',
+          title: 'AI Orchestrator & Autonomous Toolchain', categoryBadge: 'FORCE MULTIPLIER (10X)', accentColor: '#7ED957',
+          headline: 'A multi-agent AI orchestration brain connected via MCP, with deep expertise linking all 4 technical pillars.',
+          coreSkills: ['Claude 3.7 Sonnet (Thinking & Code CLI)', 'ChatGPT o1/o3-mini (Adversarial Critique)', 'Gemini 2.0 (Massive Context & RFC Analyzer)', 'Model Context Protocol (MCP) Standards', 'Autonomous Self-Correction & Auto-Healing'],
+          operationalRole: 'Chains and synchronizes all 4 domains: requirements, architecture, synthesis, DevSecOps scanning, testing, observability, and self-healing.',
+          metrics: [
+            { label: 'SPEEDUP FACTOR', value: '3x - 5x', sub: 'End-to-End Delivery Speed' },
+            { label: 'DEFECT ESCAPE', value: '< 0.5%', sub: 'Adversarial Multi-AI Gating' },
+            { label: 'SELF-HEAL TIME', value: '< 90s', sub: 'Autonomous MTTR Resolution' }
+          ],
+          synergies: [
+            { partnerNum: '01, 02, 03, 04', title: 'Full-Spectrum Technical Synchronization', description: 'Bridges Backend code, Network security, Server infrastructure, and Cloud pipelines into one unified autonomous engineering workflow.', protocol: 'MCP Protocol Bus' }
+          ],
+          aiSupercharge: 'Turns an engineer into a Technical Commander directing specialized AI Subagents operating 24/7.'
+        }
+      ];
+
+      var scenarios = [
+        {
+          title: 'Service Outage & Automated Recovery (Disaster Recovery & Self-Healing)',
+          badge: 'AUTONOMOUS RECOVERY', badgeColor: '#EF4444', totalTime: '< 90 Seconds',
+          description: 'Simulates a Backend pod suffering a memory leak that crashes the API overnight. Cross-discipline coordination and the AI agent trigger instant self-recovery.',
+          steps: [
+            { domainNum: '04', domainName: 'Backend CQRS', badgeColor: '#A855F7', action: 'OOM memory spike error on the Checkout Pod', telemetry: 'Pod /api/v1/checkout fails its liveness probe, returning HTTP 503 Service Unavailable.', status: 'CRITICAL' },
+            { domainNum: '01', domainName: 'Server Telemetry', badgeColor: '#16A34A', action: 'Prometheus & Zabbix trigger Alertmanager', telemetry: 'Alertmanager fires a webhook to Alert Dispatcher: pod crash count > 3 within 60 seconds.', status: 'TRIGGERED' },
+            { domainNum: '02', domainName: 'Network Security', badgeColor: '#0284C7', action: 'FortiGate & Ingress perform intelligent traffic failover', telemetry: 'Immediately isolates the failed pod IP and shifts 100% of payment traffic to Zone B standby replica.', status: 'ISOLATED' },
+            { domainNum: 'AI', domainName: 'AI Orchestrator', badgeColor: '#16A34A', action: 'Claude Subagent analyzes the crash dump & logs', telemetry: 'Reads the core dump, locates unreleased event-bus loop memory, and creates a hotfix commit.', status: 'DIAGNOSED' },
+            { domainNum: '03', domainName: 'Cloud / DevOps', badgeColor: '#D97706', action: 'Jenkins CI & rolling restart of the AKS cluster', telemetry: 'Builds the hotfix container image, passes automated tests, and rolls out to AKS zero-downtime.', status: 'RESOLVED' }
+          ]
+        },
+        {
+          title: 'Peak Traffic Surge (High-Load Elastic Surge)',
+          badge: 'ELASTIC SCALING', badgeColor: '#0284C7', totalTime: '< 45 Seconds',
+          description: 'A flash-sale campaign explodes traffic to 10x normal levels. Network, server, and microservices infrastructure coordinate to scale instantly.',
+          steps: [
+            { domainNum: '02', domainName: 'Network Backbone', badgeColor: '#0284C7', action: 'Cisco L3 & FortiGate absorb 15,000 req/s', telemetry: 'Bandwidth scales from 450Mbps to 3.2Gbps while FortiGate enforces SYN flood & rate limits.', status: 'PEAK INGRESS' },
+            { domainNum: '04', domainName: 'Backend CQRS', badgeColor: '#A855F7', action: 'RabbitMQ Buffer & Redis Cache Boost', telemetry: 'Writes queue into RabbitMQ; Read API serves 98.4% of requests from Redis RAM.', status: 'BUFFERED' },
+            { domainNum: '03', domainName: 'Cloud / DevOps', badgeColor: '#D97706', action: 'AKS Horizontal Pod Autoscaling (HPA)', telemetry: 'Kubernetes HPA scales from 4 pods to 24 pods in 35s based on CPU & queue depth.', status: 'AUTOSCALED' },
+            { domainNum: '01', domainName: 'Systems & Servers', badgeColor: '#16A34A', action: 'Hyper-V Dynamic Memory & I/O Tuning', telemetry: 'Dynamically allocates +32GB RAM to the DB node while keeping disk latency < 2ms.', status: 'STABILIZED' },
+            { domainNum: 'AI', domainName: 'AI Orchestrator', badgeColor: '#16A34A', action: 'Traffic Monitoring & Cost Optimization', telemetry: 'Predicts post-surge decay and schedules graceful scale-down to optimize cloud cost.', status: 'OPTIMIZED' }
+          ]
+        },
+        {
+          title: 'Comprehensive Multi-Layer Zero-Trust Security (End-to-End Zero-Trust)',
+          badge: 'ZERO-TRUST DEFENSE', badgeColor: '#16A34A', totalTime: '< 10 Seconds',
+          description: 'Protects enterprise digital assets with 4 layers of defense-in-depth, from identity verification down to application segmentation.',
+          steps: [
+            { domainNum: '01', domainName: 'Identity & Access', badgeColor: '#16A34A', action: 'Microsoft Entra ID & Conditional Access', telemetry: 'Enforces FIDO2/MFA verification and device compliance before issuing access tokens.', status: 'AUTHENTICATED' },
+            { domainNum: '02', domainName: 'Network Hardening', badgeColor: '#0284C7', action: '802.1X NAC & FortiGate Micro-segmentation', telemetry: 'Assigns device to isolated VLAN, blocking lateral movement toward database subnets.', status: 'SEGMENTED' },
+            { domainNum: '03', domainName: 'DevSecOps Gate', badgeColor: '#D97706', action: 'Trivy & SonarQube Pipeline Scan', telemetry: 'Verifies 0 critical CVEs on container images and validates cosign provenance.', status: 'VERIFIED' },
+            { domainNum: '04', domainName: 'Backend Security', badgeColor: '#A855F7', action: 'JWT Claims & Anti-Tamper Audit Log', telemetry: 'Encrypts sensitive at-rest records with AES-256 and writes immutable audit trails.', status: 'PROTECTED' },
+            { domainNum: 'AI', domainName: 'AI Security Agent', badgeColor: '#16A34A', action: 'Real-Time Anomalous Behavior Review', telemetry: 'Heuristic request inspection automatically blocks brute-force and SQLi attempts.', status: 'SHIELDED' }
+          ]
+        }
+      ];
+
+      var selectedConvTab = 'all';
+      var activeScenarioIdx = 0;
+      var activeScenStep = 0;
+      var scenTimer = null;
+
+      var convPills = document.querySelectorAll('#convPills .conv-pill');
+      var pillarNodes = document.querySelectorAll('#convergence-ecosystem .pillar-node');
+      var convDetailBox = document.getElementById('convDetailBox');
+      var convMatrixGrid = document.getElementById('convMatrixGrid');
+      var scenTabs = document.getElementById('scenTabs');
+      var scenBanner = document.getElementById('scenBanner');
+      var scenSteps = document.getElementById('scenSteps');
+
+      convPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          selectedConvTab = pill.getAttribute('data-tab');
+          renderConvergence();
+        });
+      });
+
+      pillarNodes.forEach(function (node) {
+        node.addEventListener('click', function () {
+          selectedConvTab = node.getAttribute('data-tab');
+          renderConvergence();
+        });
+      });
+
+      function renderConvergence() {
+        convPills.forEach(function (pill) {
+          var t = pill.getAttribute('data-tab');
+          var active = t === selectedConvTab;
+          if (active) {
+            var color = pill.getAttribute('data-color');
+            pill.style.background = color;
+            pill.style.borderColor = color;
+            pill.style.color = color === 'var(--accent)' ? 'var(--btn-ink)' : '#0B0B0B';
+            pill.style.fontWeight = '700';
+          } else {
+            pill.style.background = '';
+            pill.style.borderColor = '';
+            pill.style.color = '';
+            pill.style.fontWeight = '';
+          }
+        });
+
+        pillarNodes.forEach(function (node) {
+          var t = node.getAttribute('data-tab');
+          var active = t === selectedConvTab;
+          node.classList.toggle('active-pillar', active);
+          var rect = node.querySelector('rect.pillar-rect');
+          if (rect) {
+            rect.setAttribute('stroke-width', active ? '2.5' : '1.5');
+            if (active) rect.setAttribute('stroke', node.getAttribute('data-accent'));
+          }
+        });
+
+        if (selectedConvTab === 'all') {
+          convDetailBox.classList.add('hidden');
+          convMatrixGrid.classList.remove('hidden');
+          convMatrixGrid.textContent = '';
+          domains.slice(0, 4).forEach(function (d) {
+            var card = el('div', 'matrix-card');
+            card.addEventListener('click', function () {
+              selectedConvTab = d.id;
+              renderConvergence();
+            });
+            var topWrap = el('div');
+            var topRow = el('div');
+            topRow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;';
+            var numBadge = el('span', 'mono', d.num);
+            numBadge.style.cssText = 'padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;color:#0B0B0B;background:' + d.accentColor;
+            var tagBadge = el('span', 'mono', d.badgeTag);
+            tagBadge.style.cssText = 'font-size:10px;font-weight:700;color:' + d.accentColor;
+            topRow.appendChild(numBadge);
+            topRow.appendChild(tagBadge);
+            topWrap.appendChild(topRow);
+            var h = el('h5', 'mono', d.shortCardTitle);
+            h.style.cssText = 'margin:0 0 6px;font-size:13.5px;color:var(--text-1);';
+            topWrap.appendChild(h);
+            var desc = el('p', '', d.headline);
+            desc.style.cssText = 'margin:0;font-size:12px;';
+            topWrap.appendChild(desc);
+
+            var foot = el('div', 'mono');
+            foot.style.cssText = 'margin-top:14px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);';
+            foot.appendChild(el('span', '', d.footMetric));
+            var det = el('span', '', 'DETAILS →');
+            det.style.cssText = 'color:var(--accent-text);font-weight:700;';
+            foot.appendChild(det);
+
+            card.appendChild(topWrap);
+            card.appendChild(foot);
+            convMatrixGrid.appendChild(card);
+          });
+        } else {
+          convMatrixGrid.classList.add('hidden');
+          convDetailBox.classList.remove('hidden');
+          var dom = domains.find(function (d) { return d.id === selectedConvTab; }) || domains[0];
+          convDetailBox.textContent = '';
+
+          var top = el('div', 'detail-top');
+          var leftTop = el('div');
+          leftTop.style.cssText = 'display:flex;align-items:center;gap:12px;';
+          var badge = el('span', 'mono', dom.num);
+          badge.style.cssText = 'padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700;color:#0B0B0B;background:' + dom.accentColor;
+          var titleWrap = el('div');
+          var h4 = el('h4', 'mono', dom.title);
+          h4.style.cssText = 'margin:0 0 4px;font-size:17px;color:var(--text-1);';
+          var subline = el('div', 'mono', '// ' + dom.categoryBadge + ' · ' + dom.headline);
+          subline.style.cssText = 'font-size:11.5px;color:var(--accent-text);font-weight:600;';
+          titleWrap.appendChild(h4);
+          titleWrap.appendChild(subline);
+          leftTop.appendChild(badge);
+          leftTop.appendChild(titleWrap);
+
+          var closeBtn = el('button', 'btn-theme mono', '✕ CLOSE DETAIL / BACK TO ALL');
+          closeBtn.type = 'button';
+          closeBtn.addEventListener('click', function () { selectedConvTab = 'all'; renderConvergence(); });
+          top.appendChild(leftTop);
+          top.appendChild(closeBtn);
+          convDetailBox.appendChild(top);
+
+          var cols = el('div', 'detail-cols');
+          var colL = el('div');
+          var rLbl = el('div', 'kicker mono', '// OPERATIONAL ROLE WITHIN THE ENTERPRISE ECOSYSTEM:');
+          rLbl.style.cssText = 'color:var(--text-3);margin-bottom:4px;';
+          var rText = el('p', '', dom.operationalRole);
+          rText.style.cssText = 'margin:0 0 16px;color:var(--text-1);font-size:13px;';
+          var sLbl = el('div', 'kicker mono', '// CORE TECHNOLOGY STACK:');
+          sLbl.style.cssText = 'color:var(--text-3);margin-bottom:8px;';
+          var stackWrap = el('div', 'tags mono');
+          dom.coreSkills.forEach(function (sk) { stackWrap.appendChild(el('span', 'tag', sk)); });
+          colL.appendChild(rLbl); colL.appendChild(rText); colL.appendChild(sLbl); colL.appendChild(stackWrap);
+
+          var colR = el('div', 'metrics-col');
+          dom.metrics.forEach(function (m) {
+            var mc = el('div', 'metric-card');
+            var ml = el('div', 'mono', m.label); ml.style.cssText = 'font-size:10px;color:var(--text-3);';
+            var mv = el('div', 'mono', m.value); mv.style.cssText = 'font-size:16px;font-weight:700;color:var(--accent-text);margin:2px 0;';
+            var ms = el('div', '', m.sub); ms.style.cssText = 'font-size:10.5px;color:var(--text-2);';
+            mc.appendChild(ml); mc.appendChild(mv); mc.appendChild(ms);
+            colR.appendChild(mc);
+          });
+          cols.appendChild(colL); cols.appendChild(colR);
+          convDetailBox.appendChild(cols);
+
+          var synLbl = el('div', 'kicker mono', '// CROSS-DOMAIN SYNERGIES WITH OTHER PILLARS:');
+          synLbl.style.cssText = 'color:var(--text-3);margin-bottom:10px;';
+          convDetailBox.appendChild(synLbl);
+
+          var synGrid = el('div', 'syn-grid mono');
+          dom.synergies.forEach(function (syn) {
+            var sc = el('div', 'syn-card');
+            var sh = el('div');
+            sh.style.cssText = 'display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);margin-bottom:6px;';
+            sh.appendChild(el('span', '', 'LINKED [' + syn.partnerNum + ']'));
+            var sp = el('span', '', syn.protocol); sp.style.cssText = 'color:var(--accent-text);font-weight:700;';
+            sh.appendChild(sp);
+            var st = el('div', '', syn.title); st.style.cssText = 'font-weight:700;font-size:12px;color:var(--text-1);margin-bottom:6px;';
+            var sd = el('div', '', syn.description); sd.style.cssText = 'font-size:11px;color:var(--text-2);line-height:1.5;';
+            sc.appendChild(sh); sc.appendChild(st); sc.appendChild(sd);
+            synGrid.appendChild(sc);
+          });
+          convDetailBox.appendChild(synGrid);
+
+          var sup = el('div', 'super-box');
+          var ico = el('span', '', '⚡'); ico.style.fontSize = '18px';
+          var supBody = el('div');
+          var supHead = el('div', 'mono', 'AI ORCHESTRATOR SUPERCHARGE: 10X PRODUCTIVITY MULTIPLIER IMPACT');
+          supHead.style.cssText = 'font-size:11px;font-weight:700;color:var(--accent-text);margin-bottom:4px;';
+          var supTxt = el('p', '', dom.aiSupercharge); supTxt.style.cssText = 'margin:0;font-size:12px;color:var(--text-1);';
+          supBody.appendChild(supHead); supBody.appendChild(supTxt);
+          sup.appendChild(ico); sup.appendChild(supBody);
+          convDetailBox.appendChild(sup);
+        }
+      }
+
+      function renderScenarios() {
+        scenTabs.textContent = '';
+        scenarios.forEach(function (_sc, idx) {
+          var b = el('button', 'scen-tab mono' + (idx === activeScenarioIdx ? ' active' : ''), 'SCENARIO ' + (idx + 1));
+          b.type = 'button';
+          b.addEventListener('click', function () {
+            activeScenarioIdx = idx;
+            activeScenStep = 0;
+            renderScenarios();
+          });
+          scenTabs.appendChild(b);
+        });
+
+        var playBtn = el('button', 'sim-btn mono' + (scenTimer ? ' active' : ''), scenTimer ? '⏸ PAUSE' : '▶ RUN SIMULATION FLOW');
+        playBtn.type = 'button';
+        playBtn.addEventListener('click', function () {
+          if (scenTimer) {
+            clearInterval(scenTimer); scenTimer = null;
+          } else {
+            scenTimer = setInterval(function () {
+              var len = scenarios[activeScenarioIdx].steps.length;
+              activeScenStep = activeScenStep < len - 1 ? activeScenStep + 1 : 0;
+              renderScenarios();
+            }, 2000);
+          }
+          renderScenarios();
+        });
+        scenTabs.appendChild(playBtn);
+
+        var cur = scenarios[activeScenarioIdx];
+        scenBanner.textContent = '';
+        var bLeft = el('div');
+        var bTop = el('div');
+        bTop.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px;';
+        var bBadge = el('span', '', cur.badge);
+        bBadge.style.cssText = 'padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;color:#0B0B0B;background:' + cur.badgeColor;
+        var bTitle = el('span', '', cur.title);
+        bTitle.style.cssText = 'font-size:12px;font-weight:700;color:var(--text-1);';
+        bTop.appendChild(bBadge); bTop.appendChild(bTitle);
+        var bDesc = el('div', '', cur.description);
+        bDesc.style.cssText = 'font-size:11px;color:var(--text-2);';
+        bLeft.appendChild(bTop); bLeft.appendChild(bDesc);
+
+        var bRight = el('div');
+        bRight.style.textAlign = 'right';
+        var bLbl = el('div', '', 'RESOLUTION TIME (MTTR):');
+        bLbl.style.cssText = 'font-size:10px;color:var(--text-3);';
+        var bTime = el('div', '', cur.totalTime);
+        bTime.style.cssText = 'font-size:13.5px;font-weight:700;color:var(--accent-text);';
+        bRight.appendChild(bLbl); bRight.appendChild(bTime);
+        scenBanner.appendChild(bLeft); scenBanner.appendChild(bRight);
+
+        scenSteps.textContent = '';
+        cur.steps.forEach(function (st, sIdx) {
+          var isActive = sIdx === activeScenStep;
+          var item = el('div', 'scen-step' + (isActive ? ' step-active' : ''));
+          item.style.borderLeftColor = st.badgeColor;
+          item.style.cursor = 'pointer';
+          item.addEventListener('click', function () { activeScenStep = sIdx; renderScenarios(); });
+
+          var row = el('div', 'scen-row');
+          var left = el('div', 'scen-left');
+          var num = el('span', 'scen-num', String(sIdx + 1));
+          if (isActive) { num.style.background = st.badgeColor; num.style.color = '#0B0B0B'; }
+          var domTag = el('span', '', '[' + st.domainNum + '] ' + st.domainName);
+          domTag.style.cssText = 'padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;color:' + st.badgeColor + ';background:' + st.badgeColor + '22;';
+          var act = el('span', '', st.action);
+          act.style.cssText = 'font-size:12.5px;font-weight:700;color:var(--text-1);';
+          left.appendChild(num); left.appendChild(domTag); left.appendChild(act);
+
+          var stBadge = el('span', '', '● ' + st.status);
+          stBadge.style.cssText = 'padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;color:' + st.badgeColor + ';border:1px solid ' + st.badgeColor + ';';
+          row.appendChild(left); row.appendChild(stBadge);
+
+          var tel = el('div', '', '↳ ' + st.telemetry);
+          tel.style.cssText = 'margin-top:8px;padding-left:34px;font-size:11px;color:var(--text-2);line-height:1.5;';
+          item.appendChild(row); item.appendChild(tel);
+          scenSteps.appendChild(item);
+        });
+      }
+
+      renderStep();
+      renderConvergence();
+      renderScenarios();
+    })();
+  </script>
+</body>
+</html>

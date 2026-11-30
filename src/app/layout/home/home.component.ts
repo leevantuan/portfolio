@@ -2,7 +2,6 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from
 import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { HeaderComponent } from '../../pages/header/header.component';
 import { GlobalNetworkComponent } from '../../pages/global-network/global-network.component';
-import { InfrastructureHudComponent } from '../../pages/infrastructure-hud/infrastructure-hud.component';
 import { SkillsComponent } from '../../pages/skills/skills.component';
 import { RoadmapComponent } from '../../pages/roadmap/roadmap.component';
 import { CredentialsComponent } from '../../pages/credentials/credentials.component';
@@ -30,7 +29,6 @@ export interface ChapterRailItem {
     CommonModule,
     HeaderComponent,
     GlobalNetworkComponent,
-    InfrastructureHudComponent,
     MyStoryComponent,
     SkillsComponent,
     RoadmapComponent,
@@ -53,11 +51,10 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     { id: 'topology', num: '01', title: 'Identity' },
     { id: 'story', num: '02', title: 'Origin' },
     { id: 'systems', num: '03', title: 'Systems' },
-    { id: 'ai-engineering', num: '04', title: 'Automation' },
-    { id: 'experience', num: '05', title: 'Experience' },
-    { id: 'roadmap', num: '06', title: 'Roadmap' },
-    { id: 'credentials', num: '07', title: 'Credentials' },
-    { id: 'contact', num: '08', title: 'Contact' },
+    { id: 'experience', num: '04', title: 'Experience' },
+    { id: 'roadmap', num: '05', title: 'Roadmap' },
+    { id: 'credentials', num: '06', title: 'Credentials' },
+    { id: 'contact', num: '07', title: 'Contact' },
   ];
   activeChapter: string = 'topology';
 

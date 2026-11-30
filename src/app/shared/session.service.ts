@@ -4,8 +4,8 @@ import { Injectable, signal } from '@angular/core';
   providedIn: 'root',
 })
 export class SessionService {
-  // Default to Light Blueprint (07A)
-  currentTheme = signal<'dark' | 'light'>('light');
+  // Default to Dark Console (07B)
+  currentTheme = signal<'dark' | 'light'>('dark');
   currentLang = signal<'VI' | 'ENG' | 'ZH'>('ENG');
 
   constructor() {
@@ -23,8 +23,8 @@ export class SessionService {
         // User manually selected a theme previously
         initialTheme = savedTheme;
       } else {
-        // Default mode is Light for all devices (desktop and mobile)
-        initialTheme = 'light';
+        // Default mode is Dark for all devices (desktop and mobile)
+        initialTheme = 'dark';
       }
       this.setTheme(initialTheme);
     }

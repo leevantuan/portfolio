@@ -10,10 +10,6 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UIResourceENG } from '../../shared/lang/eng';
-import { UIResourceVN } from '../../shared/lang/vn';
-import { UIResourceZH } from '../../shared/lang/zh';
-import { TECH_TERMS } from '../../shared/constants/tech-terms';
 
 export interface TerminalLogEntry {
   time: string;
@@ -34,12 +30,8 @@ export class DiagramViewerComponent implements OnInit, OnChanges, OnDestroy {
   @Input() lang: string = 'ENG';
   @Output() close = new EventEmitter<void>();
 
-  TECH = TECH_TERMS;
-  UIResource: any = UIResourceENG;
-
   // Active Tab: 01. Enterprise Network | 02. Enterprise Server | 03. Enterprise System | 04. Enterprise Access
   activeTab: 'network' | 'server' | 'system' | 'permission' = 'network';
-  activeTimeFilter: 'live' | '1h' | '6h' | '24h' | '7d' = 'live';
 
   // ==========================================
   // TAB 02: ENTERPRISE SERVER INFRASTRUCTURE STATE
@@ -163,8 +155,6 @@ export class DiagramViewerComponent implements OnInit, OnChanges, OnDestroy {
   isAccessCheckRunning: boolean = true;
   private accessCheckTimer: any = null;
 
-  cicdActiveStep: number = 8;
-
   tab3SelectedModule: number = 0;
   tab3Modules = [
     '01 User & Identity',
@@ -210,7 +200,7 @@ export class DiagramViewerComponent implements OnInit, OnChanges, OnDestroy {
   tab3FileTab: 'permissions' | 'inheritance' | 'audit' = 'permissions';
   tab3LogFilter: 'all' | 'info' | 'warn' | 'error' = 'all';
 
-  tab3Logs: TerminalLogEntry[] = [
+  private readonly tab3Logs: TerminalLogEntry[] = [
     { time: '10:24:01', tag: 'INFO', text: 'User tuan.le logged in from 192.168.1.100', type: 'info' },
     { time: '10:24:05', tag: 'INFO', text: 'Permission check: /company/IT/Server/config.json', type: 'info' },
     { time: '10:24:05', tag: 'INFO', text: 'Role: System Admin (11011010)', type: 'info' },
@@ -272,14 +262,12 @@ export class DiagramViewerComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.updateResource();
-    this.startTimers();
+    if (this.isOpen) {
+      this.startTimers();
+    }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['lang']) {
-      this.updateResource();
-    }
     if (changes['isOpen']) {
       if (this.isOpen) {
         this.activeTab = 'network';
@@ -296,10 +284,6 @@ export class DiagramViewerComponent implements OnInit, OnChanges, OnDestroy {
 
   setTab(tab: 'network' | 'server' | 'system' | 'permission'): void {
     this.activeTab = tab;
-  }
-
-  setTimeFilter(filter: 'live' | '1h' | '6h' | '24h' | '7d'): void {
-    this.activeTimeFilter = filter;
   }
 
   @HostListener('document:keydown.escape')
@@ -352,21 +336,6 @@ export class DiagramViewerComponent implements OnInit, OnChanges, OnDestroy {
     if (this.accessCheckTimer) {
       clearInterval(this.accessCheckTimer);
       this.accessCheckTimer = null;
-    }
-  }
-
-  private updateResource(): void {
-    switch (this.lang) {
-      case 'ENG':
-        this.UIResource = UIResourceENG;
-        break;
-      case 'ZH':
-        this.UIResource = UIResourceZH;
-        break;
-      case 'VI':
-      default:
-        this.UIResource = UIResourceVN;
-        break;
     }
   }
 }

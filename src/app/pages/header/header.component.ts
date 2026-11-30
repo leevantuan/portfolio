@@ -1,10 +1,7 @@
-import { AfterViewInit, Component, EventEmitter, Inject, OnDestroy, OnInit, Output, PLATFORM_ID } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Inject, OnDestroy, Output, PLATFORM_ID } from '@angular/core';
 import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SessionService } from '../../shared/session.service';
-import { UIResourceENG } from '../../shared/lang/eng';
-import { UIResourceVN } from '../../shared/lang/vn';
-import { UIResourceZH } from '../../shared/lang/zh';
 
 export interface NavItem {
   id: string;
@@ -18,19 +15,16 @@ export interface NavItem {
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
 })
-export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
+export class HeaderComponent implements AfterViewInit, OnDestroy {
   @Output() langChange = new EventEmitter<string>();
 
   lang: string = 'ENG';
   currentTheme: 'dark' | 'light' = 'dark';
-  UIResource: any = UIResourceENG;
-  mobileMenuOpen: boolean = false;
 
   navItems: NavItem[] = [
     { id: 'topology', label: 'Topology' },
     { id: 'story', label: 'My Story' },
     { id: 'skills', label: 'Skills' },
-    { id: 'ai-engineering', label: 'AI Automation' },
     { id: 'roadmap', label: 'Roadmap' },
     { id: 'experience', label: 'Experience' },
     { id: 'credentials', label: 'Credentials' },
@@ -47,12 +41,6 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
     this.lang = this.sessionService.currentLang();
-    this.currentTheme = this.sessionService.currentTheme();
-    this.updateResource();
-  }
-
-  ngOnInit(): void {
-    this.updateResource();
     this.currentTheme = this.sessionService.currentTheme();
   }
 
@@ -131,26 +119,6 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
     this.lang = value;
     this.sessionService.setLang(value as any);
     this.langChange.emit(value);
-    this.updateResource();
-  }
-
-  toggleMobileMenu(): void {
-    this.mobileMenuOpen = !this.mobileMenuOpen;
-  }
-
-  private updateResource(): void {
-    switch (this.lang) {
-      case 'ENG':
-        this.UIResource = UIResourceENG;
-        break;
-      case 'ZH':
-        this.UIResource = UIResourceZH;
-        break;
-      case 'VI':
-      default:
-        this.UIResource = UIResourceVN;
-        break;
-    }
   }
 
   openResume(): void {
