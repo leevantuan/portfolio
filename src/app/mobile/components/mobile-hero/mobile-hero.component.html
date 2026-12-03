@@ -1,4 +1,4 @@
-<div class="mobile-hero-container w-full min-h-[calc(100dvh-49px)] flex flex-col justify-between items-center relative overflow-hidden px-3 pt-1 pb-4 select-none bg-[var(--bg)] border-b border-[var(--border)]">
+<div class="mobile-hero-container w-full min-h-[calc(100dvh-49px)] flex flex-col justify-between items-center relative overflow-hidden px-3 pt-1 pb-4 select-none bg-transparent border-b border-[var(--border)]">
   
   <!-- ======================================================== -->
   <!-- TOP SVG STAGE: LARGE PORTRAIT ISOMETRIC NETWORK TOPOLOGY -->
@@ -258,7 +258,7 @@
           <!-- Display lid back -->
           <polygon points="22,14 38,22 38,2 22,-6" fill="var(--iso-laptop-lid)" stroke="var(--border)" stroke-width="1.1" />
           <!-- Glowing Screen panel -->
-          <polygon points="21,12 36,19 36,4 21,-4" fill="#0B0B0B" stroke="var(--accent)" stroke-width="1" class="mobile-laser-line" />
+          <polygon points="21,12 36,19 36,4 21,-4" fill="#090F1C" stroke="var(--accent)" stroke-width="1" class="mobile-laser-line" />
           <!-- Terminal code lines -->
           <line x1="24" y1="1" x2="33" y2="5" stroke="var(--accent)" stroke-width="0.8" />
           <line x1="24" y1="6" x2="31" y2="10" stroke="var(--accent)" stroke-width="0.8" />
@@ -314,13 +314,13 @@
           <!-- Tier 1 (Bottom Platter) -->
           <path d="M 0 24 A 17 7 0 0 0 34 24 L 34 34 A 17 7 0 0 1 0 34 Z" fill="var(--iso-storage-base)" stroke="var(--border)" stroke-width="0.8" />
           <ellipse cx="17" cy="24" rx="17" ry="7" fill="var(--iso-storage-platter)" stroke="var(--border)" stroke-width="0.8" />
-          <!-- Glowing Green/Blue Stripe 1 -->
+          <!-- Glowing Cyber Stripe 1 -->
           <path d="M 2 29 A 15 5 0 0 0 32 29" stroke="var(--accent)" stroke-width="1.6" fill="none" class="mobile-laser-line" />
 
           <!-- Tier 2 (Middle Platter) -->
           <path d="M 0 14 A 17 7 0 0 0 34 14 L 34 24 A 17 7 0 0 1 0 24 Z" fill="var(--iso-storage-base)" stroke="var(--border)" stroke-width="0.8" />
           <ellipse cx="17" cy="14" rx="17" ry="7" fill="var(--iso-storage-platter)" stroke="var(--border)" stroke-width="0.8" />
-          <!-- Glowing Green/Blue Stripe 2 -->
+          <!-- Glowing Cyber Stripe 2 -->
           <path d="M 2 19 A 15 5 0 0 0 32 19" stroke="var(--accent)" stroke-width="1.6" fill="none" class="mobile-laser-line" />
 
           <!-- Tier 3 (Top Platter) -->
@@ -383,15 +383,17 @@
       <div class="text-[10.5px] text-[var(--text-2)] mt-0.5 leading-snug">{{ currentInfo.line2 }}</div>
     </div>
 
-    <!-- Action Trigger: View Architecture Modal -->
-    <button
-      type="button"
-      (click)="onViewSpecs()"
-      class="mt-1 mb-2.5 h-9 px-4 rounded-sm font-mono-tech text-[11px] font-extrabold uppercase tracking-wider bg-[var(--accent)] text-[var(--btn-ink)] hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center gap-2 border border-[var(--accent)] shadow-sm"
+    <!-- Status Badge: 99.99% UPTIME (Replaces View Architecture on Mobile) -->
+    <div
+      class="mt-1 mb-2.5 h-9 px-4 rounded-md font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-[var(--surface)]/90 text-[var(--text-1)] border border-[var(--accent-cyan,var(--accent))]/50 shadow-[0_0_14px_var(--accent-glow)] flex items-center gap-2"
     >
-      <span class="w-1.5 h-1.5 rounded-full bg-[var(--btn-ink)] animate-ping"></span>
-      <span>&gt; VIEW MY ARCHITECTURE</span>
-    </button>
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent-cyan,var(--accent))] opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent-cyan,var(--accent))] shadow-[0_0_6px_rgba(56,189,248,0.9)]"></span>
+      </span>
+      <span class="text-[var(--accent-text)]">99.99%</span>
+      <span>UPTIME</span>
+    </div>
 
     <!-- Key Credentials & Experience Counters (Synced with Desktop) -->
     <div class="w-full max-w-md grid grid-cols-2 gap-1.5 font-mono-tech text-[10px] text-[var(--text-3)]">

@@ -50,16 +50,16 @@ export class DiagramViewerComponent implements OnInit, OnChanges, OnDestroy {
   ];
 
   tabServerInterfaces = [
-    { name: 'Edge DDoS / WAF Shield', status: 'ARMED', color: 'emerald' },
-    { name: 'Fortinet HA Cluster', status: 'SYNC OK', color: 'emerald' },
-    { name: 'Enterprise Load Balancer', status: 'L4/L7 ACTIVE', color: 'emerald' },
-    { name: 'Web Cluster (Auto-Scale)', status: '3/3 NODES', color: 'emerald' },
-    { name: 'Application Microservices', status: '3/3 NODES', color: 'emerald' },
-    { name: 'Internal Directory & Mail', status: 'HEALTHY', color: 'emerald' },
-    { name: 'Database Sync Replication', status: '< 2.4ms LAG', color: 'emerald' },
-    { name: 'Primary DC (HCM, VN)', status: 'ACTIVE (PROD)', color: 'emerald' },
+    { name: 'Edge DDoS / WAF Shield', status: 'ARMED', color: 'sky' },
+    { name: 'Fortinet HA Cluster', status: 'SYNC OK', color: 'sky' },
+    { name: 'Enterprise Load Balancer', status: 'L4/L7 ACTIVE', color: 'sky' },
+    { name: 'Web Cluster (Auto-Scale)', status: '3/3 NODES', color: 'sky' },
+    { name: 'Application Microservices', status: '3/3 NODES', color: 'sky' },
+    { name: 'Internal Directory & Mail', status: 'HEALTHY', color: 'sky' },
+    { name: 'Database Sync Replication', status: '< 2.4ms LAG', color: 'sky' },
+    { name: 'Primary DC (HCM, VN)', status: 'ACTIVE (PROD)', color: 'sky' },
     { name: 'Disaster Recovery (SG)', status: 'WARM STANDBY', color: 'cyan' },
-    { name: 'SAN/NAS Snapshots (365d)', status: 'SYNCHRONIZED', color: 'emerald' },
+    { name: 'SAN/NAS Snapshots (365d)', status: 'SYNCHRONIZED', color: 'sky' },
   ];
 
   isServerFailoverActive: boolean = false;
@@ -85,16 +85,16 @@ export class DiagramViewerComponent implements OnInit, OnChanges, OnDestroy {
   ];
 
   tab1Interfaces = [
-    { name: 'WAN 1 (Fiber 1G)', status: 'UP', color: 'emerald' },
+    { name: 'WAN 1 (Fiber 1G)', status: 'UP', color: 'sky' },
     { name: 'WAN 2 (Backup 500M)', status: 'STANDBY', color: 'zinc' },
-    { name: 'Core 10G SFP+ Trunk', status: '10 Gbps', color: 'emerald' },
-    { name: 'VLAN 10 Corporate', status: 'Active', color: 'emerald' },
-    { name: 'VLAN 20 IoT / Devices', status: 'Active', color: 'emerald' },
-    { name: 'VLAN 30 Guest WiFi', status: 'Active', color: 'emerald' },
-    { name: 'IPsec Site-to-Site', status: 'Connected', color: 'emerald' },
-    { name: 'AWS DirectConnect', status: '1 Gbps', color: 'emerald' },
-    { name: 'Azure ExpressRoute', status: '1 Gbps', color: 'emerald' },
-    { name: 'HA Heartbeat Sync', status: 'SYNC', color: 'emerald' },
+    { name: 'Core 10G SFP+ Trunk', status: '10 Gbps', color: 'sky' },
+    { name: 'VLAN 10 Corporate', status: 'Active', color: 'sky' },
+    { name: 'VLAN 20 IoT / Devices', status: 'Active', color: 'sky' },
+    { name: 'VLAN 30 Guest WiFi', status: 'Active', color: 'sky' },
+    { name: 'IPsec Site-to-Site', status: 'Connected', color: 'sky' },
+    { name: 'AWS DirectConnect', status: '1 Gbps', color: 'sky' },
+    { name: 'Azure ExpressRoute', status: '1 Gbps', color: 'sky' },
+    { name: 'HA Heartbeat Sync', status: 'SYNC', color: 'sky' },
   ];
 
   // ==========================================
@@ -120,16 +120,16 @@ export class DiagramViewerComponent implements OnInit, OnChanges, OnDestroy {
   ];
 
   tab2SystemStatus = [
-    { name: 'API Gateway', status: 'Healthy', color: 'emerald' },
-    { name: 'Auth Service', status: 'Healthy', color: 'emerald' },
-    { name: 'Microservices', status: '6/6', color: 'emerald' },
-    { name: 'Message Brokers', status: '2/2', color: 'emerald' },
-    { name: 'Databases', status: 'Healthy', color: 'emerald' },
-    { name: 'Cache Cluster', status: 'Healthy', color: 'emerald' },
-    { name: 'Background Workers', status: '4/4', color: 'emerald' },
-    { name: 'SignalR Hub', status: 'Online', color: 'emerald' },
+    { name: 'API Gateway', status: 'Healthy', color: 'sky' },
+    { name: 'Auth Service', status: 'Healthy', color: 'sky' },
+    { name: 'Microservices', status: '6/6', color: 'sky' },
+    { name: 'Message Brokers', status: '2/2', color: 'sky' },
+    { name: 'Databases', status: 'Healthy', color: 'sky' },
+    { name: 'Cache Cluster', status: 'Healthy', color: 'sky' },
+    { name: 'Background Workers', status: '4/4', color: 'sky' },
+    { name: 'SignalR Hub', status: 'Online', color: 'sky' },
     { name: 'CI/CD Pipeline', status: 'Idle', color: 'zinc' },
-    { name: 'Monitoring', status: 'Healthy', color: 'emerald' },
+    { name: 'Monitoring', status: 'Healthy', color: 'sky' },
   ];
 
   tab2Logs: TerminalLogEntry[] = [

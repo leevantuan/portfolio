@@ -17,15 +17,10 @@ export class SessionService {
     if (typeof window !== 'undefined') {
       const manualTheme = localStorage.getItem('theme_manual');
       const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' | null;
-      
-      let initialTheme: 'dark' | 'light';
-      if (manualTheme && savedTheme) {
-        // User manually selected a theme previously
-        initialTheme = savedTheme;
-      } else {
-        // Default mode is Dark for all devices (desktop and mobile)
-        initialTheme = 'dark';
-      }
+
+      // Default to dark across web, tablet, and mobile unless manually toggled
+      const initialTheme: 'dark' | 'light' =
+        manualTheme && (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : 'dark';
       this.setTheme(initialTheme);
     }
   }

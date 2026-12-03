@@ -12,10 +12,29 @@
   width: 100%;
 }
 
+/* Full-screen continuous cyan digital grid across entire mobile viewport */
+.mobile-fullscreen-grid {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+:host-context([data-theme="light"]) .mobile-fullscreen-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 102, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 102, 255, 0.05) 1px, transparent 1px);
+}
+
 /* Off-screen performance optimization: isolate and skip rendering #hero when scrolled past */
 #hero {
   contain: paint layout;
   content-visibility: auto;
   contain-intrinsic-size: 100dvh;
 }
-

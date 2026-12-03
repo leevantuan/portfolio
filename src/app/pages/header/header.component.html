@@ -1,10 +1,10 @@
-<header class="py-2.5 sm:py-3 w-full">
-  <div class="flex items-center justify-between gap-4">
-    <!-- Brand Name with Online Beacon -->
-    <a href="#" (click)="setActiveSection('')" class="flex items-center gap-2.5 no-underline group shrink-0">
+<header class="py-2 sm:py-2.5 w-full">
+  <div class="flex items-center justify-between gap-3">
+    <!-- Brand Name with Online Cyan Beacon -->
+    <a href="#topology" (click)="setActiveSection('topology')" class="flex items-center gap-2.5 no-underline group shrink-0">
       <span class="relative flex h-2.5 w-2.5">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--accent)]"></span>
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent-cyan,var(--accent))] opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--accent-cyan,var(--accent))] shadow-[0_0_8px_var(--accent-glow)]"></span>
       </span>
       <div class="flex flex-col justify-center">
         <div class="font-mono-tech text-sm font-extrabold tracking-tight text-[var(--text-1)] group-hover:text-[var(--accent)] transition-colors">
@@ -16,53 +16,52 @@
       </div>
     </a>
 
-    <!-- Middle Tech Tabs (Image Layout) -->
-    <nav class="hidden lg:flex items-center gap-3 font-mono-tech text-xs tracking-wider">
+    <!-- Compact Grouped Nav Bar -->
+    <nav class="hidden lg:inline-flex items-center gap-0.5 p-1 rounded-md bg-[var(--surface)]/80 border border-[var(--border)] backdrop-blur-sm font-mono-tech text-[11px] xl:text-xs">
       <a
         *ngFor="let item of navItems; trackBy: trackByNavId"
         [href]="'#' + item.id"
         (click)="setActiveSection(item.id)"
-        class="no-underline flex items-center gap-1.5"
+        class="no-underline flex items-center whitespace-nowrap rounded px-2 py-1 transition-all"
         [ngClass]="isActive(item.id)
-          ? 'px-2.5 py-1 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-1)] font-bold shadow-xs'
-          : 'px-2 py-1 text-[var(--text-2)] hover:text-[var(--accent-text)] transition-colors'"
+          ? 'bg-[var(--accent-cyan,var(--accent))]/15 border border-[var(--accent)]/60 text-[var(--accent-text)] font-bold shadow-[0_0_10px_var(--accent-glow)]'
+          : 'border border-transparent text-[var(--text-3)] hover:text-[var(--accent-text)] hover:bg-[var(--surface-2)]/60'"
       >
-        <ng-container *ngIf="isActive(item.id); else plainNavLabel">
-          <span class="text-[var(--accent)]">[</span>{{ item.label }}<span class="text-[var(--accent)]">]</span>
-        </ng-container>
-        <ng-template #plainNavLabel>[ {{ item.label }} ]</ng-template>
+        [{{ item.label }}]
       </a>
     </nav>
 
-    <!-- Controls: Theme Toggle, Language Switcher, Action Button -->
-    <div class="flex items-center gap-2 sm:gap-3">
-      <!-- Theme Toggle (07A Light / 07B Dark) -->
-      <button 
-        (click)="toggleTheme()" 
-        class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] font-mono-tech text-xs text-[var(--text-1)] flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
-        [title]="currentTheme === 'light' ? 'Switch to Dark Console (07B Dark)' : 'Switch to Light Blueprint (07A Light)'"
-      >
-        <span class="text-xs">{{ currentTheme === 'light' ? '☀️' : '🌙' }}</span>
-        <span class="text-[11px] font-bold hidden sm:inline">{{ currentTheme === 'light' ? 'LIGHT' : 'DARK' }}</span>
-      </button>
+    <!-- Controls: Theme + Lang Group & Action Button -->
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="inline-flex items-center gap-1 p-0.5 rounded-md bg-[var(--surface)]/80 border border-[var(--border)]">
+        <!-- Theme Toggle -->
+        <button 
+          (click)="toggleTheme()" 
+          class="h-7 px-2 rounded hover:bg-[var(--surface-2)] font-mono-tech text-xs text-[var(--text-1)] flex items-center gap-1 transition-colors cursor-pointer"
+          [title]="currentTheme === 'light' ? 'Switch to Deep Navy Dark Console' : 'Switch to Light Blueprint'"
+        >
+          <span class="text-xs">{{ currentTheme === 'light' ? '☀️' : '🌙' }}</span>
+          <span class="text-[11px] font-bold hidden sm:inline">{{ currentTheme === 'light' ? 'LIGHT' : 'DARK' }}</span>
+        </button>
 
-      <!-- Language Selector -->
-      <div class="relative">
+        <span class="w-[1px] h-4 bg-[var(--border)]"></span>
+
+        <!-- Language Selector -->
         <select 
           [ngModel]="lang" 
           (ngModelChange)="onLangSelect($event)"
-          class="h-8 px-2 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-1)] font-mono-tech text-xs cursor-pointer focus:outline-none focus:border-[var(--accent)] shadow-xs"
+          class="h-7 px-1.5 rounded bg-transparent text-[var(--text-1)] font-mono-tech text-xs font-semibold cursor-pointer focus:outline-none hover:bg-[var(--surface-2)]"
         >
-          <option value="VI">VN</option>
-          <option value="ENG">EN</option>
-          <option value="ZH">ZH</option>
+          <option value="VI" class="bg-[var(--surface)] text-[var(--text-1)]">VN</option>
+          <option value="ENG" class="bg-[var(--surface)] text-[var(--text-1)]">EN</option>
+          <option value="ZH" class="bg-[var(--surface)] text-[var(--text-1)]">ZH</option>
         </select>
       </div>
 
-      <!-- Action Button: LET'S CONNECT / RESUME -->
+      <!-- Action Button: LET'S CONNECT -->
       <button 
         (click)="openResume()"
-        class="h-8 px-3.5 rounded-sm font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent)] text-[var(--btn-ink)] hover:brightness-105 border border-[var(--accent)] transition-all flex items-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap"
+        class="h-8 px-3.5 rounded font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent-cyan,var(--accent))] text-[var(--btn-ink)] hover:bg-[var(--accent)] border border-[var(--accent)]/70 shadow-[0_0_14px_var(--accent-glow)] transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
       >
         <span>LET'S CONNECT</span>
         <span>→</span>

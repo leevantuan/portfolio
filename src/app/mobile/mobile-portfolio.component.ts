@@ -8,8 +8,6 @@ import { MobileCredentialsComponent } from './components/mobile-credentials/mobi
 import { MobileExperienceComponent } from './components/mobile-experience/mobile-experience.component';
 import { MobileContactComponent } from './components/mobile-contact/mobile-contact.component';
 import { MobileFooterComponent } from './components/mobile-footer/mobile-footer.component';
-import { DiagramViewerComponent } from '../pages/diagram-viewer/diagram-viewer.component';
-import { MyStoryComponent } from '../pages/my-story/my-story.component';
 import { SessionService } from '../shared/session.service';
 import { UIResourceENG } from '../shared/lang/eng';
 import { UIResourceVN } from '../shared/lang/vn';
@@ -22,14 +20,12 @@ import { UIResourceZH } from '../shared/lang/zh';
     CommonModule,
     MobileHeaderComponent,
     MobileHeroComponent,
-    MyStoryComponent,
     MobileSkillsComponent,
     MobileRoadmapComponent,
     MobileCredentialsComponent,
     MobileExperienceComponent,
     MobileContactComponent,
     MobileFooterComponent,
-    DiagramViewerComponent,
   ],
   templateUrl: './mobile-portfolio.component.html',
   styleUrl: './mobile-portfolio.component.css'
@@ -37,7 +33,6 @@ import { UIResourceZH } from '../shared/lang/zh';
 export class MobilePortfolioComponent implements OnInit {
   lang: string = 'ENG';
   UIResource: any = UIResourceENG;
-  isDiagramOpen: boolean = false;
 
   constructor(private sessionService: SessionService) {
     this.lang = this.sessionService.currentLang();
@@ -52,14 +47,6 @@ export class MobilePortfolioComponent implements OnInit {
     this.lang = event;
     this.sessionService.setLang(event as any);
     this.updateResource();
-  }
-
-  openArchitectureModal(): void {
-    this.isDiagramOpen = true;
-  }
-
-  closeArchitectureModal(): void {
-    this.isDiagramOpen = false;
   }
 
   private updateResource(): void {

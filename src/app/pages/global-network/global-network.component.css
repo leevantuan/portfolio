@@ -1,10 +1,10 @@
-/* Edge-to-Edge Full-Bleed Blueprint Grid */
+/* Edge-to-Edge Full-Bleed Blueprint Grid (Subtle Translucent Cyan) */
 .blueprint-grid-full {
   background-image: 
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.75;
+    linear-gradient(to right, var(--grid-cyan, rgba(56, 189, 248, 0.04)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-cyan, rgba(56, 189, 248, 0.04)) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 1;
 }
 
 /* Traveling Data Packet Animations - Optimized without per-frame drop-shadow rasterization */
@@ -30,6 +30,14 @@
 .cable-flow-3 {
   animation: flowDashForward 2.1s linear infinite;
   will-change: stroke-dashoffset;
+}
+
+.cable-glow {
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.4));
+}
+
+.cable-glow-amber {
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45));
 }
 
 /* ======================================================== */
@@ -58,11 +66,11 @@
 }
 
 .station-hover:hover {
-  filter: drop-shadow(0 0 6px var(--accent));
+  filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.45));
 }
 
 .station-hover:hover polygon {
-  stroke: var(--accent);
+  stroke: var(--accent-cyan, var(--accent));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -74,22 +82,22 @@
   }
 }
 
-/* Prominent Glowing Neon Architecture Button */
+/* Prominent Glowing Sky-Blue / Cyan Architecture Button */
 @keyframes archBtnGlow {
   0%, 100% {
-    box-shadow: 0 0 10px var(--accent), 0 0 22px var(--accent-glow), inset 0 0 8px rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.5), 0 0 24px rgba(56, 189, 248, 0.22), inset 0 0 8px rgba(255, 255, 255, 0.25);
   }
   50% {
-    box-shadow: 0 0 22px var(--accent), 0 0 40px var(--accent), inset 0 0 12px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.72), 0 0 34px rgba(56, 189, 248, 0.36), inset 0 0 10px rgba(255, 255, 255, 0.35);
   }
 }
 
 .btn-view-architecture {
-  animation: archBtnGlow 2.2s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+  animation: archBtnGlow 2.4s ease-in-out infinite;
   will-change: box-shadow, transform;
 }
 
 .btn-view-architecture:hover {
-  box-shadow: 0 0 28px var(--accent), 0 0 50px var(--accent) !important;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.8), 0 0 42px rgba(56, 189, 248, 0.45) !important;
 }
-

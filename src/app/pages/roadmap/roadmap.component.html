@@ -46,7 +46,7 @@
   </div>
 
   <!-- 6-Level Stepped Pipeline & Circuit Grid -->
-  <div class="relative mb-14">
+  <div class="relative">
     <!-- Center Line for Desktop -->
     <div
       class="hidden md:block absolute left-1/2 top-4 bottom-4 -translate-x-1/2 w-[2px] bg-[var(--border)] overflow-hidden">
@@ -135,7 +135,7 @@
             class="center-node-indicator w-10 h-10 rounded-full flex items-center justify-center font-mono-tech text-xs font-bold transition-all duration-300"
             [ngClass]="{
               'bg-[var(--surface-2)] border-2 border-[var(--border)] text-[var(--text-2)]': lvl.status === 'completed',
-              'bg-[var(--accent)] text-[#0B0B0B] border-2 border-[var(--accent)] shadow-[0_0_16px_var(--accent)] current-radar': lvl.status === 'current',
+              'bg-[var(--accent)] text-[var(--btn-ink)] border-2 border-[var(--accent)] shadow-[0_0_16px_var(--accent-glow)] current-radar': lvl.status === 'current',
               'bg-[var(--surface-3)] text-[var(--info)] border-2 border-dashed border-[var(--info)]': lvl.status === 'target'
             }">
             {{ lvl.level }}
@@ -144,78 +144,6 @@
 
         <!-- Empty Spacer for Opposite Side on Desktop -->
         <div class="hidden md:block w-[calc(50%-36px)]"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Real-time Grafana Observability Dashboard Widget -->
-  <div
-    class="rounded-md border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 relative overflow-hidden roadmap-reveal-item slide-from-left delay-100">
-    <!-- Corner Decor Blueprint Label -->
-    <div
-      class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[var(--border)] terminal-cascade-line">
-      <div class="flex items-center gap-2 font-mono-tech text-xs font-bold tracking-wider text-[var(--text-2)]">
-        <span class="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
-        <span>{{ UIResource.observability.kicker }}</span>
-      </div>
-      <div
-        class="font-mono-tech text-[11px] text-[var(--accent)] border border-[var(--accent)]/30 px-2.5 py-0.5 rounded-sm bg-[var(--accent)]/5">
-        ● LIVE TELEMETRY
-      </div>
-    </div>
-
-    <!-- 4 Stats Cards -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-      <div class="p-3 rounded bg-[var(--bg)] border border-[var(--border)] terminal-cascade-line">
-        <div class="font-mono-tech text-xs text-[var(--text-3)] mb-1 uppercase tracking-wider">
-          {{ UIResource.observability.uptime_label }}
-        </div>
-        <div class="font-mono-tech text-xl sm:text-2xl font-bold text-[var(--accent)]">
-          {{ UIResource.observability.uptime_val }}
-        </div>
-      </div>
-
-      <div class="p-3 rounded bg-[var(--bg)] border border-[var(--border)] terminal-cascade-line">
-        <div class="font-mono-tech text-xs text-[var(--text-3)] mb-1 uppercase tracking-wider">
-          {{ UIResource.observability.latency_label }}
-        </div>
-        <div class="font-mono-tech text-xl sm:text-2xl font-bold text-[var(--text-1)]">
-          {{ UIResource.observability.latency_val }}
-        </div>
-      </div>
-
-      <div class="p-3 rounded bg-[var(--bg)] border border-[var(--border)] terminal-cascade-line">
-        <div class="font-mono-tech text-xs text-[var(--text-3)] mb-1 uppercase tracking-wider">
-          {{ UIResource.observability.reqs_label }}
-        </div>
-        <div class="font-mono-tech text-xl sm:text-2xl font-bold text-[var(--info)]">
-          {{ UIResource.observability.reqs_val }}
-        </div>
-      </div>
-
-      <div class="p-3 rounded bg-[var(--bg)] border border-[var(--border)] terminal-cascade-line">
-        <div class="font-mono-tech text-xs text-[var(--text-3)] mb-1 uppercase tracking-wider">
-          {{ UIResource.observability.exp_label }}
-        </div>
-        <div class="font-mono-tech text-xl sm:text-2xl font-bold text-[var(--accent)]">
-          {{ UIResource.observability.exp_val }}
-        </div>
-      </div>
-    </div>
-
-    <!-- Animated Grafana Histogram Bar Chart -->
-    <div class="pt-2 terminal-cascade-line">
-      <div class="flex items-center justify-between text-[10px] font-mono-tech text-[var(--text-3)] mb-2">
-        <span>CLUSTER THROUGHPUT SPECTRUM (30 SECONDS WINDOW)</span>
-        <span>PEAK: 4.8K REQ/S</span>
-      </div>
-      <div class="flex items-end gap-1.5 h-16 sm:h-20 w-full p-2 bg-[var(--bg)] rounded border border-[var(--border)]">
-        <div *ngFor="let bar of telemetryBars; let idx = index" class="flex-1 rounded-t-sm grafana-bar" [ngClass]="{
-            'bg-[var(--accent)]': idx % 3 === 0,
-            'bg-[var(--info)]': idx % 3 === 1,
-            'bg-[var(--text-2)]': idx % 3 === 2
-          }" [style.height.%]="bar" [style.opacity]="0.4 + (bar / 100) * 0.6"
-          [title]="'Sample ' + idx + ': ' + bar + '% capacity'"></div>
       </div>
     </div>
   </div>

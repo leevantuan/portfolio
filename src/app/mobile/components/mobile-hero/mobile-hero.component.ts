@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export interface MobileStationDetails {
@@ -18,7 +18,6 @@ export interface MobileStationDetails {
 export class MobileHeroComponent {
   @Input() lang: string = 'ENG';
   @Input() UIResource: any;
-  @Output() viewArchitecture = new EventEmitter<void>();
 
   selectedNode: string | null = null;
 
@@ -69,12 +68,8 @@ export class MobileHeroComponent {
     this.selectedNode = this.selectedNode === node ? null : node;
   }
 
-  onViewSpecs(): void {
-    this.viewArchitecture.emit();
-  }
-
   scrollToNext(): void {
-    const el = document.getElementById('story');
+    const el = document.getElementById('skills');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }

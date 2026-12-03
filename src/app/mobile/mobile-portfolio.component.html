@@ -1,4 +1,6 @@
-<div class="mobile-portfolio-root w-full min-h-screen text-[var(--text-1)] bg-[var(--bg)] selection:bg-[var(--accent)] selection:text-[var(--btn-ink)] overflow-x-hidden">
+<div class="mobile-portfolio-root relative isolate w-full min-h-screen text-[var(--text-1)] bg-[var(--bg)] selection:bg-[var(--accent)] selection:text-[var(--btn-ink)] overflow-x-hidden">
+  <!-- Full-Screen Mobile Blueprint Grid Layer -->
+  <div class="mobile-fullscreen-grid" aria-hidden="true"></div>
   
   <!-- ======================================================== -->
   <!-- MOBILE HEADER BAR (STICKY AT TOP)                        -->
@@ -8,23 +10,17 @@
   <!-- ======================================================== -->
   <!-- MOBILE HERO (ONLY LIGHT PULSE ANIMATION HERE)            -->
   <!-- ======================================================== -->
-  <section id="hero">
+  <section id="hero" class="relative z-10">
     <app-mobile-hero
       [lang]="lang"
       [UIResource]="UIResource"
-      (viewArchitecture)="openArchitectureModal()"
     ></app-mobile-hero>
   </section>
 
   <!-- ======================================================== -->
   <!-- STATIC MOBILE SECTIONS (ORDER MATCHED WITH DESKTOP)      -->
   <!-- ======================================================== -->
-  <main class="w-full flex flex-col">
-    <!-- My Story Section -->
-    <section id="story" class="px-3.5">
-      <app-my-story [lang]="lang" [UIResource]="UIResource"></app-my-story>
-    </section>
-
+  <main class="w-full flex flex-col relative z-10">
     <!-- Skills Matrix -->
     <section id="skills">
       <app-mobile-skills [lang]="lang" [UIResource]="UIResource"></app-mobile-skills>
@@ -52,12 +48,5 @@
   </main>
 
   <!-- Engineering Footer -->
-  <app-mobile-footer [lang]="lang" [UIResource]="UIResource"></app-mobile-footer>
-
-  <!-- Architecture Modal (Shared) -->
-  <app-diagram-viewer
-    [isOpen]="isDiagramOpen"
-    [lang]="lang"
-    (close)="closeArchitectureModal()"
-  ></app-diagram-viewer>
+  <app-mobile-footer class="relative z-10" [lang]="lang" [UIResource]="UIResource"></app-mobile-footer>
 </div>

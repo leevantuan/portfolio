@@ -16,20 +16,12 @@ export class RoadmapComponent implements OnInit, OnChanges, OnDestroy, AfterView
 
   UIResource: any = UIResourceENG;
 
-  // Real-time telemetry histogram bars (Grafana style)
-  telemetryBars: number[] = [
-    35, 55, 42, 70, 64, 88, 52, 94, 76, 68, 92, 84,
-    60, 75, 82, 96, 78, 65, 88, 92, 74, 85, 90, 78
-  ];
-
-  private telemetryTimer: any;
   private observer?: IntersectionObserver;
 
   constructor(private el: ElementRef) {}
 
   ngOnInit(): void {
     this.updateResource();
-    this.startLiveTelemetry();
   }
 
   ngAfterViewInit(): void {
@@ -53,9 +45,6 @@ export class RoadmapComponent implements OnInit, OnChanges, OnDestroy, AfterView
   }
 
   ngOnDestroy(): void {
-    if (this.telemetryTimer) {
-      clearInterval(this.telemetryTimer);
-    }
     if (this.observer) {
       this.observer.disconnect();
     }
@@ -108,17 +97,6 @@ export class RoadmapComponent implements OnInit, OnChanges, OnDestroy, AfterView
       default:
         this.UIResource = UIResourceVN;
         break;
-    }
-  }
-
-  private startLiveTelemetry(): void {
-    if (typeof window !== 'undefined') {
-      this.telemetryTimer = setInterval(() => {
-        this.telemetryBars = this.telemetryBars.map((val) => {
-          const delta = (Math.random() - 0.5) * 16;
-          return Math.min(100, Math.max(25, Math.round(val + delta)));
-        });
-      }, 2500);
     }
   }
 }

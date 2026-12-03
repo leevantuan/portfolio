@@ -12,7 +12,7 @@
   </div>
 
   <!-- Vertical Timeline -->
-  <div class="relative border-l-2 border-[var(--border)] ml-3 space-y-6 mb-6">
+  <div class="relative border-l-2 border-[var(--border)] ml-3 space-y-6 mb-2">
     <div *ngFor="let item of UIResource?.roadmap?.levels; trackBy: trackByLevel" class="relative pl-5">
       <!-- Timeline Node Marker -->
       <div
@@ -70,38 +70,6 @@
             </span>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Real-Time Observability Summary (Synced with Desktop Grafana Widget) -->
-  <div *ngIf="UIResource?.observability" class="rounded border border-[var(--border)] bg-[var(--surface)] p-3.5">
-    <div
-      class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[var(--border)] font-mono-tech text-[10px]">
-      <span class="flex items-center gap-1.5 font-bold text-[var(--text-2)]">
-        <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse"></span>
-        {{ UIResource.observability.kicker }}
-      </span>
-      <span class="text-[var(--accent-text)] font-bold shrink-0">● LIVE</span>
-    </div>
-    <div class="grid grid-cols-2 gap-2 font-mono-tech">
-      <div class="p-2.5 rounded bg-[var(--bg)] border border-[var(--border)]">
-        <div class="text-[9.5px] text-[var(--text-3)] uppercase">{{ UIResource.observability.uptime_label }}</div>
-        <div class="text-base font-bold text-[var(--accent-text)] mt-0.5">{{ UIResource.observability.uptime_val }}
-        </div>
-      </div>
-      <div class="p-2.5 rounded bg-[var(--bg)] border border-[var(--border)]">
-        <div class="text-[9.5px] text-[var(--text-3)] uppercase">{{ UIResource.observability.latency_label }}</div>
-        <div class="text-base font-bold text-[var(--text-1)] mt-0.5">{{ UIResource.observability.latency_val }}</div>
-      </div>
-      <div class="p-2.5 rounded bg-[var(--bg)] border border-[var(--border)]">
-        <div class="text-[9.5px] text-[var(--text-3)] uppercase">{{ UIResource.observability.reqs_label }}</div>
-        <div class="text-base font-bold text-[var(--info)] mt-0.5">{{ UIResource.observability.reqs_val }}</div>
-      </div>
-      <div class="p-2.5 rounded bg-[var(--bg)] border border-[var(--border)]">
-        <div class="text-[9.5px] text-[var(--text-3)] uppercase">{{ UIResource.observability.exp_label }}</div>
-        <div class="text-sm sm:text-base font-bold text-[var(--accent-text)] mt-0.5">{{ UIResource.observability.exp_val
-          }}</div>
       </div>
     </div>
   </div>

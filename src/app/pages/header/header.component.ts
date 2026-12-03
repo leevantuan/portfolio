@@ -21,13 +21,15 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
   lang: string = 'ENG';
 
   navItems: NavItem[] = [
+    { id: 'topology', label: 'Topology' },
+    { id: 'story', label: 'Story' },
     { id: 'skills', label: 'Skills' },
     { id: 'roadmap', label: 'Roadmap' },
     { id: 'experience', label: 'Experience' },
     { id: 'credentials', label: 'Credentials' },
     { id: 'contact', label: 'Contact' },
   ];
-  activeSection: string = '';
+  activeSection: string = 'topology';
 
   private scrollHandler?: () => void;
   private scrollSpyTicking: boolean = false;
@@ -88,7 +90,7 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     }
 
     const focusLine = 110;
-    let current = '';
+    let current = this.navItems[0].id;
     for (const item of this.navItems) {
       const el = this.document.getElementById(item.id);
       if (!el) continue;

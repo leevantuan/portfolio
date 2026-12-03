@@ -2,8 +2,8 @@
 .blueprint-grid {
   background-size: 24px 24px;
   background-image: 
-    linear-gradient(to right, rgba(126, 217, 87, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(126, 217, 87, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
@@ -38,18 +38,18 @@
 /* Animations for Tab 02 & Tab 03 */
 @keyframes flowStepPulse {
   0%, 100% {
-    box-shadow: 0 0 10px rgba(126, 217, 87, 0.25);
-    border-color: rgba(126, 217, 87, 0.8);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+    border-color: rgba(125, 211, 252, 0.8);
   }
   50% {
-    box-shadow: 0 0 22px rgba(126, 217, 87, 0.6);
-    border-color: #22c55e;
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.6);
+    border-color: #38BDF8;
   }
 }
 
 .step-card-active {
   animation: flowStepPulse 1.8s ease-in-out infinite;
-  border-color: #22c55e !important;
+  border-color: #38BDF8 !important;
 }
 
 @keyframes packetDash {
@@ -84,20 +84,20 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(90deg, transparent, rgba(126, 217, 87, 0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.35), transparent);
   animation: laserScanHorizontal 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
 }
 
 @keyframes pulseGlowRing {
   0% {
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 10px rgba(56, 189, 248, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
   }
 }
 
@@ -107,23 +107,23 @@
 
 @keyframes sparklineWave {
   0%, 100% {
-    filter: drop-shadow(0 0 3px rgba(34, 197, 94, 0.5));
+    filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.55));
   }
   50% {
-    filter: drop-shadow(0 0 7px rgba(34, 197, 94, 0.8));
+    filter: drop-shadow(0 0 7px rgba(125, 211, 252, 0.85));
   }
 }
 
-.sparkline-glow-green {
+.sparkline-glow-cyan {
   animation: sparklineWave 2.5s ease-in-out infinite;
 }
 
 @keyframes sparklineWaveAmber {
   0%, 100% {
-    filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.5));
+    filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.5));
   }
   50% {
-    filter: drop-shadow(0 0 7px rgba(245, 158, 11, 0.8));
+    filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.8));
   }
 }
 
@@ -159,23 +159,23 @@
   }
 }
 
-/* Cyber card borders & dark themes */
+/* Cyber card borders & Deep Navy dark glassmorphism */
 .cyber-card {
-  background: rgba(11, 20, 24, 0.85);
-  border: 1px solid rgba(34, 197, 94, 0.18);
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.22);
   backdrop-filter: blur(8px);
   transition: all 0.25s ease;
 }
 
 .cyber-card:hover {
-  border-color: rgba(126, 217, 87, 0.45);
-  box-shadow: 0 0 16px rgba(126, 217, 87, 0.12);
+  border-color: rgba(125, 211, 252, 0.55);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.16);
 }
 
 .cyber-card-active {
-  background: rgba(12, 28, 24, 0.9);
-  border-color: #22c55e !important;
-  box-shadow: 0 0 20px rgba(34, 197, 94, 0.35);
+  background: rgba(17, 28, 51, 0.94);
+  border-color: #38BDF8 !important;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
 }
 
 /* Running packet dot animation on SVG paths */
@@ -189,11 +189,11 @@
 }
 
 .packet-glow {
-  filter: drop-shadow(0 0 6px #7ed957) drop-shadow(0 0 10px #22c55e);
+  filter: drop-shadow(0 0 6px #7DD3FC) drop-shadow(0 0 10px #38BDF8);
 }
 
 .packet-glow-cyan {
-  filter: drop-shadow(0 0 6px #38bdf8) drop-shadow(0 0 10px #0284c7);
+  filter: drop-shadow(0 0 6px #38BDF8) drop-shadow(0 0 10px #22D3EE);
 }
 
 .packet-glow-orange {
@@ -202,13 +202,13 @@
 
 /* Digital Bitmask font glow */
 .binary-glow {
-  text-shadow: 0 0 10px rgba(126, 217, 87, 0.75), 0 0 20px rgba(34, 197, 94, 0.4);
+  text-shadow: 0 0 10px rgba(125, 211, 252, 0.75), 0 0 20px rgba(56, 189, 248, 0.4);
   letter-spacing: 0.15em;
 }
 
 /* ========================================================
-   TONE 07A: LIGHT BLUEPRINT STYLES FOR DIAGRAM VIEWER
-   Strictly scoped to [data-theme="light"]. Dark mode untouched.
+   LIGHT BLUEPRINT STYLES FOR DIAGRAM VIEWER
+   Strictly scoped to [data-theme="light"].
    ======================================================== */
 
 :host-context([data-theme="light"]) .blueprint-grid {
@@ -229,6 +229,7 @@
 }
 
 /* Outer panels, sidebars & cards */
+:host-context([data-theme="light"]) [class*="bg-[#0F172A]"],
 :host-context([data-theme="light"]) [class*="bg-[#0c141a]"] {
   background-color: #FFFFFF !important;
   border-color: #E2E8F0 !important;
@@ -236,12 +237,15 @@
 }
 
 /* Inner telemetry rows, steps & sub-cards */
+:host-context([data-theme="light"]) [class*="bg-[#090F1C]"],
 :host-context([data-theme="light"]) [class*="bg-[#0a1015]"] {
   background-color: #F8FAFC !important;
   border-color: #E2E8F0 !important;
 }
 
 /* Inner chip boxes, code tags, devices */
+:host-context([data-theme="light"]) [class*="bg-[#111C33]"],
+:host-context([data-theme="light"]) [class*="bg-[#162340]"],
 :host-context([data-theme="light"]) [class*="bg-[#0f171e]"],
 :host-context([data-theme="light"]) [class*="bg-[#131e27]"] {
   background-color: #F1F5F9 !important;
@@ -249,6 +253,7 @@
 }
 
 /* Hover state on dark items */
+:host-context([data-theme="light"]) [class*="hover:bg-[#162340]"]:hover,
 :host-context([data-theme="light"]) [class*="hover:bg-[#131e27]"]:hover {
   background-color: #E2E8F0 !important;
 }
@@ -280,8 +285,9 @@
 }
 
 /* High contrast badge and status tokens */
-:host-context([data-theme="light"]) .text-emerald-400 {
-  color: #16A34A !important;
+:host-context([data-theme="light"]) .text-sky-300,
+:host-context([data-theme="light"]) .text-sky-400 {
+  color: #0284C7 !important;
 }
 :host-context([data-theme="light"]) .text-cyan-400 {
   color: #0284C7 !important;
@@ -291,9 +297,6 @@
 }
 :host-context([data-theme="light"]) .text-purple-400 {
   color: #9333EA !important;
-}
-:host-context([data-theme="light"]) .text-sky-400 {
-  color: #0284C7 !important;
 }
 :host-context([data-theme="light"]) .text-orange-400 {
   color: #EA580C !important;
@@ -321,21 +324,14 @@
   color: #0284C7 !important;
 }
 
-/* Blue glow replacements for cyber green lights in light mode */
-:host-context([data-theme="light"]) [class*="shadow-[0_0_8px_#7ED957]"] {
+/* Blue glow replacements in light mode */
+:host-context([data-theme="light"]) [class*="shadow-[0_0_8px_#38BDF8]"],
+:host-context([data-theme="light"]) [class*="shadow-[0_0_8px_#7DD3FC]"] {
   box-shadow: 0 0 8px rgba(0, 102, 255, 0.45) !important;
 }
-:host-context([data-theme="light"]) [class*="shadow-[0_0_10px_rgba(126,217,87"] {
-  box-shadow: 0 0 10px rgba(0, 102, 255, 0.25) !important;
+:host-context([data-theme="light"]) [class*="shadow-[0_0_10px_rgba(56,189,248"],
+:host-context([data-theme="light"]) [class*="shadow-[0_0_14px_rgba(56,189,248"],
+:host-context([data-theme="light"]) [class*="shadow-[0_0_18px_rgba(56,189,248"],
+:host-context([data-theme="light"]) [class*="shadow-[0_0_8px_rgba(56,189,248"] {
+  box-shadow: 0 0 12px rgba(0, 102, 255, 0.25) !important;
 }
-:host-context([data-theme="light"]) [class*="shadow-[0_0_14px_rgba(126,217,87"] {
-  box-shadow: 0 0 14px rgba(0, 102, 255, 0.25) !important;
-}
-:host-context([data-theme="light"]) [class*="shadow-[0_0_18px_rgba(126,217,87"] {
-  box-shadow: 0 0 18px rgba(0, 102, 255, 0.25) !important;
-}
-:host-context([data-theme="light"]) [class*="shadow-[0_0_8px_rgba(126,217,87"] {
-  box-shadow: 0 0 8px rgba(0, 102, 255, 0.25) !important;
-}
-
-
