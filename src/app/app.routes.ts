@@ -11,4 +11,9 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/storage/storage-page.component').then((m) => m.StoragePageComponent),
   },
+  {
+    path: 'docs',
+    loadComponent: () =>
+      import('./pages/docs/docs-page.component').then((m) => m.DocsPageComponent),
+  },
 ];

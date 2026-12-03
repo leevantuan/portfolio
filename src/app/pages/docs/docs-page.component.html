@@ -1,0 +1,942 @@
+<div class="min-h-screen bg-[var(--bg)] text-[var(--text-1)] flex flex-col">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 font-mono-tech text-xs">
+      <div class="flex items-center gap-3 min-w-0">
+        <a routerLink="/" class="text-[var(--text-1)] hover:text-[var(--accent-text)] font-bold no-underline flex items-center gap-1.5 shrink-0">
+          <span>←</span>
+          <span>Portfolio</span>
+        </a>
+        <span class="text-[var(--text-3)] hidden sm:inline">/</span>
+        <a routerLink="/storage" class="text-[var(--text-2)] hover:text-[var(--accent-text)] no-underline hidden sm:inline shrink-0">
+          Storage Vault
+        </a>
+        <span class="text-[var(--text-3)] hidden md:inline">/</span>
+        <span class="text-[var(--accent-text)] font-bold truncate hidden md:inline">DOCS · ViU_1</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          (click)="toggleOriginalViewer()"
+          [class]="showOriginal
+            ? 'h-8 px-3 rounded-sm font-bold border border-[var(--accent)] bg-[var(--surface-2)] text-[var(--accent-text)] cursor-pointer inline-flex items-center gap-1.5'
+            : 'h-8 px-3 rounded-sm font-bold border border-[var(--accent)] bg-[var(--accent)] text-[var(--btn-ink)] hover:brightness-110 cursor-pointer inline-flex items-center gap-1.5'"
+        >
+          <span>{{ showOriginal ? '✕' : '📄' }}</span>
+          <span>{{ showOriginal ? 'Quay lại UI Làm Bài' : 'Show File Ban Đầu' }}</span>
+        </button>
+
+        <a
+          [href]="originalPath"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text-1)] no-underline hidden sm:inline-flex items-center gap-1"
+          title="Mở file ViU_1.html ở tab mới"
+        >
+          <span>File gốc</span><span>↗</span>
+        </a>
+
+        <button
+          type="button"
+          (click)="sessionService.toggleTheme()"
+          class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer"
+        >
+          {{ sessionService.currentTheme() === 'light' ? '☀️' : '🌙' }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ORIGINAL FILE VIEWER MODE -->
+  <section *ngIf="showOriginal" class="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-3">
+    <div class="p-3 sm:p-4 rounded-md border border-[var(--border)] bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="font-mono-tech text-[11px] font-bold text-[var(--accent-text)] uppercase">
+          // ORIGINAL FILE BACKUP VIEWER
+        </div>
+        <div class="text-xs sm:text-sm text-[var(--text-2)] truncate">
+          Đang hiển thị nguyên bản <code class="font-mono-tech text-[var(--text-1)]">{{ originalPath }}</code> (English Vocabulary in Use · Elementary · 60 Units)
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
+        <a
+          [href]="originalPath"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-8 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-1)] no-underline inline-flex items-center gap-1 font-semibold"
+        >
+          <span>Mở tab mới</span><span>↗</span>
+        </a>
+        <button
+          type="button"
+          (click)="toggleOriginalViewer()"
+          class="h-8 px-3 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-bold border border-[var(--accent)] cursor-pointer"
+        >
+          ← Quay lại UI Làm Bài
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 rounded-md border border-[var(--border)] overflow-hidden bg-white shadow-sm">
+      <iframe
+        [src]="originalFileUrl"
+        title="ViU_1 Original File Viewer"
+        class="w-full h-[calc(100vh-13rem)] min-h-[600px] border-0 bg-white block"
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PRACTICE WORKSPACE -->
+  <main *ngIf="!showOriginal" class="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Hero / Quick Summary -->
+    <div class="p-4 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-text)] uppercase mb-1">
+          // DOCS WORKSPACE · /docs · BACKUP &amp; EXERCISE STUDIO
+        </div>
+        <h1 class="font-mono-tech text-xl sm:text-2xl font-bold text-[var(--text-1)] tracking-tight mb-1">
+          Vocabulary In Use - 01 · Practice UI
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--text-2)] max-w-2xl">
+          Không gian làm bài tập tương tác cho 60 Unit (1.224 mục từ) của tài liệu <span class="font-mono-tech text-[var(--text-1)]">ViU_1</span> — tiến độ đồng bộ trực tiếp với file gốc &amp; English Hub.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <div class="px-3 py-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs">
+          <div class="text-[10px] text-[var(--text-3)] uppercase">Hoàn thành Unit</div>
+          <div class="font-bold text-[var(--accent-text)] text-sm">{{ learnedUnitCount }} / 60</div>
+        </div>
+        <div class="px-3 py-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs">
+          <div class="text-[10px] text-[var(--text-3)] uppercase">Từ đã thuộc</div>
+          <div class="font-bold text-[var(--text-1)] text-sm">{{ totalKnownCount }} / {{ totalWordsCount }}</div>
+        </div>
+        <button
+          type="button"
+          (click)="toggleOriginalViewer()"
+          class="h-11 px-4 rounded-sm font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent)] text-[var(--btn-ink)] hover:brightness-110 border border-[var(--accent)] cursor-pointer inline-flex items-center gap-2"
+        >
+          <span>📄 Show File Ban Đầu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Unit Picker Bar -->
+    <div class="lg:hidden mb-4 flex items-center justify-between gap-2 p-3 rounded-md border border-[var(--border)] bg-[var(--surface-2)]">
+      <div class="min-w-0">
+        <div class="font-mono-tech text-[10px] text-[var(--accent-text)] uppercase font-bold">
+          Unit {{ activeUnit.n }} · {{ activeUnit.g }}
+        </div>
+        <div class="text-sm font-semibold text-[var(--text-1)] truncate">{{ activeUnit.t }}</div>
+      </div>
+      <button
+        type="button"
+        (click)="mobileNavOpen = !mobileNavOpen"
+        class="h-9 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs font-bold text-[var(--text-1)] cursor-pointer shrink-0"
+      >
+        {{ mobileNavOpen ? '✕ Đóng danh sách' : '☰ Chọn Unit (60)' }}
+      </button>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+      <!-- LEFT SIDEBAR: SCOPE & 60 UNITS -->
+      <aside
+        [class.hidden]="!mobileNavOpen"
+        class="w-full lg:w-[305px] lg:block shrink-0 rounded-md border border-[var(--border)] bg-[var(--surface-2)] p-3.5 lg:sticky lg:top-[4.5rem] lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto"
+      >
+        <!-- Scope Filter -->
+        <div class="mb-3">
+          <div class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[var(--text-3)] mb-1.5">
+            Phạm vi làm bài
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 font-mono-tech text-[11px]">
+            <button
+              type="button"
+              (click)="setScope('unit')"
+              [class]="scope === 'unit'
+                ? 'py-1.5 px-2 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'py-1.5 px-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+            >
+              1 Unit
+            </button>
+            <button
+              type="button"
+              (click)="setScope('group')"
+              [class]="scope === 'group'
+                ? 'py-1.5 px-2 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'py-1.5 px-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+            >
+              Cả nhóm
+            </button>
+            <button
+              type="button"
+              (click)="setScope('unlearned')"
+              [class]="scope === 'unlearned'
+                ? 'py-1.5 px-2 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'py-1.5 px-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+            >
+              Chưa thuộc
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Box -->
+        <div class="mb-3">
+          <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            placeholder="🔍 Tìm unit hoặc từ vựng..."
+            class="w-full h-9 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-xs text-[var(--text-1)] placeholder-[var(--text-3)] focus:outline-none focus:border-[var(--accent)]"
+          />
+          <div *ngIf="matchingSearchWords.length > 0" class="mt-2 max-h-48 overflow-y-auto rounded-sm border border-[var(--border)] bg-[var(--bg)] divide-y divide-[var(--border)]">
+            <button
+              *ngFor="let item of matchingSearchWords"
+              type="button"
+              (click)="jumpToWordFromSearch(item.unit, item.word)"
+              class="w-full text-left px-2.5 py-2 hover:bg-[var(--surface-2)] cursor-pointer block"
+            >
+              <div class="text-xs font-semibold text-[var(--accent-text)]">
+                {{ item.word[0] }}
+                <span class="font-mono-tech text-[10px] text-[var(--text-3)] ml-1">U{{ item.unit.n }}</span>
+              </div>
+              <div class="text-[11px] text-[var(--text-2)] truncate">{{ item.word[2] }}</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 8 Topic Groups -->
+        <div class="space-y-2">
+          <details
+            *ngFor="let grp of filteredUnitsByGroup"
+            [open]="grp.group === openGroup || searchQuery.trim().length > 0"
+            class="rounded-sm border border-[var(--border)] bg-[var(--bg)]"
+          >
+            <summary class="px-2.5 py-2 cursor-pointer font-mono-tech text-[11px] font-bold text-[var(--text-1)] flex items-center justify-between select-none list-none">
+              <span class="flex items-center gap-1.5">
+                <span>{{ groupIcons[grp.group] || '📘' }}</span>
+                <span>{{ grp.group }}</span>
+              </span>
+              <span class="text-[10px] text-[var(--text-3)]">{{ grp.items.length }}</span>
+            </summary>
+
+            <div class="border-t border-[var(--border)] p-1 space-y-0.5">
+              <button
+                *ngFor="let u of grp.items"
+                type="button"
+                (click)="selectUnit(u)"
+                [class]="u.n === activeUnit.n
+                  ? 'w-full text-left px-2 py-1.5 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-semibold text-xs flex items-center gap-2 cursor-pointer'
+                  : 'w-full text-left px-2 py-1.5 rounded-sm hover:bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text-1)] text-xs flex items-center gap-2 cursor-pointer'"
+              >
+                <span class="font-mono-tech text-[10px] w-5 shrink-0 opacity-80">
+                  {{ u.n < 10 ? '0' + u.n : u.n }}
+                </span>
+                <span class="flex-1 truncate">{{ u.t }}</span>
+                <span class="font-mono-tech text-[10px] shrink-0">
+                  {{ isUnitLearned(u.n) ? '✓' : unitKnownCount(u) + '/' + wordsOfUnit(u).length }}
+                </span>
+              </button>
+            </div>
+          </details>
+        </div>
+      </aside>
+
+      <!-- MAIN EXERCISE & STUDY STAGE -->
+      <section class="flex-1 min-w-0 space-y-5 w-full">
+        <!-- Active Unit Banner -->
+        <div class="p-4 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)]">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
+                <span class="px-2 py-0.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)]">
+                  UNIT {{ activeUnit.n < 10 ? '0' + activeUnit.n : activeUnit.n }}
+                </span>
+                <span class="px-2 py-0.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)]">
+                  {{ groupIcons[activeUnit.g] || '📘' }} {{ activeUnit.g }}
+                </span>
+                <span *ngIf="scope !== 'unit'" class="px-2 py-0.5 rounded-sm border border-[var(--accent)]/40 text-[var(--accent-text)] font-bold">
+                  {{ scope === 'group' ? 'Đang luyện cả nhóm ' + activeUnit.g : 'Đang luyện tất cả từ chưa thuộc' }}
+                </span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold text-[var(--text-1)]">
+                {{ activeUnit.t }}
+                <span class="text-sm font-normal text-[var(--text-2)] ml-1">— {{ activeUnit.vi }}</span>
+              </h2>
+              <div class="font-mono-tech text-[11px] text-[var(--text-3)]">
+                Từ trong phạm vi: <strong class="text-[var(--text-1)]">{{ activeScopeEntries.length }}</strong> ·
+                Đã thuộc Unit {{ activeUnit.n }}:
+                <strong class="text-[var(--accent-text)]">{{ unitKnownCount(activeUnit) }}/{{ wordsOfUnit(activeUnit).length }}</strong>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
+              <button
+                type="button"
+                (click)="speakAllActiveUnit()"
+                class="h-8 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer font-semibold"
+              >
+                {{ speakingActive ? '⏹ Dừng đọc' : '🔊 Đọc cả Unit' }}
+              </button>
+
+              <button
+                type="button"
+                (click)="toggleUnitLearned(activeUnit.n)"
+                [class]="isUnitLearned(activeUnit.n)
+                  ? 'h-8 px-3 rounded-sm border border-emerald-500/60 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 cursor-pointer font-bold'
+                  : 'h-8 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer font-semibold'"
+              >
+                {{ isUnitLearned(activeUnit.n) ? '✅ Đã học xong Unit' : '○ Đánh dấu đã xong' }}
+              </button>
+
+              <button
+                *ngIf="activeUnit.n > 1"
+                type="button"
+                (click)="selectUnit(units[activeUnit.n - 2])"
+                class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-2)] cursor-pointer"
+                title="Unit trước"
+              >
+                ← U{{ activeUnit.n - 1 }}
+              </button>
+
+              <button
+                *ngIf="activeUnit.n < units.length"
+                type="button"
+                (click)="selectUnit(units[activeUnit.n])"
+                class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-2)] cursor-pointer"
+                title="Unit sau"
+              >
+                U{{ activeUnit.n + 1 }} →
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode Tabs -->
+          <div class="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap gap-2 font-mono-tech text-xs">
+            <button
+              type="button"
+              (click)="setMode('mixed')"
+              [class]="mode === 'mixed'
+                ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+            >
+              📝 Làm Bài Tổng Hợp
+            </button>
+            <button
+              type="button"
+              (click)="setMode('typing')"
+              [class]="mode === 'typing'
+                ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+            >
+              ✍️ Gõ Từ (Spelling)
+            </button>
+            <button
+              type="button"
+              (click)="setMode('gap')"
+              [class]="mode === 'gap'
+                ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+            >
+              🧩 Điền Vào Câu
+            </button>
+            <button
+              type="button"
+              (click)="setMode('flashcard')"
+              [class]="mode === 'flashcard'
+                ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+            >
+              🃏 Flashcard Lật Thẻ
+            </button>
+            <button
+              type="button"
+              (click)="setMode('vocab')"
+              [class]="mode === 'vocab'
+                ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+            >
+              📖 Bảng Từ &amp; Mẹo ({{ wordsOfUnit(activeUnit).length }})
+            </button>
+          </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- QUIZ MODES: MIXED / TYPING / GAP              -->
+        <!-- ============================================= -->
+        <ng-container *ngIf="mode === 'mixed' || mode === 'typing' || mode === 'gap'">
+          <!-- Session Controls -->
+          <div class="p-3 sm:p-4 rounded-md border border-[var(--border)] bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[var(--text-3)] uppercase">Số câu:</span>
+              <button
+                *ngFor="let lim of [10, 20, 30, 0]"
+                type="button"
+                (click)="setQuestionLimit(lim)"
+                [class]="questionLimit === lim
+                  ? 'px-2.5 py-1 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                  : 'px-2.5 py-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+              >
+                {{ lim === 0 ? 'Tất cả' : lim }}
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--text-2)]">
+                <input type="checkbox" [(ngModel)]="autoSpeak" class="accent-[var(--accent)]" />
+                <span>🔊 Tự động đọc</span>
+              </label>
+
+              <button
+                *ngIf="scope !== 'unlearned'"
+                type="button"
+                (click)="toggleOnlyUnlearned()"
+                [class]="onlyUnlearned
+                  ? 'px-2.5 py-1 rounded-sm border border-[var(--accent)] text-[var(--accent-text)] bg-[var(--bg)] font-bold cursor-pointer'
+                  : 'px-2.5 py-1 rounded-sm border border-[var(--border)] text-[var(--text-2)] bg-[var(--bg)] cursor-pointer'"
+              >
+                {{ onlyUnlearned ? '✓ Chỉ từ chưa thuộc' : 'Lọc từ chưa thuộc' }}
+              </button>
+
+              <button
+                type="button"
+                (click)="rebuildSession()"
+                class="px-3 py-1 rounded-sm border border-[var(--accent)]/50 bg-[var(--bg)] hover:bg-[var(--accent)] hover:text-[var(--btn-ink)] text-[var(--accent-text)] font-bold cursor-pointer transition-colors"
+              >
+                ↻ Tạo Đề Mới
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State if no unlearned words -->
+          <div *ngIf="!finished && !currentQuestion" class="p-8 rounded-md border border-[var(--border)] bg-[var(--surface-2)] text-center space-y-3">
+            <div class="text-3xl">🎉</div>
+            <div class="font-mono-tech text-sm font-bold text-[var(--text-1)]">
+              Bạn đã đánh dấu thuộc tất cả từ vựng trong phạm vi này!
+            </div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button
+                type="button"
+                (click)="onlyUnlearned = false; scope = 'unit'; rebuildSession()"
+                class="px-4 py-2 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-mono-tech text-xs font-bold cursor-pointer"
+              >
+                Luyện toàn bộ Unit {{ activeUnit.n }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Question Card -->
+          <div *ngIf="!finished && currentQuestion as q" class="p-5 sm:p-6 rounded-md border border-[var(--border)] bg-[var(--surface-2)] space-y-5">
+            <!-- Header & Progress -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--accent-text)] font-bold">
+                    Câu {{ currentIndex + 1 }} / {{ questions.length }}
+                  </span>
+                  <span class="text-[var(--text-2)]">{{ kindLabel(q.kind) }}</span>
+                  <span *ngIf="scope !== 'unit'" class="text-[11px] text-[var(--text-3)]">· U{{ q.unitNumber }}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span *ngIf="streak >= 2" class="text-amber-600 dark:text-amber-400 font-bold">🔥 {{ streak }} chuỗi đúng</span>
+                  <span class="text-[var(--accent-text)] font-bold">Đúng: {{ score }}</span>
+                </div>
+              </div>
+
+              <div class="h-1.5 w-full rounded-full bg-[var(--bg)] overflow-hidden border border-[var(--border)]">
+                <div
+                  class="h-full bg-[var(--accent)] transition-all duration-300"
+                  [style.width.%]="(currentIndex / questions.length) * 100"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Question Prompt -->
+            <div class="py-2 space-y-3">
+              <!-- GAP -->
+              <ng-container *ngIf="q.kind === 'gap'">
+                <div class="text-lg sm:text-xl font-medium leading-relaxed text-[var(--text-1)]">
+                  <span>{{ formatGapSentence(q).before }}</span>
+                  <span class="inline-block mx-1 px-2.5 py-0.5 rounded-sm border border-dashed border-[var(--accent)] bg-[var(--bg)] font-mono-tech font-bold text-[var(--accent-text)]">
+                    {{ answered ? q.answer : '_____' }}
+                  </span>
+                  <span>{{ formatGapSentence(q).after }}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    (click)="showHint = !showHint"
+                    class="font-mono-tech text-[11px] px-2.5 py-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:border-[var(--accent)] cursor-pointer"
+                  >
+                    {{ showHint ? 'Ẩn gợi ý' : '💡 Gợi ý nghĩa TV' }}
+                  </button>
+                  <span *ngIf="showHint" class="text-xs text-[var(--accent-text)]">{{ q.word[2] }}</span>
+                </div>
+              </ng-container>
+
+              <!-- EN -> VI -->
+              <ng-container *ngIf="q.kind === 'en_vi'">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span *ngIf="q.word[4]" class="text-3xl">{{ q.word[4] }}</span>
+                  <div>
+                    <div class="text-2xl sm:text-3xl font-bold text-[var(--text-1)]">{{ q.prompt }}</div>
+                    <div *ngIf="q.word[1]" class="font-mono-tech text-xs text-[var(--text-3)] mt-0.5">
+                      /{{ q.word[1] }}/
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    (click)="speak(q.word[0])"
+                    class="h-9 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-xs font-mono-tech cursor-pointer"
+                  >
+                    🔊 Nghe
+                  </button>
+                </div>
+              </ng-container>
+
+              <!-- VI -> EN -->
+              <ng-container *ngIf="q.kind === 'vi_en'">
+                <div class="flex items-center gap-3">
+                  <span *ngIf="q.word[4]" class="text-3xl">{{ q.word[4] }}</span>
+                  <div>
+                    <div class="font-mono-tech text-[10px] uppercase text-[var(--text-3)] mb-0.5">Nghĩa tiếng Việt</div>
+                    <div class="text-xl sm:text-2xl font-bold text-[var(--text-1)]">{{ q.prompt }}</div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <!-- PIC -->
+              <ng-container *ngIf="q.kind === 'pic'">
+                <div class="flex items-center gap-4">
+                  <div class="text-6xl leading-none">{{ q.prompt }}</div>
+                  <button
+                    type="button"
+                    (click)="showHint = !showHint"
+                    class="font-mono-tech text-[11px] px-2.5 py-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:border-[var(--accent)] cursor-pointer"
+                  >
+                    {{ showHint ? q.word[2] : '💡 Gợi ý nghĩa' }}
+                  </button>
+                </div>
+              </ng-container>
+
+              <!-- TYPING -->
+              <ng-container *ngIf="q.kind === 'typing'">
+                <div class="flex items-center gap-3">
+                  <span *ngIf="q.word[4]" class="text-4xl">{{ q.word[4] }}</span>
+                  <div>
+                    <div class="font-mono-tech text-[10px] uppercase text-[var(--text-3)] mb-0.5">Gõ từ tiếng Anh tương ứng</div>
+                    <div class="text-xl sm:text-2xl font-bold text-[var(--text-1)]">{{ q.prompt }}</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    (click)="showHint = !showHint"
+                    class="font-mono-tech text-[11px] px-2.5 py-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:border-[var(--accent)] cursor-pointer"
+                  >
+                    {{ showHint ? 'Ẩn gợi ý' : '💡 Gợi ý chữ đầu / IPA' }}
+                  </button>
+                  <button
+                    type="button"
+                    (click)="speak(q.word[0])"
+                    class="font-mono-tech text-[11px] px-2.5 py-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:border-[var(--accent)] cursor-pointer"
+                  >
+                    🔊 Nghe gợi ý
+                  </button>
+                  <span *ngIf="showHint" class="font-mono-tech text-xs text-[var(--accent-text)]">
+                    {{ firstLetterHint(q.word[0]) }} <span *ngIf="q.word[1]">/{{ q.word[1] }}/</span>
+                  </span>
+                </div>
+              </ng-container>
+            </div>
+
+            <!-- Answer Inputs -->
+            <div *ngIf="q.kind !== 'typing'" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                *ngFor="let opt of q.options; let oi = index"
+                type="button"
+                [disabled]="answered"
+                (click)="selectOption(opt)"
+                [ngClass]="{
+                  'opt-btn-ok': answered && opt === q.answer,
+                  'opt-btn-bad': answered && opt === selectedOption && opt !== q.answer
+                }"
+                class="w-full text-left px-4 py-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-sm font-medium text-[var(--text-1)] flex items-center gap-3 cursor-pointer disabled:cursor-default transition-all"
+              >
+                <span class="font-mono-tech text-[11px] w-5 h-5 rounded-sm border border-[var(--border)] inline-flex items-center justify-center text-[var(--text-3)] shrink-0">
+                  {{ oi + 1 }}
+                </span>
+                <span class="flex-1">{{ opt }}</span>
+              </button>
+            </div>
+
+            <form *ngIf="q.kind === 'typing'" (ngSubmit)="answered ? nextQuestion() : submitTyping()" class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                [(ngModel)]="typedInput"
+                name="typedInput"
+                [readonly]="answered"
+                autocomplete="off"
+                placeholder="Gõ từ hoặc cụm từ tiếng Anh rồi nhấn Enter..."
+                class="flex-1 h-11 px-3.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-sm font-mono-tech text-[var(--text-1)] placeholder-[var(--text-3)] focus:outline-none focus:border-[var(--accent)]"
+              />
+              <button
+                *ngIf="!answered"
+                type="submit"
+                class="h-11 px-5 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-mono-tech text-xs font-bold uppercase cursor-pointer"
+              >
+                Kiểm tra
+              </button>
+              <button
+                *ngIf="!answered"
+                type="button"
+                (click)="revealTypingAnswer()"
+                class="h-11 px-4 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:border-[var(--accent)] font-mono-tech text-xs cursor-pointer"
+              >
+                Xem đáp án
+              </button>
+            </form>
+
+            <!-- Feedback Banner -->
+            <div
+              *ngIf="answered"
+              [class]="lastCorrect
+                ? 'p-4 rounded-sm border border-emerald-500/40 bg-emerald-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3'
+                : 'p-4 rounded-sm border border-rose-500/40 bg-rose-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3'"
+            >
+              <div class="space-y-1">
+                <div class="font-mono-tech text-xs font-bold" [class]="lastCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'">
+                  {{ lastCorrect ? '✔ CHÍNH XÁC!' : '✘ ĐÁP ÁN: ' + q.answer }}
+                </div>
+                <div class="text-xs sm:text-sm text-[var(--text-1)]">
+                  <strong>{{ q.word[0] }}</strong>
+                  <span *ngIf="q.word[1]" class="font-mono-tech text-[11px] text-[var(--text-3)] mx-1">/{{ q.word[1] }}/</span>
+                  — {{ q.word[2] }}
+                </div>
+                <div *ngIf="q.word[3]" class="text-xs text-[var(--text-2)] italic">{{ q.word[3] }}</div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  (click)="speak(q.word[0] + (q.word[3] ? '. ' + q.word[3] : ''))"
+                  class="h-9 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs text-[var(--text-1)] cursor-pointer"
+                >
+                  🔊
+                </button>
+                <button
+                  type="button"
+                  (click)="toggleWordKnown(q.unitNumber, q.word[0])"
+                  [class]="isWordKnown(q.unitNumber, q.word[0])
+                    ? 'h-9 px-3 rounded-sm bg-emerald-500 text-slate-950 font-mono-tech text-xs font-bold cursor-pointer'
+                    : 'h-9 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] font-mono-tech text-xs cursor-pointer'"
+                >
+                  {{ isWordKnown(q.unitNumber, q.word[0]) ? '✓ Đã thuộc' : '+ Đánh dấu thuộc' }}
+                </button>
+                <button
+                  type="button"
+                  (click)="nextQuestion()"
+                  class="h-9 px-4 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-mono-tech text-xs font-bold cursor-pointer"
+                >
+                  {{ currentIndex + 1 >= questions.length ? 'Xem kết quả →' : 'Câu tiếp →' }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session Summary Screen -->
+          <div *ngIf="finished" class="p-6 rounded-md border border-[var(--border)] bg-[var(--surface-2)] space-y-5">
+            <div class="text-center space-y-2 pb-4 border-b border-[var(--border)]">
+              <div class="font-mono-tech text-xs text-[var(--accent-text)] uppercase font-bold">
+                // KẾT QUẢ PHIÊN LUYỆN TẬP
+              </div>
+              <div class="font-mono-tech text-3xl sm:text-4xl font-bold text-[var(--text-1)]">
+                {{ score }} / {{ questions.length }}
+                <span class="text-[var(--accent-text)]">({{ resultPct }}%)</span>
+              </div>
+              <div class="font-mono-tech text-xs text-[var(--text-3)]">
+                Chuỗi đúng dài nhất: <strong class="text-[var(--text-1)]">{{ bestStreak }}</strong>
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--text-2)] max-w-lg mx-auto">
+                {{
+                  resultPct >= 80
+                    ? 'Tuyệt vời! Bạn đã nắm chắc phần lớn từ vựng trong phiên này.'
+                    : 'Hãy xem lại các từ làm sai bên dưới rồi bấm luyện lại các từ sai để ghi nhớ sâu.'
+                }}
+              </p>
+
+              <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+                <button
+                  *ngIf="wrongWordsUnique.length > 0"
+                  type="button"
+                  (click)="retryWrongWords()"
+                  class="h-10 px-4 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-mono-tech text-xs font-bold cursor-pointer"
+                >
+                  🎯 Luyện lại các từ sai ({{ wrongWordsUnique.length }} từ)
+                </button>
+                <button
+                  type="button"
+                  (click)="rebuildSession()"
+                  class="h-10 px-4 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] font-mono-tech text-xs font-bold text-[var(--text-1)] cursor-pointer"
+                >
+                  ↻ Làm lượt mới
+                </button>
+                <button
+                  *ngIf="scope === 'unit' && resultPct >= 80 && !isUnitLearned(activeUnit.n)"
+                  type="button"
+                  (click)="markActiveUnitCompleteAndAdvance()"
+                  class="h-10 px-4 rounded-sm border border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-mono-tech text-xs font-bold cursor-pointer"
+                >
+                  ✅ Đánh dấu Unit {{ activeUnit.n }} đã xong
+                </button>
+              </div>
+            </div>
+
+            <div *ngIf="wrongWordsUnique.length > 0" class="space-y-3">
+              <div class="font-mono-tech text-xs font-bold text-[var(--text-1)]">
+                Từ cần ôn lại ({{ wrongWordsUnique.length }}):
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div
+                  *ngFor="let item of wrongWordsUnique"
+                  class="p-3.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] flex items-start justify-between gap-3"
+                >
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span *ngIf="item.word[4]" class="text-xl">{{ item.word[4] }}</span>
+                      <strong class="text-sm text-[var(--text-1)]">{{ item.word[0] }}</strong>
+                      <span *ngIf="item.word[1]" class="font-mono-tech text-[11px] text-[var(--text-3)]">/{{ item.word[1] }}/</span>
+                    </div>
+                    <div class="text-xs text-[var(--accent-text)]">{{ item.word[2] }}</div>
+                    <div *ngIf="item.word[3]" class="text-xs text-[var(--text-2)] italic">{{ item.word[3] }}</div>
+                  </div>
+                  <button
+                    type="button"
+                    (click)="speak(item.word[0] + (item.word[3] ? '. ' + item.word[3] : ''))"
+                    class="w-8 h-8 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] shrink-0 cursor-pointer"
+                  >
+                    🔊
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- ============================================= -->
+        <!-- FLASHCARD MODE                                -->
+        <!-- ============================================= -->
+        <div *ngIf="mode === 'flashcard'" class="space-y-4">
+          <div class="p-3 sm:p-4 rounded-md border border-[var(--border)] bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-3 font-mono-tech text-xs">
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                (click)="flashFrontEn = !flashFrontEn; flashFlipped = false"
+                class="px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer"
+              >
+                {{ flashFrontEn ? 'Mặt trước: Tiếng Anh' : 'Mặt trước: Tiếng Việt' }}
+              </button>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--text-2)] ml-2">
+                <input type="checkbox" [(ngModel)]="autoSpeak" class="accent-[var(--accent)]" />
+                <span>🔊 Tự động đọc</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[var(--text-3)]">Thẻ {{ flashIndex + 1 }} / {{ flashCards.length }}</span>
+              <button
+                type="button"
+                (click)="rebuildSession()"
+                class="px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--accent-text)] font-bold cursor-pointer"
+              >
+                ↻ Xáo trộn
+              </button>
+            </div>
+          </div>
+
+          <div
+            *ngIf="currentFlashCard as fc"
+            (click)="flipFlashcard()"
+            class="flashcard-panel p-6 sm:p-10 rounded-md border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] cursor-pointer flex flex-col items-center justify-center text-center gap-4 select-none transition-colors"
+          >
+            <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--text-3)]">
+              {{ flashFlipped ? 'MẶT SAU · ĐÁP ÁN & VÍ DỤ' : 'MẶT TRƯỚC · BẤM HOẶC PHÍM SPACE ĐỂ LẬT' }}
+            </div>
+
+            <div *ngIf="fc.word[4]" class="text-5xl">{{ fc.word[4] }}</div>
+
+            <!-- Front -->
+            <ng-container *ngIf="!flashFlipped">
+              <div class="text-2xl sm:text-3xl font-bold text-[var(--text-1)]">
+                {{ flashFrontEn ? fc.word[0] : fc.word[2] }}
+              </div>
+              <div *ngIf="flashFrontEn && fc.word[1]" class="font-mono-tech text-sm text-[var(--text-3)]">
+                /{{ fc.word[1] }}/
+              </div>
+            </ng-container>
+
+            <!-- Back -->
+            <ng-container *ngIf="flashFlipped">
+              <div class="text-2xl sm:text-3xl font-bold text-[var(--accent-text)]">
+                {{ fc.word[0] }}
+              </div>
+              <div *ngIf="fc.word[1]" class="font-mono-tech text-xs text-[var(--text-3)]">/{{ fc.word[1] }}/</div>
+              <div class="text-lg text-[var(--text-1)] font-medium">{{ fc.word[2] }}</div>
+              <div *ngIf="fc.word[3]" class="text-sm text-[var(--text-2)] italic max-w-xl border-l-2 border-[var(--accent)] pl-3">
+                {{ fc.word[3] }}
+              </div>
+            </ng-container>
+
+            <button
+              type="button"
+              (click)="$event.stopPropagation(); speak(fc.word[0] + (fc.word[3] ? '. ' + fc.word[3] : ''))"
+              class="h-8 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs text-[var(--text-1)] cursor-pointer"
+            >
+              🔊 Phát âm
+            </button>
+          </div>
+
+          <div *ngIf="currentFlashCard as fc" class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
+            <button
+              type="button"
+              (click)="stepFlashcard(-1)"
+              class="h-10 px-4 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer"
+            >
+              ← Thẻ trước
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                (click)="markFlashCardAndNext(false)"
+                class="h-10 px-4 rounded-sm border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold cursor-pointer"
+              >
+                ↻ Cần ôn lại
+              </button>
+              <button
+                type="button"
+                (click)="markFlashCardAndNext(true)"
+                class="h-10 px-4 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-bold cursor-pointer"
+              >
+                ✓ Đã thuộc &amp; Tiếp →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- VOCAB BANK & BOOK MISTAKES / TIPS             -->
+        <!-- ============================================= -->
+        <div *ngIf="mode === 'vocab'" class="space-y-5">
+          <div class="p-3 sm:p-4 rounded-md border border-[var(--border)] bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-3 font-mono-tech text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                (click)="hideVi = !hideVi"
+                [class]="hideVi
+                  ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                  : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] cursor-pointer'"
+              >
+                {{ hideVi ? '👁 Hiện nghĩa TV' : '🙈 Che nghĩa TV' }}
+              </button>
+              <button
+                type="button"
+                (click)="hideEn = !hideEn"
+                [class]="hideEn
+                  ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                  : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] cursor-pointer'"
+              >
+                {{ hideEn ? '👁 Hiện từ EN' : '🙈 Che từ EN' }}
+              </button>
+            </div>
+            <button
+              type="button"
+              (click)="setMode('mixed')"
+              class="px-3 py-1.5 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-bold cursor-pointer"
+            >
+              ▶ Làm bài kiểm tra Unit {{ activeUnit.n }}
+            </button>
+          </div>
+
+          <div *ngFor="let sec of activeUnit.s" class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-0.5 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-mono-tech text-xs font-bold">
+                {{ sec.k }}
+              </span>
+              <h3 class="text-sm sm:text-base font-bold text-[var(--text-1)]">{{ sec.h }}</h3>
+              <span class="text-xs text-[var(--text-3)]">— {{ sec.vi }}</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+              <div
+                *ngFor="let w of sec.w"
+                (click)="toggleRevealWord(activeUnit.n, w[0])"
+                [class.revealed]="revealedWords[wordKey(activeUnit.n, w[0])]"
+                class="word-card p-3.5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)]/60 flex gap-3 relative transition-colors"
+              >
+                <div class="w-11 h-11 rounded-sm border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-2xl shrink-0">
+                  {{ w[4] || groupIcons[activeUnit.g] || '📘' }}
+                </div>
+
+                <div class="flex-1 min-w-0 pr-16 space-y-1">
+                  <div [class.hide-en-text]="hideEn" class="font-bold text-sm text-[var(--text-1)]">
+                    {{ w[0] }}
+                  </div>
+                  <div *ngIf="w[1]" [class.hide-en-text]="hideEn" class="font-mono-tech text-[11px] text-[var(--text-3)]">
+                    /{{ w[1] }}/
+                  </div>
+                  <div [class.hide-vi-text]="hideVi" class="text-xs text-[var(--accent-text)] font-medium">
+                    {{ w[2] }}
+                  </div>
+                  <div *ngIf="w[3]" class="text-xs text-[var(--text-2)] italic leading-snug">
+                    {{ w[3] }}
+                  </div>
+                </div>
+
+                <div class="absolute top-2.5 right-2.5 flex items-center gap-1" (click)="$event.stopPropagation()">
+                  <button
+                    type="button"
+                    (click)="speak(w[0] + (w[3] ? '. ' + w[3] : ''))"
+                    class="w-7 h-7 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-xs cursor-pointer"
+                    title="Nghe phát âm"
+                  >
+                    🔊
+                  </button>
+                  <button
+                    type="button"
+                    (click)="toggleWordKnown(activeUnit.n, w[0])"
+                    [class]="isWordKnown(activeUnit.n, w[0])
+                      ? 'w-7 h-7 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-bold text-xs cursor-pointer'
+                      : 'w-7 h-7 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-3)] hover:text-[var(--text-1)] text-xs cursor-pointer'"
+                    title="Đánh dấu đã thuộc"
+                  >
+                    ✓
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Common Mistakes & Book Tips -->
+          <div *ngIf="activeUnit.m.length || activeUnit.tip.length" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div *ngIf="activeUnit.m.length" class="p-4 rounded-md border border-rose-500/30 bg-rose-500/5 space-y-2">
+              <div class="font-mono-tech text-xs font-bold text-rose-700 dark:text-rose-400 uppercase">
+                ⚠️ Common Mistakes · Lỗi hay gặp
+              </div>
+              <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm text-[var(--text-2)]">
+                <li *ngFor="let err of activeUnit.m">{{ err }}</li>
+              </ul>
+            </div>
+
+            <div *ngIf="activeUnit.tip.length" class="p-4 rounded-md border border-amber-500/30 bg-amber-500/5 space-y-2">
+              <div class="font-mono-tech text-xs font-bold text-amber-700 dark:text-amber-400 uppercase">
+                💡 Tip Từ Sách
+              </div>
+              <p *ngFor="let tp of activeUnit.tip" class="text-xs sm:text-sm text-[var(--text-2)]">{{ tp }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

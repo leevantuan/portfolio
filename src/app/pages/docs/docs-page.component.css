@@ -1,0 +1,38 @@
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.hide-vi-text {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 0.15s ease;
+}
+
+.hide-en-text {
+  filter: blur(7px);
+  user-select: none;
+  transition: filter 0.15s ease;
+}
+
+.word-card:hover .hide-vi-text,
+.word-card:hover .hide-en-text,
+.word-card.revealed .hide-vi-text,
+.word-card.revealed .hide-en-text {
+  filter: none;
+}
+
+.flashcard-panel {
+  min-height: 250px;
+}
+
+.opt-btn-ok {
+  border-color: #10B981 !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: var(--text-1) !important;
+}
+
+.opt-btn-bad {
+  border-color: #EF4444 !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: var(--text-1) !important;
+}

@@ -247,7 +247,7 @@ import {
                 Study Hub · English &amp; Cisco CCNA–CCNP
               </h2>
               <div class="font-mono-tech text-xs text-[var(--accent-text)] font-medium mb-3">
-                78 English Lessons · 77 Cisco Command Groups · 60 Labs · 13 Guides
+                136 English Lessons · 77 Cisco Command Groups · 60 Labs · 13 Guides
               </div>
               <p class="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed mb-4">
                 Interactive reference for Cisco CCNA–CCNP CLI commands, practice labs, CCNA handbooks, and English for IT (A1–C1).
@@ -260,6 +260,10 @@ import {
                 <a href="/storage/command/english.html" target="_blank" rel="noopener noreferrer"
                   class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-sm bg-[var(--bg)] text-[var(--text-1)] border border-[var(--border)] hover:border-[var(--accent)] no-underline">
                   English Hub ↗
+                </a>
+                <a routerLink="/docs"
+                  class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-sm bg-[var(--bg)] text-[var(--accent-text)] border border-[var(--accent)]/40 hover:border-[var(--accent)] no-underline">
+                  Docs Practice UI (/docs) →
                 </a>
               </div>
             </div>
