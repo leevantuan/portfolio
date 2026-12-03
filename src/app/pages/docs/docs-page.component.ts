@@ -42,7 +42,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   readonly units: ViuUnit[] = VIU_UNITS;
   readonly groups: string[] = VIU_GROUPS;
   readonly groupIcons: Record<string, string> = VIU_GROUP_ICONS;
-  readonly originalPath = '/storage/command/ViU_1.html';
+  readonly originalPath = '/docs/ViU_1.html';
   readonly originalFileUrl: SafeResourceUrl;
 
   showOriginal = false;
