@@ -12,6 +12,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",syste
 .app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
 main{min-width:0}
 .mbar,.scrim{display:none}
+.app{transition:grid-template-columns .25s}
+#sideToggle{position:fixed;top:16px;left:290px;z-index:20;width:20px;height:40px;border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;background:#fff;color:var(--pink);font-size:18px;font-weight:700;line-height:1;cursor:pointer;box-shadow:2px 2px 6px rgba(0,0,0,.06);display:grid;place-items:center;padding:0 0 2px;transition:left .25s}
+#sideToggle:hover{background:var(--pink-ll)}
+body.side-collapsed .app{grid-template-columns:0 minmax(0,1fr)}
+body.side-collapsed aside{visibility:hidden;padding:0;border:0}
+body.side-collapsed #sideToggle{left:0}
 aside{background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto;padding:16px 12px 30px}
 aside .brand{display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:12px}
 aside .brand .logo{background:var(--pink);color:#fff;font-weight:800;border-radius:12px;padding:6px 10px;font-size:14px;box-shadow:0 2px 0 var(--pink-d)}
@@ -141,6 +147,7 @@ body.hide-vi .wcard:hover .vi-t,body.hide-en .wcard:hover .en-t{filter:none}
 @media (max-width:860px){
   .app{grid-template-columns:minmax(0,1fr)}
   .menu-btn{display:none!important}
+  #sideToggle{display:none!important}
   .mbar{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:15;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
   .mbar button,.mbar a{border:none;background:var(--pink-ll);color:var(--pink);font-size:20px;font-weight:700;min-width:40px;height:40px;border-radius:12px;display:grid;place-items:center;text-decoration:none;cursor:pointer}
   .mbar a.off{opacity:.3;pointer-events:none}
@@ -222,6 +229,7 @@ body.hide-vi .wcard:hover .vi-t,body.hide-en .wcard:hover .en-t{filter:none}
 <header class="mbar"><button id="mmenu" aria-label="Menu">☰</button><div class="mtitle" id="mtitle">EViU · 60 units</div><a id="mprev" aria-label="Unit trước">‹</a><a id="mnext" aria-label="Unit sau">›</a></header>
 <div class="scrim" id="scrim"></div>
 <div class="app">
+<button id="sideToggle" type="button" aria-label="Thu gọn sidebar" title="Thu gọn sidebar">‹</button>
 <aside id="side">
   <div class="brand" onclick="go('#home')"><span class="logo">EViU</span><b>English Vocabulary in Use<br><span style="color:var(--mute);font-weight:500">Elementary · 60 units</span></b></div>
   <input id="search" placeholder="🔍 Tìm từ trong cả 60 unit…">
@@ -396,6 +404,11 @@ function tabReview(u){
 /* ---------- mobile bar ---------- */
 function drawer(o){$('#side').classList.toggle('open',o);$('#scrim').classList.toggle('on',o);document.body.style.overflow=o?'hidden':''}
 $('#mmenu').onclick=()=>drawer(!$('#side').classList.contains('open'));$('#scrim').onclick=()=>drawer(false);
+/* ---------- desktop sidebar collapse ---------- */
+const SIDE_KEY='eviu-side-collapsed';
+function setSide(c){document.body.classList.toggle('side-collapsed',c);const b=$('#sideToggle'),t=c?'Mở sidebar':'Thu gọn sidebar';b.textContent=c?'›':'‹';b.title=t;b.setAttribute('aria-label',t);try{localStorage.setItem(SIDE_KEY,c?'1':'0')}catch(e){}}
+$('#sideToggle').onclick=()=>setSide(!document.body.classList.contains('side-collapsed'));
+try{setSide(localStorage.getItem(SIDE_KEY)==='1')}catch(e){}
 function setBar(n){const u=UNITS[n-1];$('#mtitle').innerHTML=u?`<small>${pad(n)}</small>${esc(u.t)}`:'EViU · 60 units';
   const p=$('#mprev'),x=$('#mnext');p.href=n>1?'#u'+(n-1):'#home';x.href=n<60?'#u'+(n+1):'#home';p.classList.toggle('off',!n||n<=1);x.classList.toggle('off',n>=60);if(!n){x.href='#u1';x.classList.remove('off')}}
 document.addEventListener('click',e=>{const c=e.target.closest('.wcard');if(c&&!e.target.closest('button'))c.classList.toggle('reveal')});
