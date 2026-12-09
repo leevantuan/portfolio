@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "id": "a1-a2",
+  "title": "A1 - A2",
+  "subtitle": "Lộ trình ngữ pháp + Writing cho IT Support · 14 ngày (rút gọn từ bản 30 ngày)",
+  "dailyTime": "2–2.5 giờ / ngày",
+  "analysis": {
+    "strengths": [
+      "Thứ tự hợp lý: nền tảng câu → danh từ/động từ → Writing → chuyển tiếp A2.",
+      "Có ngày kiểm tra cuối tuần và bài test tổng kết, có bước phân tích lỗi lặp lại.",
+      "Writing bám sát công việc thực tế (báo cáo sự cố, email hỗ trợ, hướng dẫn xử lý)."
+    ],
+    "gaps": [
+      "Thiếu Present Continuous dạng ngữ pháp — nhưng Ngày 16 lại yêu cầu viết 'công việc đang làm'.",
+      "Thiếu thì tương lai (will / be going to) — nhưng Ngày 18 yêu cầu viết 'kế hoạch công việc'.",
+      "Thiếu giới từ thời gian/nơi chốn (in / on / at) và liên từ (and / but / so / because) — lỗi rất phổ biến ở A1.",
+      "Thiếu đại từ (I / me / my / mine), so sánh hơn – nhất, can / could / should — đều là kiến thức lõi A1–A2.",
+      "Writing tách riêng cả 1 tuần (Tuần 3) nên lúc viết đã quên ngữ pháp; ngữ pháp Tuần 1–2 lại không có bài viết áp dụng ngay.",
+      "Verb patterns bị chia nhỏ ra 4 ngày (11, 12, 13, 27) dễ nhầm lẫn; nên học gộp để so sánh."
+    ],
+    "changes": [
+      "Ghép mỗi chủ điểm ngữ pháp với 1 bài Writing áp dụng ngay trong cùng ngày.",
+      "Gộp các ngày nhỏ cùng nhóm (articles + countable + there is/are; tất cả verb patterns; modals).",
+      "Bổ sung các phần còn thiếu: Present Continuous, Future, Prepositions, Conjunctions, Pronouns, Comparatives, Modals.",
+      "Giữ 2 mốc kiểm tra: Mini test Ngày 7 và Full Test + kế hoạch A2 Ngày 14.",
+      "Toàn bộ 30 mục gốc đều được giữ lại — xem trường 'origin' của từng ngày."
+    ]
+  },
+  "notes": {
+    "writingChecklist": {
+      "title": "Mẹo kiểm tra câu trước khi viết",
+      "description": "Dùng checklist này cho mọi email, báo cáo hoặc đoạn văn tiếng Anh. Bấm 'Kiểm tra câu mới' để reset cho câu/bài tiếp theo.",
+      "items": [
+        { "id": "w01", "text": "Câu đã có chủ ngữ chưa?", "example": "✗ Is broken. → ✓ The printer is broken." },
+        { "id": "w02", "text": "Câu đã có động từ chính chưa?", "example": "✗ The server very slow. → ✓ The server is very slow." },
+        { "id": "w03", "text": "Nếu mô tả trạng thái, đã có To be chưa?", "example": "✗ I busy. → ✓ I am busy." },
+        { "id": "w04", "text": "Chủ ngữ và động từ có phù hợp không?", "example": "✗ The users was… → ✓ The users were…" },
+        { "id": "w05", "text": "He/She/It ở hiện tại đơn đã thêm s/es chưa?", "example": "✗ He check the logs. → ✓ He checks the logs." },
+        { "id": "w06", "text": "Sau Do/Does/Did/Can/Will đã dùng V1 chưa?", "example": "✗ Did you restarted it? → ✓ Did you restart it?" },
+        { "id": "w07", "text": "Nếu có hai động từ, đã dùng đúng V-ing / to V / V1 chưa?", "example": "✗ I want check. → ✓ I want to check." },
+        { "id": "w08", "text": "Nếu động từ theo trực tiếp sau giới từ, đã dùng V-ing chưa?", "example": "✗ before restart → ✓ before restarting" },
+        { "id": "w09", "text": "Danh từ đếm được số ít đã có a/an/the/my/this… chưa?", "example": "✗ I fixed computer. → ✓ I fixed the computer." },
+        { "id": "w10", "text": "Danh từ số nhiều đã thêm s/es hoặc đổi dạng chưa?", "example": "✗ three printer → ✓ three printers" },
+        { "id": "w11", "text": "Thì của động từ có đúng với thời gian không?", "example": "✗ Yesterday I fix it. → ✓ Yesterday I fixed it." },
+        { "id": "w12", "text": "Vị trí trạng từ có đúng không?", "example": "✗ I check always email. → ✓ I always check email." },
+        { "id": "w13", "text": "Cụm từ có tự nhiên hay đang dịch từng từ tiếng Việt?", "example": "✗ open the computer → ✓ turn on the computer" },
+        { "id": "w14", "text": "Đã viết hoa I, tên riêng và đầu câu chưa?", "example": "✗ i called john. → ✓ I called John." },
+        { "id": "w15", "text": "Đã có dấu câu phù hợp chưa?", "example": "Câu hỏi kết thúc bằng '?', liệt kê dùng dấu phẩy." }
+      ]
+    },
+    "extendedTopics": {
+      "title": "Kiến thức mở rộng từ A1 lên A2 và B1",
+      "description": "Bổ sung vào bộ tài liệu dài hạn. Các mức là thứ tự học đề xuất, không phải ranh giới bắt buộc của CEFR.",
+      "rows": [
+        { "topic": "Parts of speech", "example": "Noun, Verb, Adjective, Adverb", "level": "A1", "day": 1 },
+        { "topic": "Sentence patterns", "example": "S + V + O + C", "level": "A1–A2", "day": 1 },
+        { "topic": "Verb patterns", "example": "Enjoy learning", "level": "A1–A2", "day": 9 },
+        { "topic": "Word formation", "example": "Develop → Development", "level": "A2–B1" },
+        { "topic": "Collocations", "example": "Resolve an issue", "level": "A1–B1", "day": 9 },
+        { "topic": "Phrasal verbs", "example": "Set up, turn off, log in", "level": "A1–A2" },
+        { "topic": "Compound nouns", "example": "Network cable", "level": "A1–A2" },
+        { "topic": "Past Continuous", "example": "I was working.", "level": "A2", "day": 11 },
+        { "topic": "Present Perfect", "example": "I have fixed it.", "level": "A2", "day": 12 },
+        { "topic": "Zero Conditional", "example": "If you press this button, the system restarts.", "level": "A2", "day": 13 },
+        { "topic": "First Conditional", "example": "If it fails, I will check it.", "level": "A2", "day": 13 },
+        { "topic": "Relative clauses", "example": "The computer that I bought", "level": "A2–B1" },
+        { "topic": "Passive Voice", "example": "The software was installed.", "level": "A2–B1" },
+        { "topic": "Second Conditional", "example": "If I had more time, I would study.", "level": "B1" },
+        { "topic": "Reported Speech", "example": "He said the server was offline.", "level": "B1" },
+        { "topic": "Present Perfect Continuous", "example": "I have been working here for two years.", "level": "B1" },
+        { "topic": "Formal and Informal English", "example": "Could you please...?", "level": "A2–B1", "day": 10 },
+        { "topic": "Email & Technical Writing", "example": "Incident reports", "level": "A2–B1", "day": 13 }
+      ]
+    },
+    "wordFamily": {
+      "title": "Word Family — họ từ",
+      "description": "Bạn từng mắc lỗi 'write skill', 'technician skill', 'handle troubleshoot' → cần nắm họ từ. Đây cũng là nền tảng để đọc tài liệu kỹ thuật và viết chuyên nghiệp hơn.",
+      "footnote": "* Technical là từ liên quan về nghĩa trong nhóm này, không phải dạng biến đổi trực tiếp thông thường của technology.",
+      "rows": [
+        { "verb": "Develop", "noun": "Development", "adjective": "Developed", "adverb": "—" },
+        { "verb": "Communicate", "noun": "Communication", "adjective": "Communicative", "adverb": "—" },
+        { "verb": "Manage", "noun": "Management", "adjective": "Manageable", "adverb": "—" },
+        { "verb": "Protect", "noun": "Protection", "adjective": "Protective", "adverb": "—" },
+        { "verb": "Configure", "noun": "Configuration", "adjective": "Configurable", "adverb": "—" },
+        { "verb": "Install", "noun": "Installation", "adjective": "Installable", "adverb": "—" },
+        { "verb": "Improve", "noun": "Improvement", "adjective": "Improved", "adverb": "—" },
+        { "verb": "Secure", "noun": "Security", "adjective": "Secure", "adverb": "Securely" },
+        { "verb": "—", "noun": "Accuracy", "adjective": "Accurate", "adverb": "Accurately" },
+        { "verb": "—", "noun": "Efficiency", "adjective": "Efficient", "adverb": "Efficiently" },
+        { "verb": "—", "noun": "Technology", "adjective": "Technical*", "adverb": "Technically" }
+      ],
+      "suffixTips": [
+        "Đuôi danh từ hay gặp: -ment, -tion / -sion, -ity, -ance / -ence, -er / -or (người làm).",
+        "Đuôi tính từ hay gặp: -able / -ible, -ive, -al, -ful, -less, -ed / -ing.",
+        "Trạng từ thường = tính từ + -ly (efficient → efficiently).",
+        "Trước danh từ là tính từ: a secure network. Sau động từ thường là trạng từ: store data securely."
+      ]
+    },
+    "commonMistakes": {
+      "title": "Lỗi hay gặp của người Việt (IT)",
+      "description": "Đối chiếu khi tự sửa bài; ghi lỗi của chính bạn vào error log.",
+      "rows": [
+        { "wrong": "write skill", "right": "writing skills", "why": "Sau danh từ bổ nghĩa dùng V-ing/danh từ; 'skill' thường ở số nhiều." },
+        { "wrong": "technician skill", "right": "technical skills", "why": "Technician là người; cần tính từ technical." },
+        { "wrong": "handle troubleshoot", "right": "handle troubleshooting / troubleshoot the issue", "why": "Không ghép 2 động từ liền nhau." },
+        { "wrong": "open / close the computer", "right": "turn on / turn off the computer", "why": "Dịch word-by-word từ 'mở/tắt máy'." },
+        { "wrong": "I have 3 years experience", "right": "I have 3 years of experience", "why": "Thiếu 'of'; experience không đếm được." },
+        { "wrong": "Please check and feedback", "right": "Please check and give feedback", "why": "Feedback là danh từ, không phải động từ." },
+        { "wrong": "The system is error", "right": "The system has an error / is not working", "why": "Error là danh từ, không dùng sau 'is' như tính từ." },
+        { "wrong": "I will inform to you", "right": "I will inform you", "why": "Inform + tân ngữ trực tiếp, không có 'to'." },
+        { "wrong": "discuss about", "right": "discuss", "why": "Discuss không đi với 'about'." },
+        { "wrong": "informations / equipments", "right": "information / equipment", "why": "Danh từ không đếm được, không thêm s." }
+      ]
+    },
+    "itVocab": {
+      "title": "Phrasal verbs & Collocations IT hay dùng",
+      "description": "Học theo cụm, không học từ đơn lẻ.",
+      "groups": [
+        { "name": "Phrasal verbs", "items": ["set up", "log in / log out", "turn on / turn off", "back up", "shut down", "plug in", "sign up", "look into", "follow up", "roll back"] },
+        { "name": "Collocations", "items": ["resolve an issue", "submit a ticket", "reset a password", "restart the service", "install updates", "grant access", "run a test", "check the logs", "escalate a ticket", "schedule maintenance"] },
+        { "name": "Compound nouns", "items": ["network cable", "user account", "error message", "access point", "system update", "help desk", "firewall rule", "login page", "storage space", "power supply"] }
+      ]
+    },
+    "studyTips": {
+      "title": "Thói quen học hiệu quả",
+      "items": [
+        "Mỗi ngày: 30% lý thuyết, 70% luyện tập & viết — đừng chỉ đọc lý thuyết.",
+        "Giữ một error log: mỗi lỗi ghi câu sai → câu đúng → quy tắc. Ôn lại vào Ngày 7 và Ngày 14.",
+        "Ôn lặp lại ngắt quãng: xem lại bài của 1 ngày, 3 ngày và 7 ngày trước (5–10 phút).",
+        "Học từ vựng theo cụm và word family, luôn đặt 1 câu ví dụ gắn với công việc thật.",
+        "Viết xong để 10 phút rồi đọc to và chạy lại Writing Checklist trước khi gửi.",
+        "Dùng mẫu câu (template) cho email/incident report, sau đó thay nội dung — nhanh và ít lỗi hơn.",
+        "Đọc 1 đoạn tài liệu kỹ thuật ngắn (KB, release note) mỗi ngày và chép lại 3 cụm hay."
+      ]
+    }
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Tuần 1 – Nền tảng câu & các thì cơ bản",
+      "goal": "Viết đúng câu đơn ở hiện tại và quá khứ, đặt được câu hỏi, dùng đúng mạo từ và giới từ cơ bản.",
+      "days": [
+        {
+          "day": 1,
+          "title": "Từ loại, cấu trúc câu & đại từ",
+          "origin": [1, 2],
+          "tag": "merged",
+          "remark": "Gộp Ngày 1 + 2 gốc, bổ sung đại từ (thiếu trong bản gốc).",
+          "items": [
+            { "id": "d01-1", "type": "theory", "text": "Noun, Verb, Adjective, Adverb — nhận diện vị trí trong câu" },
+            { "id": "d01-2", "type": "theory", "text": "S + V + O và S + V + C (linking verbs: be, look, seem, become)" },
+            { "id": "d01-3", "type": "theory", "text": "Đại từ: I / me / my / mine / myself", "remark": "Mới bổ sung — lỗi hay gặp: 'Me check the server'." },
+            { "id": "d01-4", "type": "practice", "text": "Bài tập: xác định từ loại & thành phần câu (20 câu)" },
+            { "id": "d01-5", "type": "writing", "text": "Viết 5 câu giới thiệu bản thân và vị trí công việc" }
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Present Simple: Am/Is/Are vs Do/Does",
+          "origin": [3, 5, 15],
+          "tag": "merged",
+          "remark": "Gộp Ngày 3 + 5 gốc, Writing Ngày 15 được kéo lên để áp dụng ngay.",
+          "items": [
+            { "id": "d02-1", "type": "theory", "text": "Am/Is/Are vs Do/Does — khẳng định, phủ định, nghi vấn" },
+            { "id": "d02-2", "type": "theory", "text": "Subject–Verb Agreement, quy tắc thêm s/es" },
+            { "id": "d02-3", "type": "theory", "text": "Trạng từ tần suất: always / usually / often / sometimes / never", "remark": "Mới bổ sung — cần cho bài viết công việc hằng ngày." },
+            { "id": "d02-4", "type": "practice", "text": "Bài tập: chia động từ & sửa lỗi agreement (20 câu)" },
+            { "id": "d02-5", "type": "writing", "text": "Viết về công việc hằng ngày (60–80 từ)" }
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Present Continuous & Stative verbs",
+          "origin": [11, 16],
+          "tag": "new",
+          "remark": "Ngữ pháp mới bổ sung. Bản gốc yêu cầu viết 'công việc đang làm' nhưng không dạy thì này.",
+          "items": [
+            { "id": "d03-1", "type": "theory", "text": "Present Continuous: am/is/are + V-ing" },
+            { "id": "d03-2", "type": "theory", "text": "So sánh Present Simple vs Present Continuous" },
+            { "id": "d03-3", "type": "theory", "text": "Stative verbs: know, need, want, understand… (không dùng V-ing)", "remark": "Lấy từ Ngày 11 gốc." },
+            { "id": "d03-4", "type": "practice", "text": "Bài tập: chọn thì đúng (20 câu)" },
+            { "id": "d03-5", "type": "writing", "text": "Viết về công việc đang làm / ticket đang xử lý (60–80 từ)" }
+          ]
+        },
+        {
+          "day": 4,
+          "title": "Past Simple: Was/Were vs Did",
+          "origin": [4, 17],
+          "tag": "merged",
+          "remark": "Ngày 4 gốc + Writing Ngày 17 gốc.",
+          "items": [
+            { "id": "d04-1", "type": "theory", "text": "Was/Were vs Did — khẳng định, phủ định, nghi vấn" },
+            { "id": "d04-2", "type": "theory", "text": "Động từ bất quy tắc thường dùng trong IT (30 từ: go, send, find, break, fix…)", "remark": "Mới bổ sung — bản gốc chưa có danh sách irregular verbs." },
+            { "id": "d04-3", "type": "practice", "text": "Bài tập: chuyển câu sang quá khứ (20 câu)" },
+            { "id": "d04-4", "type": "writing", "text": "Viết báo cáo sự cố hôm qua (80–100 từ)" }
+          ]
+        },
+        {
+          "day": 5,
+          "title": "Câu hỏi, Short Answers & Imperatives",
+          "origin": [6, 20],
+          "tag": "merged",
+          "remark": "Ngày 6 gốc + Writing Ngày 20 gốc (hướng dẫn dùng câu mệnh lệnh).",
+          "items": [
+            { "id": "d05-1", "type": "theory", "text": "Yes/No questions & Short answers" },
+            { "id": "d05-2", "type": "theory", "text": "WH-Questions: what / where / when / why / how / how long" },
+            { "id": "d05-3", "type": "theory", "text": "Imperatives: Click…, Don't restart…, Please check…" },
+            { "id": "d05-4", "type": "practice", "text": "Bài tập: đặt câu hỏi cho phần gạch chân (20 câu)" },
+            { "id": "d05-5", "type": "writing", "text": "Viết hướng dẫn xử lý sự cố 6–8 bước" }
+          ]
+        },
+        {
+          "day": 6,
+          "title": "Mạo từ, danh từ đếm được & There is/are",
+          "origin": [8, 9, 10],
+          "tag": "merged",
+          "remark": "Gộp 3 ngày gốc (8, 9, 10) vì cùng một nhóm kiến thức về danh từ.",
+          "items": [
+            { "id": "d06-1", "type": "theory", "text": "A / An / The và Zero Article" },
+            { "id": "d06-2", "type": "theory", "text": "Countable / Uncountable, Singular / Plural (data, information, equipment…)" },
+            { "id": "d06-3", "type": "theory", "text": "Some / Any, There is / There are" },
+            { "id": "d06-4", "type": "practice", "text": "Bài tập: điền mạo từ & some/any (25 câu)" },
+            { "id": "d06-5", "type": "writing", "text": "Mô tả phòng server / văn phòng của bạn (60–80 từ)" }
+          ]
+        },
+        {
+          "day": 7,
+          "title": "Giới từ, liên từ & Mini Test tuần 1",
+          "origin": [7, 14],
+          "tag": "review",
+          "remark": "Gộp test Ngày 7 + 14 gốc. Bổ sung giới từ & liên từ (thiếu trong bản gốc).",
+          "items": [
+            { "id": "d07-1", "type": "theory", "text": "Giới từ thời gian & nơi chốn: in / on / at", "remark": "Mới bổ sung." },
+            { "id": "d07-2", "type": "theory", "text": "Liên từ: and / but / or / so / because", "remark": "Mới bổ sung — giúp nối câu, viết đoạn văn trôi chảy hơn." },
+            { "id": "d07-3", "type": "test", "text": "Test 30 câu tổng hợp Ngày 1–6" },
+            { "id": "d07-4", "type": "test", "text": "Dịch 15 câu Việt → Anh" },
+            { "id": "d07-5", "type": "review", "text": "Ghi sổ lỗi (error log): liệt kê lỗi sai và quy tắc đúng" }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Tuần 2 – Cấu trúc động từ & chuyển tiếp lên A2",
+      "goal": "Dùng được tương lai, modals, verb patterns, Past Continuous, Present Perfect và viết email/incident report 100–120 từ.",
+      "days": [
+        {
+          "day": 8,
+          "title": "Tương lai: will / be going to",
+          "origin": [18],
+          "tag": "new",
+          "remark": "Ngữ pháp mới bổ sung. Bản gốc yêu cầu viết 'kế hoạch công việc' nhưng không dạy thì tương lai.",
+          "items": [
+            { "id": "d08-1", "type": "theory", "text": "Will — quyết định tức thời, hứa hẹn (I'll check it now)" },
+            { "id": "d08-2", "type": "theory", "text": "Be going to & Present Continuous cho kế hoạch đã định" },
+            { "id": "d08-3", "type": "practice", "text": "Bài tập: will hay be going to (20 câu)" },
+            { "id": "d08-4", "type": "writing", "text": "Viết kế hoạch công việc tuần tới (80–100 từ)" }
+          ]
+        },
+        {
+          "day": 9,
+          "title": "Verb patterns: V-ing / to V / V1",
+          "origin": [11, 12, 13, 27],
+          "tag": "merged",
+          "remark": "Gộp 4 ngày gốc (11, 12, 13, 27) để học so sánh trong 1 lần, tránh nhầm lẫn.",
+          "items": [
+            { "id": "d09-1", "type": "theory", "text": "Verb + V-ing: enjoy, finish, avoid, keep, mind…" },
+            { "id": "d09-2", "type": "theory", "text": "Verb + to V: want, need, plan, decide, try… / Verb + V1: make, let, help" },
+            { "id": "d09-3", "type": "theory", "text": "Verb + Object + to V: ask / tell / want someone to do" },
+            { "id": "d09-4", "type": "theory", "text": "Preposition + V-ing và Collocations (interested in, before + V-ing…)" },
+            { "id": "d09-5", "type": "practice", "text": "Bài tập: chọn dạng động từ đúng (25 câu)" }
+          ]
+        },
+        {
+          "day": 10,
+          "title": "Modals: can / should / have to / mustn't",
+          "origin": [19, 22],
+          "tag": "merged",
+          "remark": "Ngày 22 gốc + bổ sung can/could/should. Writing email Ngày 19 gốc dùng modals rất nhiều.",
+          "items": [
+            { "id": "d10-1", "type": "theory", "text": "Can / Could — khả năng & yêu cầu lịch sự (Could you…?)", "remark": "Mới bổ sung." },
+            { "id": "d10-2", "type": "theory", "text": "Should — lời khuyên", "remark": "Mới bổ sung." },
+            { "id": "d10-3", "type": "theory", "text": "Have to / Don't have to / Mustn't" },
+            { "id": "d10-4", "type": "practice", "text": "Bài tập: chọn modal phù hợp (20 câu)" },
+            { "id": "d10-5", "type": "writing", "text": "Viết email hỗ trợ người dùng (80–100 từ)" }
+          ]
+        },
+        {
+          "day": 11,
+          "title": "Past Continuous & When / While / Before / After",
+          "origin": [23, 25],
+          "tag": "merged",
+          "remark": "Gộp Ngày 23 + 25 gốc — hai phần này luôn đi cùng nhau khi kể lại sự cố.",
+          "items": [
+            { "id": "d11-1", "type": "theory", "text": "Past Continuous: was/were + V-ing" },
+            { "id": "d11-2", "type": "theory", "text": "When / While / Before / After + Past Simple vs Past Continuous" },
+            { "id": "d11-3", "type": "practice", "text": "Bài tập: nối câu bằng when / while (20 câu)" },
+            { "id": "d11-4", "type": "writing", "text": "Viết timeline sự cố: 'While I was…, the server…' (80–100 từ)" }
+          ]
+        },
+        {
+          "day": 12,
+          "title": "Present Perfect & So sánh",
+          "origin": [24],
+          "tag": "merged",
+          "remark": "Ngày 24 gốc + bổ sung so sánh hơn / nhất (kiến thức lõi A2 còn thiếu).",
+          "items": [
+            { "id": "d12-1", "type": "theory", "text": "Present Perfect: have/has + V3 với ever / never / already / yet / just" },
+            { "id": "d12-2", "type": "theory", "text": "Present Perfect vs Past Simple (I have fixed it / I fixed it yesterday)" },
+            { "id": "d12-3", "type": "theory", "text": "So sánh hơn & so sánh nhất (faster, more stable, the best…)", "remark": "Mới bổ sung." },
+            { "id": "d12-4", "type": "practice", "text": "Bài tập: Present Perfect vs Past Simple (20 câu)" },
+            { "id": "d12-5", "type": "writing", "text": "Viết status update: việc đã xong / chưa xong (60–80 từ)" }
+          ]
+        },
+        {
+          "day": 13,
+          "title": "Conditionals & Writing tổng hợp",
+          "origin": [21, 26, 28],
+          "tag": "merged",
+          "remark": "Ngày 26 gốc + Writing Ngày 21, 28 gốc.",
+          "items": [
+            { "id": "d13-1", "type": "theory", "text": "Zero Conditional: If + present, present" },
+            { "id": "d13-2", "type": "theory", "text": "First Conditional: If + present, will + V" },
+            { "id": "d13-3", "type": "practice", "text": "Bài tập: hoàn thành câu điều kiện (15 câu)" },
+            { "id": "d13-4", "type": "writing", "text": "Viết incident report đầy đủ (100–120 từ)" },
+            { "id": "d13-5", "type": "writing", "text": "Viết email công việc gửi sếp / đồng nghiệp (100–120 từ)" },
+            { "id": "d13-6", "type": "review", "text": "Tự sửa lỗi 2 bài viết theo error log" }
+          ]
+        },
+        {
+          "day": 14,
+          "title": "Full Test & Kế hoạch A2",
+          "origin": [29, 30],
+          "tag": "review",
+          "remark": "Gộp Ngày 29 + 30 gốc. Nên làm test buổi sáng, phân tích lỗi buổi chiều.",
+          "items": [
+            { "id": "d14-1", "type": "test", "text": "Làm lại Full Test A1 với bộ câu hỏi khác" },
+            { "id": "d14-2", "type": "test", "text": "Viết 1 đoạn văn tự do 120 từ (không xem tài liệu)" },
+            { "id": "d14-3", "type": "review", "text": "Phân tích lỗi còn lặp lại (so sánh với error log Ngày 7)" },
+            { "id": "d14-4", "type": "review", "text": "Xây dựng kế hoạch A2 (chủ điểm yếu + mục tiêu 4 tuần tiếp theo)" }
+          ]
+        }
+      ]
+    }
+  ]
+}

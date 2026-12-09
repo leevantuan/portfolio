@@ -16,4 +16,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/docs/docs-page.component').then((m) => m.DocsPageComponent),
   },
+  {
+    path: 'a1-a2',
+    title: 'A1 - A2',
+    loadComponent: () =>
+      import('./pages/a1-a2/a1-a2-page.component').then((m) => m.A1A2PageComponent),
+  },
 ];

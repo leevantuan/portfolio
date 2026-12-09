@@ -265,6 +265,10 @@ import {
                   class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-sm bg-[var(--bg)] text-[var(--accent-text)] border border-[var(--accent)]/40 hover:border-[var(--accent)] no-underline">
                   Docs Practice UI (/docs) →
                 </a>
+                <a routerLink="/a1-a2"
+                  class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-sm bg-[var(--bg)] text-[var(--accent-text)] border border-[var(--accent)]/40 hover:border-[var(--accent)] no-underline">
+                  Checklist A1 - A2 (/a1-a2) →
+                </a>
               </div>
             </div>
             <div class="pt-3 border-t border-[var(--border)] flex justify-end">

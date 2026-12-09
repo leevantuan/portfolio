@@ -1,0 +1,386 @@
+<div class="min-h-screen bg-[var(--bg)] text-[var(--text-1)] flex flex-col">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 font-mono-tech text-xs">
+      <div class="flex items-center gap-3 min-w-0">
+        <a routerLink="/" class="text-[var(--text-1)] hover:text-[var(--accent-text)] font-bold no-underline flex items-center gap-1.5 shrink-0">
+          <span>←</span><span>Portfolio</span>
+        </a>
+        <span class="text-[var(--text-3)] hidden sm:inline">/</span>
+        <a routerLink="/storage" class="text-[var(--text-2)] hover:text-[var(--accent-text)] no-underline hidden sm:inline shrink-0">Storage Vault</a>
+        <span class="text-[var(--text-3)] hidden sm:inline">/</span>
+        <a routerLink="/docs" class="text-[var(--text-2)] hover:text-[var(--accent-text)] no-underline hidden sm:inline shrink-0">Docs</a>
+        <span class="text-[var(--text-3)] hidden md:inline">/</span>
+        <span class="text-[var(--accent-text)] font-bold truncate hidden md:inline">CHECKLIST · A1 - A2</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" (click)="exportProgress()"
+          class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer hidden sm:inline-flex items-center gap-1"
+          title="Tải tiến độ + ghi chú ra file JSON">
+          ⬇ Export
+        </button>
+        <label
+          class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer hidden sm:inline-flex items-center gap-1"
+          title="Nạp tiến độ từ file JSON đã export">
+          ⬆ Import
+          <input type="file" accept="application/json,.json" class="hidden" (change)="importProgress($event)" />
+        </label>
+        <button type="button" (click)="sessionService.toggleTheme()"
+          class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer">
+          {{ sessionService.currentTheme() === 'light' ? '☀️' : '🌙' }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div *ngIf="loadError" class="p-4 rounded-md border border-red-500/60 bg-red-500/10 text-sm">{{ loadError }}</div>
+    <div *ngIf="!data && !loadError" class="p-4 font-mono-tech text-xs text-[var(--text-3)]">Đang tải checklist…</div>
+
+    <ng-container *ngIf="data as d">
+      <!-- Hero -->
+      <div class="p-4 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] mb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="min-w-0">
+          <div class="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-text)] uppercase mb-1">
+            // CHECKLIST · /a1-a2 · DATA: /data/a1-a2-checklist.json
+          </div>
+          <h1 class="font-mono-tech text-xl sm:text-2xl font-bold text-[var(--text-1)] tracking-tight mb-1">{{ d.title }}</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-2)] max-w-2xl">
+            {{ d.subtitle }} · <span class="font-mono-tech text-[var(--text-1)]">{{ d.dailyTime }}</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <div class="px-3 py-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs">
+            <div class="text-[10px] text-[var(--text-3)] uppercase">Ngày hoàn thành</div>
+            <div class="font-bold text-[var(--accent-text)] text-sm">{{ doneDays }} / {{ allDays.length }}</div>
+          </div>
+          <div class="px-3 py-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs">
+            <div class="text-[10px] text-[var(--text-3)] uppercase">Mục đã check</div>
+            <div class="font-bold text-[var(--text-1)] text-sm">{{ doneItems }} / {{ totalItems }}</div>
+          </div>
+          <label class="px-3 py-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs flex flex-col">
+            <span class="text-[10px] text-[var(--text-3)] uppercase">Ngày bắt đầu</span>
+            <input type="date" [(ngModel)]="startDate"
+              class="bg-transparent text-[var(--text-1)] text-sm font-bold border-0 p-0 outline-none" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Overall progress -->
+      <div class="mb-4">
+        <div class="flex items-center justify-between font-mono-tech text-[11px] text-[var(--text-3)] mb-1">
+          <span>TIẾN ĐỘ TỔNG</span>
+          <span class="text-[var(--accent-text)] font-bold">{{ overallPercent }}%</span>
+        </div>
+        <div class="h-2 rounded-full bg-[var(--surface-2)] border border-[var(--border)] overflow-hidden">
+          <div class="h-full bg-[var(--accent)] transition-all duration-300" [style.width.%]="overallPercent"></div>
+        </div>
+        <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-2)]">
+          <span *ngIf="todayDay">📅 Hôm nay theo lịch: <button type="button" class="link-btn" (click)="scrollToDay(todayDay)">Ngày {{ todayDay }}</button></span>
+          <span *ngIf="nextDay">▶ Học tiếp: <button type="button" class="link-btn" (click)="scrollToDay(nextDay.day)">Ngày {{ nextDay.day }} · {{ nextDay.title }}</button></span>
+          <span *ngIf="!nextDay" class="text-emerald-500 font-semibold">🎉 Đã hoàn thành toàn bộ lộ trình A1 - A2!</span>
+          <span *ngIf="importMessage" class="font-mono-tech text-[var(--accent-text)]">{{ importMessage }}</span>
+        </div>
+      </div>
+
+      <!-- View tabs -->
+      <div class="mb-5 flex flex-wrap gap-2 border-b border-[var(--border)]">
+        <button type="button" (click)="setView('plan')" class="view-tab" [class.view-tab-active]="view === 'plan'">
+          📅 Lộ trình 14 ngày <span class="view-count">{{ doneDays }}/{{ allDays.length }}</span>
+        </button>
+        <button type="button" (click)="setView('notes')" class="view-tab" [class.view-tab-active]="view === 'notes'">
+          📌 Lưu ý học <span class="view-count">{{ writingDone }}/{{ writingItems.length }}</span>
+        </button>
+      </div>
+
+      <ng-container *ngIf="view === 'plan'">
+      <!-- Analysis panel -->
+      <section class="mb-6 rounded-md border border-[var(--border)] bg-[var(--surface-2)]">
+        <button type="button" (click)="showAnalysis = !showAnalysis"
+          class="w-full px-4 py-3 flex items-center justify-between gap-2 cursor-pointer bg-transparent border-0 text-left text-[var(--text-1)]">
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-wider">🔍 Phân tích checklist gốc (30 ngày) &amp; lý do phân bổ lại</span>
+          <span class="font-mono-tech text-xs text-[var(--text-3)]">{{ showAnalysis ? '▲ Thu gọn' : '▼ Xem' }}</span>
+        </button>
+        <div *ngIf="showAnalysis" class="px-4 pb-4 grid gap-4 md:grid-cols-3 text-xs sm:text-sm">
+          <div>
+            <div class="font-mono-tech text-[11px] font-bold text-emerald-500 uppercase mb-2">✓ Điểm tốt</div>
+            <ul class="analysis-list">
+              <li *ngFor="let s of d.analysis.strengths">{{ s }}</li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-mono-tech text-[11px] font-bold text-amber-500 uppercase mb-2">⚠ Còn thiếu / chưa ổn</div>
+            <ul class="analysis-list">
+              <li *ngFor="let s of d.analysis.gaps">{{ s }}</li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-mono-tech text-[11px] font-bold text-[var(--accent-text)] uppercase mb-2">↻ Đã điều chỉnh</div>
+            <ul class="analysis-list">
+              <li *ngFor="let s of d.analysis.changes">{{ s }}</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile day picker -->
+      <div class="lg:hidden mb-4">
+        <button type="button" (click)="mobileNavOpen = !mobileNavOpen"
+          class="w-full h-10 px-3 rounded-md border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-1)] font-mono-tech text-xs font-bold flex items-center justify-between cursor-pointer">
+          <span>☰ Danh sách 14 ngày</span><span>{{ mobileNavOpen ? '▲' : '▼' }}</span>
+        </button>
+        <div *ngIf="mobileNavOpen" class="mt-2 p-2 rounded-md border border-[var(--border)] bg-[var(--surface-2)] grid grid-cols-2 gap-1">
+          <button *ngFor="let day of allDays" type="button" (click)="scrollToDay(day.day)" class="nav-day" [class.nav-day-done]="isDayDone(day)">
+            <span>{{ isDayDone(day) ? '✓' : day.day }}</span>
+            <span class="truncate">{{ day.title }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-[260px_1fr] gap-6 items-start">
+        <!-- Sidebar -->
+        <aside class="hidden lg:block sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-1">
+          <div *ngFor="let week of d.weeks" class="mb-4">
+            <div class="font-mono-tech text-[10px] font-bold uppercase text-[var(--text-3)] mb-1 px-2">
+              Tuần {{ week.week }} · {{ weekDone(week) }}/{{ weekTotal(week) }}
+            </div>
+            <button *ngFor="let day of week.days" type="button" (click)="scrollToDay(day.day)"
+              class="nav-day w-full" [class.nav-day-done]="isDayDone(day)" [class.nav-day-today]="todayDay === day.day">
+              <span class="nav-num">{{ isDayDone(day) ? '✓' : day.day }}</span>
+              <span class="flex-1 min-w-0 truncate">{{ day.title }}</span>
+              <span class="font-mono-tech text-[10px] text-[var(--text-3)]">{{ dayDoneCount(day) }}/{{ day.items.length }}</span>
+            </button>
+          </div>
+          <button type="button" (click)="resetProgress()"
+            class="mt-2 w-full h-8 rounded-sm border border-[var(--border)] bg-transparent text-[var(--text-3)] hover:text-red-500 hover:border-red-500 font-mono-tech text-[11px] cursor-pointer">
+            ↺ Reset tiến độ
+          </button>
+        </aside>
+
+        <!-- Content -->
+        <div class="min-w-0">
+          <!-- Filter tabs -->
+          <div class="flex flex-wrap items-center gap-2 mb-4 font-mono-tech text-[11px]">
+            <button type="button" (click)="filter = 'all'" class="tab-btn" [class.tab-btn-active]="filter === 'all'">Tất cả</button>
+            <button type="button" (click)="filter = 'pending'" class="tab-btn" [class.tab-btn-active]="filter === 'pending'">Chưa xong</button>
+            <button type="button" (click)="filter = 'done'" class="tab-btn" [class.tab-btn-active]="filter === 'done'">Đã xong</button>
+            <span class="ml-auto flex sm:hidden gap-2">
+              <button type="button" (click)="exportProgress()" class="tab-btn">⬇ Export</button>
+              <label class="tab-btn cursor-pointer">⬆ Import
+                <input type="file" accept="application/json,.json" class="hidden" (change)="importProgress($event)" />
+              </label>
+            </span>
+          </div>
+
+          <section *ngFor="let week of d.weeks" class="mb-8">
+            <div class="mb-3 pb-2 border-b border-[var(--border)]">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-mono-tech text-base sm:text-lg font-bold text-[var(--text-1)]">{{ week.title }}</h2>
+                <span class="font-mono-tech text-[11px] text-[var(--text-3)] shrink-0">{{ weekDone(week) }}/{{ weekTotal(week) }}</span>
+              </div>
+              <p class="text-xs text-[var(--text-2)] mt-0.5">🎯 {{ week.goal }}</p>
+            </div>
+
+            <div *ngIf="visibleDays(week).length === 0" class="text-xs text-[var(--text-3)] font-mono-tech px-1">
+              Không có ngày nào khớp bộ lọc.
+            </div>
+
+            <article *ngFor="let day of visibleDays(week)" [id]="'day-' + day.day"
+              class="day-card mb-3 rounded-md border bg-[var(--surface-2)] scroll-mt-20"
+              [class.day-card-done]="isDayDone(day)" [class.day-card-today]="todayDay === day.day">
+              <!-- Day header -->
+              <div class="px-4 pt-3 pb-2 flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[10px] font-bold uppercase mb-0.5">
+                    <span class="text-[var(--accent-text)]">Ngày {{ day.day }}</span>
+                    <span class="tag" [ngClass]="'tag-' + day.tag">{{ tagLabels[day.tag] }}</span>
+                    <span *ngIf="todayDay === day.day" class="tag tag-today">Hôm nay</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-[var(--text-1)]">{{ day.title }}</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-mono-tech text-[11px] text-[var(--text-2)]">{{ dayDoneCount(day) }}/{{ day.items.length }}</span>
+                  <button type="button" (click)="toggleDay(day)" class="tab-btn">
+                    {{ isDayDone(day) ? 'Bỏ check' : 'Check hết' }}
+                  </button>
+                </div>
+              </div>
+              <div class="mx-4 h-1 rounded-full bg-[var(--bg)] overflow-hidden">
+                <div class="h-full bg-[var(--accent)] transition-all duration-300" [style.width.%]="dayPercent(day)"></div>
+              </div>
+
+              <!-- Day remark -->
+              <div *ngIf="day.remark" class="mx-4 mt-3 remark">
+                <span class="font-bold">Remark:</span> {{ day.remark }}
+                <span class="text-[var(--text-3)]"> · Từ bản gốc: {{ originLabel(day) }}</span>
+              </div>
+
+              <!-- Items -->
+              <ul class="px-2 py-2 list-none m-0">
+                <li *ngFor="let item of day.items">
+                  <label class="check-row" [class.check-row-done]="isDone(item)">
+                    <input type="checkbox" [checked]="isDone(item)" (change)="toggleItem(item)" class="check-box" />
+                    <span class="flex-1 min-w-0">
+                      <span class="type-badge" [ngClass]="'type-' + item.type">{{ typeLabels[item.type] }}</span>
+                      <span class="check-text">{{ item.text }}</span>
+                      <span *ngIf="item.remark" class="block text-[11px] text-[var(--text-3)] italic mt-0.5">ℹ {{ item.remark }}</span>
+                    </span>
+                    <span *ngIf="doneAt(item) as at" class="font-mono-tech text-[10px] text-[var(--text-3)] shrink-0 hidden sm:inline">
+                      {{ at | date: 'dd/MM HH:mm' }}
+                    </span>
+                  </label>
+                </li>
+              </ul>
+
+              <!-- Personal note -->
+              <div class="px-4 pb-3">
+                <button *ngIf="!isNoteOpen(day)" type="button" (click)="toggleNote(day)"
+                  class="bg-transparent border-0 p-0 cursor-pointer font-mono-tech text-[11px] text-[var(--text-3)] hover:text-[var(--accent-text)]">
+                  ✎ Thêm ghi chú của bạn
+                </button>
+                <div *ngIf="isNoteOpen(day)">
+                  <div class="font-mono-tech text-[10px] uppercase text-[var(--text-3)] mb-1">✎ Ghi chú của bạn (lỗi sai, từ mới, link bài tập…)</div>
+                  <textarea rows="3" [ngModel]="getNote(day)" (ngModelChange)="setNote(day, $event)"
+                    placeholder="VD: Hay quên thêm s cho he/she/it…"
+                    class="w-full p-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-1)] text-xs sm:text-sm resize-y outline-none focus:border-[var(--accent)]"></textarea>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <button type="button" (click)="resetProgress()"
+            class="lg:hidden w-full h-9 rounded-sm border border-[var(--border)] bg-transparent text-[var(--text-3)] font-mono-tech text-[11px] cursor-pointer">
+            ↺ Reset tiến độ
+          </button>
+        </div>
+      </div>
+      </ng-container>
+
+      <!-- ===================== LƯU Ý HỌC ===================== -->
+      <div *ngIf="view === 'notes' && d.notes as n" class="grid xl:grid-cols-[minmax(0,420px)_1fr] gap-6 items-start">
+        <!-- Writing checklist -->
+        <section class="note-card xl:sticky xl:top-20">
+          <div class="flex items-start justify-between gap-2 mb-1">
+            <h2 class="note-title">1. {{ n.writingChecklist.title }}</h2>
+            <span class="font-mono-tech text-xs font-bold shrink-0" [class.all-ok]="writingDone === writingItems.length">
+              {{ writingDone }}/{{ writingItems.length }}
+            </span>
+          </div>
+          <p class="note-desc">{{ n.writingChecklist.description }}</p>
+          <div class="h-1.5 rounded-full bg-[var(--bg)] overflow-hidden mb-2">
+            <div class="h-full bg-[var(--accent)] transition-all duration-300" [class.bar-ok]="writingDone === writingItems.length"
+              [style.width.%]="writingItems.length ? (writingDone / writingItems.length) * 100 : 0"></div>
+          </div>
+          <ul class="list-none m-0 p-0">
+            <li *ngFor="let w of writingItems; let i = index">
+              <label class="check-row" [class.check-row-done]="isWritingChecked(w.id)">
+                <input type="checkbox" class="check-box" [checked]="isWritingChecked(w.id)" (change)="toggleWriting(w.id)" />
+                <span class="flex-1 min-w-0">
+                  <span class="check-text">{{ i + 1 }}. {{ w.text }}</span>
+                  <span *ngIf="w.example" class="block font-mono-tech text-[11px] text-[var(--text-3)] mt-0.5">{{ w.example }}</span>
+                </span>
+              </label>
+            </li>
+          </ul>
+          <div *ngIf="writingItems.length && writingDone === writingItems.length" class="remark remark-ok mt-2">
+            ✓ Câu / bài đã qua đủ {{ writingItems.length }} bước kiểm tra — sẵn sàng gửi!
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" (click)="newSentenceCheck()" class="tab-btn tab-btn-active">↻ Kiểm tra câu mới</button>
+            <button type="button" (click)="copyWritingChecklist()" class="tab-btn">⧉ Sao chép checklist</button>
+            <span class="font-mono-tech text-[11px] text-[var(--text-3)]">Đã kiểm tra: {{ checkedSentences }} câu/bài</span>
+          </div>
+          <div *ngIf="copyMessage" class="mt-1 font-mono-tech text-[11px] text-[var(--accent-text)]">{{ copyMessage }}</div>
+        </section>
+
+        <div class="flex flex-col gap-6 min-w-0">
+          <!-- Extended topics -->
+          <section class="note-card">
+            <h2 class="note-title">2. {{ n.extendedTopics.title }}</h2>
+            <p class="note-desc">{{ n.extendedTopics.description }}</p>
+            <div class="overflow-x-auto">
+              <table class="note-table">
+                <thead><tr><th>Chủ đề</th><th>Ví dụ</th><th>Giai đoạn</th><th>Trong lộ trình</th></tr></thead>
+                <tbody>
+                  <tr *ngFor="let r of n.extendedTopics.rows">
+                    <td class="font-semibold text-[var(--text-1)]">{{ r.topic }}</td>
+                    <td class="italic">{{ r.example }}</td>
+                    <td><span class="level-badge" [ngClass]="'level-' + r.level.slice(0, 2).toLowerCase()">{{ r.level }}</span></td>
+                    <td>
+                      <button *ngIf="r.day" type="button" class="link-btn font-mono-tech text-[11px]" (click)="goToDay(r.day)">Ngày {{ r.day }} →</button>
+                      <span *ngIf="!r.day" class="text-[var(--text-3)] text-[11px]">Sau lộ trình</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Word family -->
+          <section class="note-card">
+            <h2 class="note-title">3. {{ n.wordFamily.title }}</h2>
+            <p class="note-desc">{{ n.wordFamily.description }}</p>
+            <div class="overflow-x-auto">
+              <table class="note-table">
+                <thead><tr><th>Verb</th><th>Noun</th><th>Adjective</th><th>Adverb</th></tr></thead>
+                <tbody>
+                  <tr *ngFor="let r of n.wordFamily.rows">
+                    <td class="wf-verb">{{ r.verb }}</td>
+                    <td class="wf-noun">{{ r.noun }}</td>
+                    <td class="wf-adj">{{ r.adjective }}</td>
+                    <td class="wf-adv">{{ r.adverb }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p *ngIf="n.wordFamily.footnote" class="text-[11px] text-[var(--text-3)] italic mt-2">{{ n.wordFamily.footnote }}</p>
+            <div class="remark mt-3">
+              <div class="font-bold mb-1">Mẹo nhận diện bằng hậu tố</div>
+              <ul class="analysis-list"><li *ngFor="let t of n.wordFamily.suffixTips">{{ t }}</li></ul>
+            </div>
+          </section>
+
+          <!-- Common mistakes -->
+          <section class="note-card">
+            <h2 class="note-title">4. {{ n.commonMistakes.title }}</h2>
+            <p class="note-desc">{{ n.commonMistakes.description }}</p>
+            <div class="overflow-x-auto">
+              <table class="note-table">
+                <thead><tr><th>✗ Sai</th><th>✓ Đúng</th><th>Vì sao</th></tr></thead>
+                <tbody>
+                  <tr *ngFor="let r of n.commonMistakes.rows">
+                    <td class="text-red-500 line-through">{{ r.wrong }}</td>
+                    <td class="text-emerald-500 font-semibold">{{ r.right }}</td>
+                    <td>{{ r.why }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- IT vocab -->
+          <section class="note-card">
+            <h2 class="note-title">5. {{ n.itVocab.title }}</h2>
+            <p class="note-desc">{{ n.itVocab.description }}</p>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div *ngFor="let g of n.itVocab.groups">
+                <div class="font-mono-tech text-[11px] font-bold uppercase text-[var(--accent-text)] mb-2">{{ g.name }}</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span *ngFor="let it of g.items" class="chip">{{ it }}</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Study tips -->
+          <section class="note-card">
+            <h2 class="note-title">6. {{ n.studyTips.title }}</h2>
+            <ul class="analysis-list mt-2"><li *ngFor="let t of n.studyTips.items">{{ t }}</li></ul>
+          </section>
+        </div>
+      </div>
+    </ng-container>
+  </main>
+</div>
