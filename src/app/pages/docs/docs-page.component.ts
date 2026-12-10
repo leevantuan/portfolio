@@ -2,7 +2,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SessionService } from '../../shared/session.service';
 import { VIU_GROUPS, VIU_GROUP_ICONS, VIU_UNITS, ViuUnit, ViuWordItem } from './viu-data';
 
@@ -28,8 +28,23 @@ interface ViuStorageState {
   start: number;
 }
 
-const EVIU_STORAGE_KEY = 'eviu-elem-60';
 const ENGHUB_DONE_KEY = 'enghub_docs_done';
+const BOOK_PREF_KEY = 'docs-practice-book';
+
+export type ViuBook = 1 | 2;
+export interface ViuBookMeta {
+  id: ViuBook;
+  short: string;
+  level: string;
+  fullTitle: string;
+  originalPath: string;
+  storageKey: string; // dùng chung với file gốc ViU_x.html
+}
+export const VIU_BOOKS: Record<ViuBook, ViuBookMeta> = {
+  1: { id: 1, short: 'ViU 1', level: 'Elementary', fullTitle: 'English Vocabulary in Use · Elementary', originalPath: '/docs/ViU_1.html', storageKey: 'eviu-elem-60' },
+  2: { id: 2, short: 'ViU 2', level: 'Pre-int & Intermediate', fullTitle: 'English Vocabulary in Use · Pre-intermediate & Intermediate', originalPath: '/docs/ViU_2.html', storageKey: 'eviu-preint-100' },
+};
+const VIU2_DATA_URL = '/data/viu2-units.json';
 
 @Component({
   selector: 'app-docs-page',
@@ -39,11 +54,16 @@ const ENGHUB_DONE_KEY = 'enghub_docs_done';
   styleUrl: './docs-page.component.css',
 })
 export class DocsPageComponent implements OnInit, OnDestroy {
-  readonly units: ViuUnit[] = VIU_UNITS;
-  readonly groups: string[] = VIU_GROUPS;
-  readonly groupIcons: Record<string, string> = VIU_GROUP_ICONS;
-  readonly originalPath = '/docs/ViU_1.html';
-  readonly originalFileUrl: SafeResourceUrl;
+  readonly books = [VIU_BOOKS[1], VIU_BOOKS[2]];
+  book: ViuBookMeta = VIU_BOOKS[1];
+  bookLoading = false;
+  bookError = '';
+  units: ViuUnit[] = VIU_UNITS;
+  groups: string[] = VIU_GROUPS;
+  groupIcons: Record<string, string> = VIU_GROUP_ICONS;
+  originalPath = VIU_BOOKS[1].originalPath;
+  originalFileUrl: SafeResourceUrl;
+  private viu2Cache: { units: ViuUnit[]; groupIcons: Record<string, string> } | null = null;
 
   showOriginal = false;
   mobileNavOpen = false;
@@ -99,6 +119,8 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     public sessionService: SessionService,
     private sanitizer: DomSanitizer,
     @Inject(PLATFORM_ID) private platformId: object,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {
     this.originalFileUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.originalPath);
   }
@@ -110,6 +132,73 @@ export class DocsPageComponent implements OnInit, OnDestroy {
       window.addEventListener('keydown', this.keydownHandler);
     }
     this.rebuildSession();
+    // Chọn sách: ?book=2 trên URL > lựa chọn lần trước > ViU 1
+    const q = this.route.snapshot.queryParamMap.get('book');
+    let pref: string | null = null;
+    if (isPlatformBrowser(this.platformId)) {
+      try { pref = localStorage.getItem(BOOK_PREF_KEY); } catch { /* ignore */ }
+    }
+    if ((q ?? pref) === '2') this.switchBook(2, !q);
+  }
+
+  // ---------- Book (ViU 1 / ViU 2) ----------
+
+  async switchBook(id: ViuBook, syncUrl = true): Promise<void> {
+    if (this.bookLoading || (id === this.book.id && this.units.length)) {
+      if (syncUrl) this.syncBookUrl(id);
+      return;
+    }
+    this.bookError = '';
+    let units: ViuUnit[] = VIU_UNITS;
+    let icons: Record<string, string> = VIU_GROUP_ICONS;
+    if (id === 2) {
+      if (!this.viu2Cache) {
+        if (!isPlatformBrowser(this.platformId)) return;
+        this.bookLoading = true;
+        try {
+          const res = await fetch(VIU2_DATA_URL, { cache: 'no-cache' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const j = await res.json();
+          this.viu2Cache = { units: j.units as ViuUnit[], groupIcons: j.groupIcons ?? {} };
+        } catch (e) {
+          this.bookError = 'Không tải được dữ liệu ViU 2 (' + (e instanceof Error ? e.message : String(e)) + ').';
+          this.bookLoading = false;
+          return;
+        }
+        this.bookLoading = false;
+      }
+      units = this.viu2Cache.units;
+      icons = this.viu2Cache.groupIcons;
+    }
+    this.stopSpeech();
+    this.book = VIU_BOOKS[id];
+    this.units = units;
+    this.groups = Array.from(new Set(units.map((u) => u.g)));
+    this.groupIcons = icons;
+    this.originalPath = this.book.originalPath;
+    this.originalFileUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.originalPath);
+    this.activeUnit = units[0];
+    this.openGroup = this.groups[0];
+    this.scope = 'unit';
+    this.searchQuery = '';
+    this.mobileNavOpen = false;
+    this.revealedWords = {};
+    this.storage = { known: {}, learned: {}, rev: {}, pace: 1, start: this.todayMs() };
+    this.loadStorageState();
+    this.rebuildSession();
+    if (isPlatformBrowser(this.platformId)) {
+      try { localStorage.setItem(BOOK_PREF_KEY, String(id)); } catch { /* ignore */ }
+    }
+    if (syncUrl) this.syncBookUrl(id);
+  }
+
+  private syncBookUrl(id: ViuBook): void {
+    this.router.navigate([], { relativeTo: this.route, queryParams: { book: id === 2 ? 2 : null }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+
+  stepUnit(delta: number): void {
+    const u = this.units[this.activeUnit.n - 1 + delta];
+    if (u) this.selectUnit(u);
   }
 
   ngOnDestroy(): void {
@@ -827,7 +916,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   private loadStorageState(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     try {
-      const raw = localStorage.getItem(EVIU_STORAGE_KEY);
+      const raw = localStorage.getItem(this.book.storageKey);
       const parsed = raw ? (JSON.parse(raw) as Partial<ViuStorageState>) : {};
       const learned = { ...(parsed.learned ?? {}) };
 
@@ -835,8 +924,9 @@ export class DocsPageComponent implements OnInit, OnDestroy {
       const docsRaw = localStorage.getItem(ENGHUB_DONE_KEY);
       const docsDone = docsRaw ? (JSON.parse(docsRaw) as Record<string, number>) : {};
       for (const k of Object.keys(docsDone)) {
-        if (k.startsWith('viu1/u') && docsDone[k]) {
-          const n = k.slice(6);
+        const prefix = `viu${this.book.id}/u`;
+        if (k.startsWith(prefix) && docsDone[k]) {
+          const n = k.slice(prefix.length);
           if (!learned[n]) learned[n] = this.todayMs();
         }
       }
@@ -856,7 +946,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   private saveStorageState(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     try {
-      localStorage.setItem(EVIU_STORAGE_KEY, JSON.stringify(this.storage));
+      localStorage.setItem(this.book.storageKey, JSON.stringify(this.storage));
     } catch {
       // Ignore storage quota errors
     }
@@ -867,7 +957,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     try {
       const raw = localStorage.getItem(ENGHUB_DONE_KEY);
       const done = raw ? (JSON.parse(raw) as Record<string, number>) : {};
-      const key = `viu1/u${unitNumber}`;
+      const key = `viu${this.book.id}/u${unitNumber}`;
       if (isDone) {
         done[key] = 1;
       } else {

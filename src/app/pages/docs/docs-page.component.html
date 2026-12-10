@@ -16,7 +16,7 @@
           Study Hub
         </a>
         <span class="text-[var(--text-3)] hidden md:inline">/</span>
-        <span class="text-[var(--accent-text)] font-bold truncate hidden md:inline">DOCS · ViU_1</span>
+        <span class="text-[var(--accent-text)] font-bold truncate hidden md:inline">DOCS · {{ book.short }} · PRACTICE</span>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -28,7 +28,8 @@
             : 'h-8 px-3 rounded-sm font-bold border border-[var(--accent)] bg-[var(--accent)] text-[var(--btn-ink)] hover:brightness-110 cursor-pointer inline-flex items-center gap-1.5'"
         >
           <span>{{ showOriginal ? '✕' : '📄' }}</span>
-          <span>{{ showOriginal ? 'Quay lại UI Làm Bài' : 'Show File Ban Đầu' }}</span>
+          <span class="hidden sm:inline">{{ showOriginal ? 'Quay lại UI Làm Bài' : 'Show File Ban Đầu' }}</span>
+          <span class="sm:hidden">{{ showOriginal ? 'Luyện tập' : 'File gốc' }}</span>
         </button>
 
         <a
@@ -36,7 +37,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text-1)] no-underline hidden sm:inline-flex items-center gap-1"
-          title="Mở file ViU_1.html ở tab mới"
+          [title]="'Mở ' + originalPath + ' ở tab mới'"
         >
           <span>File gốc</span><span>↗</span>
         </a>
@@ -60,7 +61,7 @@
           // ORIGINAL FILE BACKUP VIEWER
         </div>
         <div class="text-xs sm:text-sm text-[var(--text-2)] truncate">
-          Đang hiển thị nguyên bản <code class="font-mono-tech text-[var(--text-1)]">{{ originalPath }}</code> (English Vocabulary in Use · Elementary · 60 Units)
+          Đang hiển thị nguyên bản <code class="font-mono-tech text-[var(--text-1)]">{{ originalPath }}</code> ({{ book.fullTitle }} · {{ units.length }} Units)
         </div>
       </div>
 
@@ -86,66 +87,86 @@
     <div class="flex-1 rounded-md border border-[var(--border)] overflow-hidden bg-white shadow-sm">
       <iframe
         [src]="originalFileUrl"
-        title="ViU_1 Original File Viewer"
+        [title]="book.short + ' Original File Viewer'"
         class="w-full h-[calc(100vh-13rem)] min-h-[600px] border-0 bg-white block"
       ></iframe>
     </div>
   </section>
 
   <!-- INTERACTIVE PRACTICE WORKSPACE -->
-  <main *ngIf="!showOriginal" class="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-    <!-- Hero / Quick Summary -->
-    <div class="p-4 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      <div>
-        <div class="font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-text)] uppercase mb-1">
-          // DOCS WORKSPACE · /docs · BACKUP &amp; EXERCISE STUDIO
+  <main *ngIf="!showOriginal" class="flex-1 max-w-[1360px] w-full mx-auto px-3 sm:px-6 py-3 sm:py-8">
+    <!-- Hero / Quick Summary + chọn sách -->
+    <div class="p-3 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] mb-3 lg:mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-4">
+      <div class="min-w-0">
+        <div class="hidden sm:block font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-text)] uppercase mb-1">
+          // DOCS WORKSPACE · /docs · PRACTICE STUDIO
         </div>
-        <h1 class="font-mono-tech text-xl sm:text-2xl font-bold text-[var(--text-1)] tracking-tight mb-1">
-          Vocabulary In Use - 01 · Practice UI
+        <h1 class="hidden sm:block font-mono-tech text-xl sm:text-2xl font-bold text-[var(--text-1)] tracking-tight mb-1">
+          Vocabulary In Use · Practice UI
         </h1>
-        <p class="text-xs sm:text-sm text-[var(--text-2)] max-w-2xl">
-          Không gian làm bài tập tương tác cho 60 Unit (1.224 mục từ) của tài liệu <span class="font-mono-tech text-[var(--text-1)]">ViU_1</span> — tiến độ đồng bộ trực tiếp với file gốc &amp; English Hub.
+        <p class="hidden sm:block text-xs sm:text-sm text-[var(--text-2)] max-w-2xl mb-3">
+          Luyện từ vựng {{ book.short }} ({{ book.level }} · {{ units.length }} Unit · {{ totalWordsCount }} mục từ) — tiến độ đồng bộ với file gốc <span class="font-mono-tech text-[var(--text-1)]">{{ originalPath }}</span>.
         </p>
+        <!-- Book switcher -->
+        <div class="grid grid-cols-2 gap-1.5 font-mono-tech text-[11px] sm:inline-grid sm:w-auto" role="tablist" aria-label="Chọn sách">
+          <button
+            *ngFor="let b of books"
+            type="button"
+            role="tab"
+            [attr.aria-selected]="book.id === b.id"
+            (click)="switchBook(b.id)"
+            [disabled]="bookLoading"
+            [class]="book.id === b.id
+              ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] border border-[var(--accent)] cursor-pointer text-left'
+              : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] hover:border-[var(--accent)] cursor-pointer text-left'"
+          >
+            <span class="block">📘 {{ b.short }}</span>
+            <span class="block text-[10px] font-normal opacity-80">{{ b.level }}</span>
+          </button>
+        </div>
+        <div *ngIf="bookLoading" class="mt-2 font-mono-tech text-[11px] text-[var(--text-3)]">Đang tải ViU 2…</div>
+        <div *ngIf="bookError" class="mt-2 font-mono-tech text-[11px] text-red-500">{{ bookError }}</div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <div class="px-3 py-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
+        <div class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs">
           <div class="text-[10px] text-[var(--text-3)] uppercase">Hoàn thành Unit</div>
-          <div class="font-bold text-[var(--accent-text)] text-sm">{{ learnedUnitCount }} / 60</div>
+          <div class="font-bold text-[var(--accent-text)] text-sm">{{ learnedUnitCount }} / {{ units.length }}</div>
         </div>
-        <div class="px-3 py-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs">
+        <div class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs">
           <div class="text-[10px] text-[var(--text-3)] uppercase">Từ đã thuộc</div>
           <div class="font-bold text-[var(--text-1)] text-sm">{{ totalKnownCount }} / {{ totalWordsCount }}</div>
         </div>
         <button
           type="button"
           (click)="toggleOriginalViewer()"
-          class="h-11 px-4 rounded-sm font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent)] text-[var(--btn-ink)] hover:brightness-110 border border-[var(--accent)] cursor-pointer inline-flex items-center gap-2"
+          class="hidden lg:inline-flex h-11 px-4 rounded-sm font-mono-tech text-xs font-bold uppercase tracking-wider bg-[var(--accent)] text-[var(--btn-ink)] hover:brightness-110 border border-[var(--accent)] cursor-pointer items-center gap-2"
         >
           <span>📄 Show File Ban Đầu</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Unit Picker Bar -->
-    <div class="lg:hidden mb-4 flex items-center justify-between gap-2 p-3 rounded-md border border-[var(--border)] bg-[var(--surface-2)]">
-      <div class="min-w-0">
-        <div class="font-mono-tech text-[10px] text-[var(--accent-text)] uppercase font-bold">
-          Unit {{ activeUnit.n }} · {{ activeUnit.g }}
+    <!-- Mobile Unit Picker Bar (sticky) -->
+    <div class="lg:hidden sticky top-14 z-30 mb-3 flex items-center gap-1.5 p-2 rounded-md border border-[var(--border)] bg-[var(--surface-2)]/95 backdrop-blur-md font-mono-tech">
+      <button type="button" (click)="stepUnit(-1)" [disabled]="activeUnit.n <= 1"
+        class="h-9 w-9 shrink-0 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-1)] cursor-pointer disabled:opacity-30" aria-label="Unit trước">‹</button>
+      <button type="button" (click)="mobileNavOpen = !mobileNavOpen" class="flex-1 min-w-0 text-left px-1 cursor-pointer">
+        <div class="text-[10px] text-[var(--accent-text)] uppercase font-bold truncate">
+          {{ book.short }} · Unit {{ activeUnit.n }}/{{ units.length }} · {{ unitKnownCount(activeUnit) }}/{{ wordsOfUnit(activeUnit).length }} thuộc{{ isUnitLearned(activeUnit.n) ? ' · ✅' : '' }}
         </div>
-        <div class="text-sm font-semibold text-[var(--text-1)] truncate">{{ activeUnit.t }}</div>
-      </div>
-      <button
-        type="button"
-        (click)="mobileNavOpen = !mobileNavOpen"
-        class="h-9 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs font-bold text-[var(--text-1)] cursor-pointer shrink-0"
-      >
-        {{ mobileNavOpen ? '✕ Đóng danh sách' : '☰ Chọn Unit (60)' }}
+        <div class="text-sm font-semibold text-[var(--text-1)] truncate">{{ activeUnit.t }} <span class="font-normal text-[var(--text-2)]">— {{ activeUnit.vi }}</span></div>
       </button>
+      <button type="button" (click)="mobileNavOpen = !mobileNavOpen"
+        class="h-9 px-2.5 shrink-0 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--text-1)] cursor-pointer">
+        {{ mobileNavOpen ? '✕' : '☰' }}
+      </button>
+      <button type="button" (click)="stepUnit(1)" [disabled]="activeUnit.n >= units.length"
+        class="h-9 w-9 shrink-0 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-1)] cursor-pointer disabled:opacity-30" aria-label="Unit sau">›</button>
     </div>
 
     <div class="flex flex-col lg:flex-row gap-6 items-start">
-      <!-- LEFT SIDEBAR: SCOPE & 60 UNITS -->
+      <!-- LEFT SIDEBAR: SCOPE & UNITS -->
       <aside
         [class.hidden]="!mobileNavOpen"
         class="w-full lg:w-[305px] lg:block shrink-0 rounded-md border border-[var(--border)] bg-[var(--surface-2)] p-3.5 lg:sticky lg:top-[4.5rem] lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto"
@@ -248,11 +269,11 @@
       </aside>
 
       <!-- MAIN EXERCISE & STUDY STAGE -->
-      <section class="flex-1 min-w-0 space-y-5 w-full">
+      <section class="flex-1 min-w-0 space-y-3 lg:space-y-5 w-full">
         <!-- Active Unit Banner -->
-        <div class="p-4 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)]">
-          <div class="flex flex-wrap items-start justify-between gap-4">
-            <div class="space-y-1.5">
+        <div class="p-3 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)]">
+          <div class="flex flex-wrap items-start justify-between gap-2 lg:gap-4">
+            <div class="hidden lg:block space-y-1.5">
               <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
                 <span class="px-2 py-0.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)]">
                   UNIT {{ activeUnit.n < 10 ? '0' + activeUnit.n : activeUnit.n }}
@@ -275,11 +296,11 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
+            <div class="flex flex-nowrap lg:flex-wrap items-center gap-2 font-mono-tech text-[11px] overflow-x-auto no-scrollbar w-full lg:w-auto">
               <button
                 type="button"
                 (click)="speakAllActiveUnit()"
-                class="h-8 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer font-semibold"
+                class="h-8 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer font-semibold shrink-0 whitespace-nowrap"
               >
                 {{ speakingActive ? '⏹ Dừng đọc' : '🔊 Đọc cả Unit' }}
               </button>
@@ -288,8 +309,8 @@
                 type="button"
                 (click)="toggleUnitLearned(activeUnit.n)"
                 [class]="isUnitLearned(activeUnit.n)
-                  ? 'h-8 px-3 rounded-sm border border-emerald-500/60 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 cursor-pointer font-bold'
-                  : 'h-8 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer font-semibold'"
+                  ? 'h-8 px-3 shrink-0 whitespace-nowrap rounded-sm border border-emerald-500/60 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 cursor-pointer font-bold'
+                  : 'h-8 px-3 shrink-0 whitespace-nowrap rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer font-semibold'"
               >
                 {{ isUnitLearned(activeUnit.n) ? '✅ Đã học xong Unit' : '○ Đánh dấu đã xong' }}
               </button>
@@ -298,7 +319,7 @@
                 *ngIf="activeUnit.n > 1"
                 type="button"
                 (click)="selectUnit(units[activeUnit.n - 2])"
-                class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-2)] cursor-pointer"
+                class="hidden lg:inline-block h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-2)] cursor-pointer"
                 title="Unit trước"
               >
                 ← U{{ activeUnit.n - 1 }}
@@ -308,7 +329,7 @@
                 *ngIf="activeUnit.n < units.length"
                 type="button"
                 (click)="selectUnit(units[activeUnit.n])"
-                class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-2)] cursor-pointer"
+                class="hidden lg:inline-block h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--text-2)] cursor-pointer"
                 title="Unit sau"
               >
                 U{{ activeUnit.n + 1 }} →
@@ -317,13 +338,13 @@
           </div>
 
           <!-- Mode Tabs -->
-          <div class="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap gap-2 font-mono-tech text-xs">
+          <div class="mt-2 pt-2 lg:mt-4 lg:pt-3 border-t border-[var(--border)] flex flex-nowrap lg:flex-wrap gap-1.5 lg:gap-2 font-mono-tech text-xs overflow-x-auto no-scrollbar -mx-3 px-3 lg:mx-0 lg:px-0">
             <button
               type="button"
               (click)="setMode('mixed')"
               [class]="mode === 'mixed'
-                ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
-                : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+                ? 'shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
             >
               📝 Làm Bài Tổng Hợp
             </button>
@@ -331,8 +352,8 @@
               type="button"
               (click)="setMode('typing')"
               [class]="mode === 'typing'
-                ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
-                : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+                ? 'shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
             >
               ✍️ Gõ Từ (Spelling)
             </button>
@@ -340,8 +361,8 @@
               type="button"
               (click)="setMode('gap')"
               [class]="mode === 'gap'
-                ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
-                : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+                ? 'shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
             >
               🧩 Điền Vào Câu
             </button>
@@ -349,8 +370,8 @@
               type="button"
               (click)="setMode('flashcard')"
               [class]="mode === 'flashcard'
-                ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
-                : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+                ? 'shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
             >
               🃏 Flashcard Lật Thẻ
             </button>
@@ -358,8 +379,8 @@
               type="button"
               (click)="setMode('vocab')"
               [class]="mode === 'vocab'
-                ? 'px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
-                : 'px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
+                ? 'shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)] cursor-pointer'
+                : 'shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer'"
             >
               📖 Bảng Từ &amp; Mẹo ({{ wordsOfUnit(activeUnit).length }})
             </button>
@@ -371,9 +392,9 @@
         <!-- ============================================= -->
         <ng-container *ngIf="mode === 'mixed' || mode === 'typing' || mode === 'gap'">
           <!-- Session Controls -->
-          <div class="p-3 sm:p-4 rounded-md border border-[var(--border)] bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px]">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[var(--text-3)] uppercase">Số câu:</span>
+          <div class="p-2 sm:p-4 rounded-md border border-[var(--border)] bg-[var(--surface-2)] flex flex-nowrap lg:flex-wrap items-center justify-between gap-2 lg:gap-3 font-mono-tech text-[11px] overflow-x-auto no-scrollbar">
+            <div class="flex flex-nowrap items-center gap-1.5 lg:gap-2 shrink-0">
+              <span class="text-[var(--text-3)] uppercase whitespace-nowrap">Số câu:</span>
               <button
                 *ngFor="let lim of [10, 20, 30, 0]"
                 type="button"
@@ -386,8 +407,8 @@
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3">
-              <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--text-2)]">
+            <div class="flex flex-nowrap items-center gap-2 lg:gap-3 shrink-0">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--text-2)] whitespace-nowrap">
                 <input type="checkbox" [(ngModel)]="autoSpeak" class="accent-[var(--accent)]" />
                 <span>🔊 Tự động đọc</span>
               </label>
@@ -397,8 +418,8 @@
                 type="button"
                 (click)="toggleOnlyUnlearned()"
                 [class]="onlyUnlearned
-                  ? 'px-2.5 py-1 rounded-sm border border-[var(--accent)] text-[var(--accent-text)] bg-[var(--bg)] font-bold cursor-pointer'
-                  : 'px-2.5 py-1 rounded-sm border border-[var(--border)] text-[var(--text-2)] bg-[var(--bg)] cursor-pointer'"
+                  ? 'whitespace-nowrap px-2.5 py-1 rounded-sm border border-[var(--accent)] text-[var(--accent-text)] bg-[var(--bg)] font-bold cursor-pointer'
+                  : 'whitespace-nowrap px-2.5 py-1 rounded-sm border border-[var(--border)] text-[var(--text-2)] bg-[var(--bg)] cursor-pointer'"
               >
                 {{ onlyUnlearned ? '✓ Chỉ từ chưa thuộc' : 'Lọc từ chưa thuộc' }}
               </button>
@@ -406,7 +427,7 @@
               <button
                 type="button"
                 (click)="rebuildSession()"
-                class="px-3 py-1 rounded-sm border border-[var(--accent)]/50 bg-[var(--bg)] hover:bg-[var(--accent)] hover:text-[var(--btn-ink)] text-[var(--accent-text)] font-bold cursor-pointer transition-colors"
+                class="whitespace-nowrap px-3 py-1 rounded-sm border border-[var(--accent)]/50 bg-[var(--bg)] hover:bg-[var(--accent)] hover:text-[var(--btn-ink)] text-[var(--accent-text)] font-bold cursor-pointer transition-colors"
               >
                 ↻ Tạo Đề Mới
               </button>
@@ -431,7 +452,7 @@
           </div>
 
           <!-- Active Question Card -->
-          <div *ngIf="!finished && currentQuestion as q" class="p-5 sm:p-6 rounded-md border border-[var(--border)] bg-[var(--surface-2)] space-y-5">
+          <div *ngIf="!finished && currentQuestion as q" class="p-4 sm:p-6 rounded-md border border-[var(--border)] bg-[var(--surface-2)] space-y-5">
             <!-- Header & Progress -->
             <div class="space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">

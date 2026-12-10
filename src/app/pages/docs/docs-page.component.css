@@ -36,3 +36,12 @@
   background: rgba(239, 68, 68, 0.14) !important;
   color: var(--text-1) !important;
 }
+
+/* Mobile: hàng nút cuộn ngang, ẩn thanh cuộn */
+.no-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
