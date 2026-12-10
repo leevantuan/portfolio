@@ -3,7 +3,15 @@
   <header class="sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)]">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 font-mono-tech text-xs">
       <div class="flex items-center gap-3 min-w-0">
-        <a href="/storage/command/index.html#/docs" (click)="goBack($event)" class="text-[var(--text-1)] hover:text-[var(--accent-text)] font-bold no-underline flex items-center gap-1.5 shrink-0" title="Quay lại trang trước">
+        <button
+          *ngIf="!showOriginal"
+          type="button"
+          (click)="mobileNavOpen = !mobileNavOpen"
+          class="lg:hidden h-8 w-9 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-1)] text-base cursor-pointer shrink-0"
+          [attr.aria-expanded]="mobileNavOpen"
+          aria-label="Menu chọn Unit"
+        >☰</button>
+        <a href="/storage/command/index.html#/docs" (click)="goBack($event)" [ngClass]="showOriginal ? 'flex' : 'hidden lg:flex'" class="text-[var(--text-1)] hover:text-[var(--accent-text)] font-bold no-underline items-center gap-1.5 shrink-0" title="Quay lại trang trước">
           <span>←</span>
           <span>Quay lại</span>
         </a>
@@ -128,7 +136,7 @@
         <div *ngIf="bookError" class="mt-2 font-mono-tech text-[11px] text-red-500">{{ bookError }}</div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
+      <div class="hidden lg:flex flex-wrap items-center gap-3 shrink-0">
         <div class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs">
           <div class="text-[10px] text-[var(--text-3)] uppercase">Hoàn thành Unit</div>
           <div class="font-bold text-[var(--accent-text)] text-sm">{{ learnedUnitCount }} / {{ units.length }}</div>
@@ -157,10 +165,6 @@
         </div>
         <div class="text-sm font-semibold text-[var(--text-1)] truncate">{{ activeUnit.t }} <span class="font-normal text-[var(--text-2)]">— {{ activeUnit.vi }}</span></div>
       </button>
-      <button type="button" (click)="mobileNavOpen = !mobileNavOpen"
-        class="h-9 px-2.5 shrink-0 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--text-1)] cursor-pointer">
-        {{ mobileNavOpen ? '✕' : '☰' }}
-      </button>
       <button type="button" (click)="stepUnit(1)" [disabled]="activeUnit.n >= units.length"
         class="h-9 w-9 shrink-0 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-1)] cursor-pointer disabled:opacity-30" aria-label="Unit sau">›</button>
     </div>
@@ -169,8 +173,39 @@
       <!-- LEFT SIDEBAR: SCOPE & UNITS -->
       <aside
         [class.hidden]="!mobileNavOpen"
-        class="w-full lg:w-[305px] lg:block shrink-0 rounded-md border border-[var(--border)] bg-[var(--surface-2)] p-3.5 lg:sticky lg:top-[4.5rem] lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto"
+        class="fixed inset-0 z-50 overflow-y-auto bg-[var(--surface-2)] p-3.5 lg:static lg:z-auto lg:w-[305px] lg:block shrink-0 lg:rounded-md lg:border lg:border-[var(--border)] lg:sticky lg:top-[4.5rem] lg:max-h-[calc(100vh-5.5rem)]"
       >
+        <!-- Mobile drawer: quay lại + điều khiển Unit -->
+        <div class="lg:hidden mb-3 space-y-2 font-mono-tech">
+          <div class="flex items-center justify-between gap-2">
+            <a href="/storage/command/index.html#/docs" (click)="goBack($event)" class="h-9 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--text-1)] no-underline inline-flex items-center gap-1.5">
+              <span>←</span><span>Quay lại</span>
+            </a>
+            <button type="button" (click)="mobileNavOpen = false" class="h-9 w-9 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-1)] cursor-pointer" aria-label="Đóng menu">✕</button>
+          </div>
+          <div class="p-2.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] space-y-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" (click)="stepUnit(-1)" [disabled]="activeUnit.n <= 1" class="h-9 w-9 shrink-0 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-1)] cursor-pointer disabled:opacity-30" aria-label="Unit trước">‹</button>
+              <div class="flex-1 min-w-0 text-center">
+                <div class="text-[10px] text-[var(--accent-text)] uppercase font-bold">{{ book.short }} · Unit {{ activeUnit.n }}/{{ units.length }}</div>
+                <div class="text-sm font-semibold text-[var(--text-1)] truncate">{{ activeUnit.t }}</div>
+              </div>
+              <button type="button" (click)="stepUnit(1)" [disabled]="activeUnit.n >= units.length" class="h-9 w-9 shrink-0 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-1)] cursor-pointer disabled:opacity-30" aria-label="Unit sau">›</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <button type="button" (click)="speakAllActiveUnit()" class="h-8 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-1)] cursor-pointer font-semibold">
+                {{ speakingActive ? '⏹ Dừng đọc' : '🔊 Đọc cả Unit' }}
+              </button>
+              <button type="button" (click)="toggleUnitLearned(activeUnit.n)"
+                [class]="isUnitLearned(activeUnit.n)
+                  ? 'h-8 rounded-sm border border-emerald-500/60 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 cursor-pointer font-bold'
+                  : 'h-8 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-1)] cursor-pointer font-semibold'">
+                {{ isUnitLearned(activeUnit.n) ? '✅ Đã xong' : '○ Đánh dấu xong' }}
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Scope Filter -->
         <div class="mb-3">
           <div class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[var(--text-3)] mb-1.5">
@@ -272,7 +307,7 @@
       <section class="flex-1 min-w-0 space-y-3 lg:space-y-5 w-full">
         <!-- Active Unit Banner -->
         <div class="p-3 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)]">
-          <div class="flex flex-wrap items-start justify-between gap-2 lg:gap-4">
+          <div class="hidden lg:flex flex-wrap items-start justify-between gap-4">
             <div class="hidden lg:block space-y-1.5">
               <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
                 <span class="px-2 py-0.5 rounded-sm font-bold bg-[var(--accent)] text-[var(--btn-ink)]">
@@ -338,7 +373,7 @@
           </div>
 
           <!-- Mode Tabs -->
-          <div class="mt-2 pt-2 lg:mt-4 lg:pt-3 border-t border-[var(--border)] flex flex-nowrap lg:flex-wrap gap-1.5 lg:gap-2 font-mono-tech text-xs overflow-x-auto no-scrollbar -mx-3 px-3 lg:mx-0 lg:px-0">
+          <div class="lg:mt-4 lg:pt-3 lg:border-t border-[var(--border)] flex flex-nowrap lg:flex-wrap gap-1.5 lg:gap-2 font-mono-tech text-xs overflow-x-auto no-scrollbar -mx-3 px-3 lg:mx-0 lg:px-0">
             <button
               type="button"
               (click)="setMode('mixed')"
@@ -821,31 +856,32 @@
             </button>
           </div>
 
-          <div *ngIf="currentFlashCard as fc" class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
+          <div *ngIf="currentFlashCard as fc" class="flex flex-nowrap items-center gap-2 font-mono-tech text-xs">
             <button
               type="button"
               (click)="stepFlashcard(-1)"
-              class="h-10 px-4 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer"
+              class="h-10 w-10 shrink-0 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text-1)] cursor-pointer text-base"
+              title="Thẻ trước"
+              aria-label="Thẻ trước"
             >
-              ← Thẻ trước
+              ←
             </button>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                (click)="markFlashCardAndNext(false)"
-                class="h-10 px-4 rounded-sm border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold cursor-pointer"
-              >
-                ↻ Cần ôn lại
-              </button>
-              <button
-                type="button"
-                (click)="markFlashCardAndNext(true)"
-                class="h-10 px-4 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-bold cursor-pointer"
-              >
-                ✓ Đã thuộc &amp; Tiếp →
-              </button>
-            </div>
+            <button
+              type="button"
+              (click)="markFlashCardAndNext(false)"
+              class="flex-1 min-w-0 h-10 px-2 sm:px-4 rounded-sm border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold cursor-pointer whitespace-nowrap"
+              title="Cần ôn lại"
+            >
+              ↻ Ôn lại
+            </button>
+            <button
+              type="button"
+              (click)="markFlashCardAndNext(true)"
+              class="flex-1 min-w-0 h-10 px-2 sm:px-4 rounded-sm bg-[var(--accent)] text-[var(--btn-ink)] font-bold cursor-pointer whitespace-nowrap"
+              title="Đã thuộc &amp; sang thẻ tiếp"
+            >
+              ✓ Đã thuộc →
+            </button>
           </div>
         </div>
 
