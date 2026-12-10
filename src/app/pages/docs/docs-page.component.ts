@@ -7,7 +7,7 @@ import { SessionService } from '../../shared/session.service';
 import { VIU_GROUPS, VIU_GROUP_ICONS, VIU_UNITS, ViuUnit, ViuWordItem } from './viu-data';
 
 export type PracticeMode = 'mixed' | 'gap' | 'typing' | 'flashcard' | 'vocab';
-export type PracticeScope = 'unit' | 'group' | 'unlearned';
+export type PracticeScope = 'unit' | 'group' | 'unlearned' | 'review';
 export type QuestionKind = 'gap' | 'en_vi' | 'vi_en' | 'pic' | 'typing';
 
 export interface PracticeQuestion {
@@ -109,6 +109,9 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     pace: 1,
     start: this.todayMs(),
   };
+
+  /** Từ bấm "Ôn lại" hoặc trả lời sai — lưu riêng theo sách (key: `${storageKey}-review`). */
+  private reviewWords: Record<string, number> = {};
 
   private voices: SpeechSynthesisVoice[] = [];
   private isSpeakingAll = false;
@@ -262,7 +265,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     let targetUnits: ViuUnit[];
     if (this.scope === 'group') {
       targetUnits = this.units.filter((u) => u.g === this.activeUnit.g);
-    } else if (this.scope === 'unlearned') {
+    } else if (this.scope === 'unlearned' || this.scope === 'review') {
       targetUnits = this.units;
     } else {
       targetUnits = [this.activeUnit];
@@ -272,7 +275,9 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     for (const u of targetUnits) {
       for (const w of this.wordsOfUnit(u)) {
         const isKnown = this.isWordKnown(u.n, w[0]);
-        if ((this.scope === 'unlearned' || this.onlyUnlearned) && isKnown) continue;
+        if (this.scope === 'review') {
+          if (!this.isWordInReview(u.n, w[0])) continue;
+        } else if ((this.scope === 'unlearned' || this.onlyUnlearned) && isKnown) continue;
         entries.push({ unitNumber: u.n, unitTitle: u.t, word: w });
       }
     }
@@ -284,6 +289,31 @@ export class DocsPageComponent implements OnInit, OnDestroy {
       (sum, u) => sum + this.wordsOfUnit(u).filter((w) => !this.isWordKnown(u.n, w[0])).length,
       0,
     );
+  }
+
+  get reviewCount(): number {
+    return Object.keys(this.reviewWords).length;
+  }
+
+  isWordInReview(unitNumber: number, wordText: string): boolean {
+    return !!this.reviewWords[this.wordKey(unitNumber, wordText)];
+  }
+
+  setWordReview(unitNumber: number, wordText: string, on: boolean): void {
+    const k = this.wordKey(unitNumber, wordText);
+    if (on) this.reviewWords[k] = Date.now();
+    else delete this.reviewWords[k];
+    this.saveReviewWords();
+  }
+
+  toggleReviewScope(): void {
+    this.setScope(this.scope === 'review' ? 'unit' : 'review');
+  }
+
+  clearReviewWords(): void {
+    this.reviewWords = {};
+    this.saveReviewWords();
+    this.rebuildSession();
   }
 
   get currentQuestion(): PracticeQuestion | null {
@@ -345,7 +375,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     this.openGroup = unit.g;
     this.mobileNavOpen = false;
     this.showOriginal = false;
-    if (this.scope === 'unlearned') {
+    if (this.scope === 'unlearned' || this.scope === 'review') {
       this.scope = 'unit';
     }
     this.rebuildSession();
@@ -417,6 +447,10 @@ export class DocsPageComponent implements OnInit, OnDestroy {
       delete this.storage.known[k];
     } else {
       this.storage.known[k] = true;
+      if (this.reviewWords[k]) {
+        delete this.reviewWords[k];
+        this.saveReviewWords();
+      }
     }
     this.saveStorageState();
   }
@@ -512,7 +546,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     const pool = overrideEntries ?? this.activeScopeEntries;
 
     if (this.mode === 'flashcard') {
-      const cards = pool.length
+      const cards = pool.length || this.scope === 'review'
         ? pool
         : this.wordsOfUnit(this.activeUnit).map((w) => ({
             unitNumber: this.activeUnit.n,
@@ -633,10 +667,13 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     const key = this.wordKey(card.unitNumber, card.word[0]);
     if (known) {
       this.storage.known[key] = true;
+      delete this.reviewWords[key];
     } else {
       delete this.storage.known[key];
+      this.reviewWords[key] = Date.now();
     }
     this.saveStorageState();
+    this.saveReviewWords();
     this.stepFlashcard(1);
   }
 
@@ -715,12 +752,15 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     this.answered = true;
     this.lastCorrect = isOk;
     if (isOk) {
+      // Đang luyện riêng từ ôn lại: trả lời đúng thì bỏ khỏi danh sách ôn
+      if (this.scope === 'review') this.setWordReview(q.unitNumber, q.word[0], false);
       this.score++;
       this.streak++;
       if (this.streak > this.bestStreak) this.bestStreak = this.streak;
     } else {
       this.streak = 0;
       this.wrongItems.push({ unitNumber: q.unitNumber, word: q.word });
+      this.setWordReview(q.unitNumber, q.word[0], true);
     }
     if (this.autoSpeak) {
       this.speak(q.word[0]);
@@ -928,6 +968,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   }
 
   private loadStorageState(): void {
+    this.loadReviewWords();
     if (!isPlatformBrowser(this.platformId)) return;
     try {
       const raw = localStorage.getItem(this.book.storageKey);
@@ -954,6 +995,26 @@ export class DocsPageComponent implements OnInit, OnDestroy {
       };
     } catch {
       // Ignore parse errors
+    }
+  }
+
+  private loadReviewWords(): void {
+    this.reviewWords = {};
+    if (!isPlatformBrowser(this.platformId)) return;
+    try {
+      const raw = localStorage.getItem(this.book.storageKey + '-review');
+      if (raw) this.reviewWords = JSON.parse(raw) as Record<string, number>;
+    } catch {
+      // Ignore parse errors
+    }
+  }
+
+  private saveReviewWords(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    try {
+      localStorage.setItem(this.book.storageKey + '-review', JSON.stringify(this.reviewWords));
+    } catch {
+      // Ignore storage quota errors
     }
   }
 
