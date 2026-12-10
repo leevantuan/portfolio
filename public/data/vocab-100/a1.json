@@ -1,0 +1,7637 @@
+{
+ "stage": "A1",
+ "days": {
+  "1": {
+   "gnote": "Present Simple cho công việc/thói quen lặp lại. He/She/It + V-s: She works in HR. Phủ định: don't/doesn't + V. Câu hỏi: Do/Does + S + V?",
+   "items": [
+    {
+     "w": "work",
+     "p": "v",
+     "ipa": "wɜːk",
+     "vi": "làm việc",
+     "fam": "work (n) · worker (n) · workplace (n)",
+     "f": [
+      "works",
+      "working",
+      "worked",
+      "worked"
+     ],
+     "o": "at an IT company",
+     "ov": "ở một công ty IT",
+     "np": 1,
+     "col": [
+      "work for a company",
+      "work in IT",
+      "work full-time"
+     ],
+     "ex": "I work in the IT department.",
+     "exv": "Tôi làm việc ở phòng IT."
+    },
+    {
+     "w": "support",
+     "p": "v",
+     "ipa": "səˈpɔːt",
+     "vi": "hỗ trợ",
+     "fam": "support (n) · supporter (n) · supportive (adj)",
+     "f": [
+      "supports",
+      "supporting",
+      "supported",
+      "supported"
+     ],
+     "o": "users",
+     "ov": "người dùng",
+     "col": [
+      "support users",
+      "IT support",
+      "technical support"
+     ],
+     "ex": "Our team supports 200 users.",
+     "exv": "Nhóm chúng tôi hỗ trợ 200 người dùng."
+    },
+    {
+     "w": "help",
+     "p": "v",
+     "ipa": "help",
+     "vi": "giúp",
+     "fam": "help (n) · helpful (adj) · helpless (adj)",
+     "f": [
+      "helps",
+      "helping",
+      "helped",
+      "helped"
+     ],
+     "o": "my colleagues",
+     "ov": "đồng nghiệp",
+     "col": [
+      "help sb with sth",
+      "ask for help",
+      "be helpful"
+     ],
+     "ex": "Can you help me with this printer?",
+     "exv": "Bạn giúp tôi với cái máy in này được không?"
+    },
+    {
+     "w": "start",
+     "p": "v",
+     "ipa": "stɑːt",
+     "vi": "bắt đầu",
+     "fam": "start (n) · starter (n)",
+     "f": [
+      "starts",
+      "starting",
+      "started",
+      "started"
+     ],
+     "o": "work at 8 a.m.",
+     "ov": "làm việc lúc 8 giờ sáng",
+     "np": 1,
+     "col": [
+      "start work",
+      "start a new job",
+      "start on time"
+     ],
+     "ex": "I start work at eight o'clock.",
+     "exv": "Tôi bắt đầu làm việc lúc tám giờ."
+    },
+    {
+     "w": "finish",
+     "p": "v",
+     "ipa": "ˈfɪnɪʃ",
+     "vi": "hoàn thành, kết thúc",
+     "fam": "finish (n) · finished (adj)",
+     "f": [
+      "finishes",
+      "finishing",
+      "finished",
+      "finished"
+     ],
+     "o": "my tasks",
+     "ov": "các đầu việc của mình",
+     "col": [
+      "finish work",
+      "finish a task",
+      "finish early"
+     ],
+     "ex": "I usually finish work at five thirty.",
+     "exv": "Tôi thường tan làm lúc năm giờ rưỡi."
+    },
+    {
+     "w": "introduce",
+     "p": "v",
+     "ipa": "ˌɪntrəˈdjuːs",
+     "vi": "giới thiệu",
+     "fam": "introduction (n) · introductory (adj)",
+     "f": [
+      "introduces",
+      "introducing",
+      "introduced",
+      "introduced"
+     ],
+     "o": "myself",
+     "ov": "bản thân",
+     "np": 1,
+     "col": [
+      "introduce yourself",
+      "introduce sb to sb",
+      "let me introduce"
+     ],
+     "ex": "Let me introduce myself: I'm Nam from IT.",
+     "exv": "Để tôi tự giới thiệu: tôi là Nam bên IT."
+    },
+    {
+     "w": "earn",
+     "p": "v",
+     "ipa": "ɜːn",
+     "vi": "kiếm (tiền)",
+     "fam": "earnings (n)",
+     "f": [
+      "earns",
+      "earning",
+      "earned",
+      "earned"
+     ],
+     "o": "a good salary",
+     "ov": "mức lương tốt",
+     "col": [
+      "earn money",
+      "earn a salary",
+      "earn a living"
+     ],
+     "ex": "Network engineers earn a good salary.",
+     "exv": "Kỹ sư mạng kiếm được mức lương tốt."
+    },
+    {
+     "w": "job",
+     "p": "n",
+     "ipa": "dʒɒb",
+     "vi": "công việc, nghề",
+     "fam": "jobless (adj)",
+     "col": [
+      "a full-time job",
+      "a part-time job",
+      "apply for a job"
+     ],
+     "ex": "I like my job because I help people.",
+     "exv": "Tôi thích công việc vì tôi giúp đỡ mọi người."
+    },
+    {
+     "w": "colleague",
+     "p": "n",
+     "ipa": "ˈkɒliːɡ",
+     "vi": "đồng nghiệp",
+     "fam": "—",
+     "col": [
+      "a new colleague",
+      "work with colleagues",
+      "a close colleague"
+     ],
+     "ex": "My colleagues are friendly and helpful.",
+     "exv": "Đồng nghiệp của tôi thân thiện và hay giúp đỡ."
+    },
+    {
+     "w": "department",
+     "p": "n",
+     "ipa": "dɪˈpɑːtmənt",
+     "vi": "phòng ban",
+     "fam": "departmental (adj)",
+     "col": [
+      "the IT department",
+      "the HR department",
+      "head of department"
+     ],
+     "ex": "Which department do you work in?",
+     "exv": "Bạn làm ở phòng ban nào?"
+    },
+    {
+     "w": "company",
+     "p": "n",
+     "ipa": "ˈkʌmpəni",
+     "vi": "công ty",
+     "fam": "—",
+     "col": [
+      "work for a company",
+      "a big company",
+      "company policy"
+     ],
+     "ex": "My company has three offices in Vietnam.",
+     "exv": "Công ty tôi có ba văn phòng ở Việt Nam."
+    },
+    {
+     "w": "office",
+     "p": "n",
+     "ipa": "ˈɒfɪs",
+     "vi": "văn phòng",
+     "fam": "officer (n) · official (adj)",
+     "col": [
+      "in the office",
+      "office hours",
+      "head office"
+     ],
+     "ex": "I'm in the office from Monday to Friday.",
+     "exv": "Tôi ở văn phòng từ thứ Hai đến thứ Sáu."
+    },
+    {
+     "w": "team",
+     "p": "n",
+     "ipa": "tiːm",
+     "vi": "nhóm, đội",
+     "fam": "teamwork (n) · teammate (n)",
+     "col": [
+      "team leader",
+      "work in a team",
+      "a small team"
+     ],
+     "ex": "There are five people in my team.",
+     "exv": "Nhóm tôi có năm người."
+    },
+    {
+     "w": "responsible for",
+     "p": "adj",
+     "ipa": "rɪˈspɒnsəbl fɔː",
+     "vi": "chịu trách nhiệm về",
+     "fam": "responsibility (n) · responsibly (adv)",
+     "col": [
+      "be responsible for the network",
+      "be responsible for users",
+      "take responsibility"
+     ],
+     "ex": "I'm responsible for the office network.",
+     "exv": "Tôi chịu trách nhiệm mạng văn phòng."
+    },
+    {
+     "w": "experience",
+     "p": "n",
+     "ipa": "ɪkˈspɪəriəns",
+     "vi": "kinh nghiệm",
+     "fam": "experience (v) · experienced (adj)",
+     "col": [
+      "work experience",
+      "two years' experience",
+      "have experience in"
+     ],
+     "ex": "I have two years' experience in IT support.",
+     "exv": "Tôi có hai năm kinh nghiệm hỗ trợ IT."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Hi, I'm Nam. I work in the IT department.",
+     "Chào, tôi là Nam. Tôi làm ở phòng IT."
+    ],
+    [
+     "B",
+     "Nice to meet you. What do you do exactly?",
+     "Rất vui được gặp anh. Cụ thể anh làm gì?"
+    ],
+    [
+     "A",
+     "I support users and fix computer problems.",
+     "Tôi hỗ trợ người dùng và sửa lỗi máy tính."
+    ],
+    [
+     "B",
+     "Do you enjoy your job?",
+     "Anh có thích công việc không?"
+    ],
+    [
+     "A",
+     "Yes, I do. My team is great and I like helping people.",
+     "Có. Nhóm tôi rất tuyệt và tôi thích giúp mọi người."
+    ]
+   ],
+   "task": "Viết 5 câu giới thiệu bản thân: tên, công ty/phòng ban, giờ làm (start/finish), việc bạn chịu trách nhiệm (responsible for), điều bạn thích (enjoy + V-ing)."
+  },
+  "2": {
+   "gnote": "Present Simple với live/have: I live with my parents. Dùng have got/have để nói về gia đình: I have two brothers. Câu hỏi: Do you have any…?",
+   "items": [
+    {
+     "w": "live",
+     "p": "v",
+     "ipa": "lɪv",
+     "vi": "sống",
+     "fam": "life (n) · living (n) · alive (adj) · lively (adj)",
+     "f": [
+      "lives",
+      "living",
+      "lived",
+      "lived"
+     ],
+     "o": "with my family",
+     "ov": "cùng gia đình",
+     "np": 1,
+     "col": [
+      "live in a city",
+      "live with sb",
+      "live alone"
+     ],
+     "ex": "I live with my wife and our son.",
+     "exv": "Tôi sống cùng vợ và con trai."
+    },
+    {
+     "w": "look after",
+     "p": "v",
+     "ipa": "lʊk ˈɑːftə",
+     "vi": "chăm sóc",
+     "f": [
+      "looks after",
+      "looking after",
+      "looked after",
+      "looked after"
+     ],
+     "fam": "—",
+     "o": "my children",
+     "ov": "các con",
+     "col": [
+      "look after a baby",
+      "look after yourself",
+      "look after the house"
+     ],
+     "ex": "My mother looks after my son on weekdays.",
+     "exv": "Mẹ tôi trông con trai tôi vào các ngày trong tuần."
+    },
+    {
+     "w": "visit",
+     "p": "v",
+     "ipa": "ˈvɪzɪt",
+     "vi": "thăm",
+     "fam": "visit (n) · visitor (n)",
+     "f": [
+      "visits",
+      "visiting",
+      "visited",
+      "visited"
+     ],
+     "o": "my grandparents",
+     "ov": "ông bà",
+     "col": [
+      "visit relatives",
+      "pay a visit",
+      "visit sb at home"
+     ],
+     "ex": "We visit my grandparents every Sunday.",
+     "exv": "Chủ nhật nào chúng tôi cũng thăm ông bà."
+    },
+    {
+     "w": "grow up",
+     "p": "v",
+     "ipa": "ɡrəʊ ʌp",
+     "vi": "lớn lên",
+     "fam": "grown-up (n/adj) · growth (n)",
+     "f": [
+      "grows up",
+      "growing up",
+      "grew up",
+      "grown up"
+     ],
+     "o": "in the countryside",
+     "ov": "ở nông thôn",
+     "np": 1,
+     "col": [
+      "grow up in a small town",
+      "grow up together"
+     ],
+     "ex": "I grew up in a small town near Hue.",
+     "exv": "Tôi lớn lên ở một thị trấn nhỏ gần Huế."
+    },
+    {
+     "w": "get on with",
+     "p": "v",
+     "ipa": "ɡet ɒn wɪð",
+     "vi": "hoà hợp với",
+     "fam": "—",
+     "f": [
+      "gets on with",
+      "getting on with",
+      "got on with",
+      "got on with"
+     ],
+     "o": "my brother",
+     "ov": "anh trai",
+     "np": 1,
+     "col": [
+      "get on well with sb",
+      "get on with your family"
+     ],
+     "ex": "I get on well with my sister.",
+     "exv": "Tôi rất hợp với chị gái."
+    },
+    {
+     "w": "spend",
+     "p": "v",
+     "ipa": "spend",
+     "vi": "dành (thời gian), tiêu (tiền)",
+     "vv": "dành",
+     "fam": "spending (n)",
+     "f": [
+      "spends",
+      "spending",
+      "spent",
+      "spent"
+     ],
+     "o": "time with my kids",
+     "ov": "thời gian cho các con",
+     "col": [
+      "spend time with sb",
+      "spend money on sth",
+      "spend the weekend"
+     ],
+     "ex": "I spend every weekend with my family.",
+     "exv": "Tôi dành mọi cuối tuần cho gia đình."
+    },
+    {
+     "w": "share",
+     "p": "v",
+     "ipa": "ʃeə",
+     "vi": "chia sẻ, ở chung",
+     "vv": "ở chung",
+     "fam": "share (n) · shared (adj)",
+     "f": [
+      "shares",
+      "sharing",
+      "shared",
+      "shared"
+     ],
+     "o": "a flat with my brother",
+     "ov": "căn hộ với anh trai",
+     "col": [
+      "share a room",
+      "share a flat",
+      "share ideas"
+     ],
+     "ex": "I share a flat with my cousin.",
+     "exv": "Tôi ở chung căn hộ với anh họ."
+    },
+    {
+     "w": "parents",
+     "p": "n",
+     "ipa": "ˈpeərənts",
+     "vi": "bố mẹ",
+     "fam": "parent (n) · parenting (n)",
+     "col": [
+      "my parents",
+      "live with your parents",
+      "parents-in-law"
+     ],
+     "ex": "My parents live in Da Nang.",
+     "exv": "Bố mẹ tôi sống ở Đà Nẵng."
+    },
+    {
+     "w": "relative",
+     "p": "n",
+     "ipa": "ˈrelətɪv",
+     "vi": "họ hàng",
+     "fam": "relation (n) · related (adj)",
+     "col": [
+      "a close relative",
+      "visit relatives",
+      "a distant relative"
+     ],
+     "ex": "Many relatives come to our house at Tet.",
+     "exv": "Nhiều họ hàng đến nhà tôi dịp Tết."
+    },
+    {
+     "w": "cousin",
+     "p": "n",
+     "ipa": "ˈkʌzn",
+     "vi": "anh chị em họ",
+     "fam": "—",
+     "col": [
+      "a first cousin",
+      "my cousin's wedding"
+     ],
+     "ex": "My cousin also works in IT.",
+     "exv": "Anh họ tôi cũng làm IT."
+    },
+    {
+     "w": "only child",
+     "p": "n",
+     "ipa": "ˈəʊnli tʃaɪld",
+     "vi": "con một",
+     "fam": "—",
+     "col": [
+      "be an only child"
+     ],
+     "ex": "I'm an only child, so I have no brothers or sisters.",
+     "exv": "Tôi là con một nên không có anh chị em."
+    },
+    {
+     "w": "married",
+     "p": "adj",
+     "ipa": "ˈmærid",
+     "vi": "đã kết hôn",
+     "fam": "marry (v) · marriage (n)",
+     "col": [
+      "get married",
+      "be married to sb",
+      "a married couple"
+     ],
+     "ex": "My brother is married and has two kids.",
+     "exv": "Anh trai tôi đã lập gia đình và có hai con."
+    },
+    {
+     "w": "husband / wife",
+     "p": "n",
+     "ipa": "ˈhʌzbənd / waɪf",
+     "vi": "chồng / vợ",
+     "fam": "plural: husbands / wives",
+     "col": [
+      "my wife",
+      "her husband"
+     ],
+     "ex": "My wife is a teacher.",
+     "exv": "Vợ tôi là giáo viên."
+    },
+    {
+     "w": "close",
+     "p": "adj",
+     "ipa": "kləʊs",
+     "vi": "thân thiết",
+     "fam": "closely (adv) · closeness (n)",
+     "col": [
+      "a close friend",
+      "a close family",
+      "be close to sb"
+     ],
+     "ex": "We are a very close family.",
+     "exv": "Gia đình tôi rất gắn bó."
+    },
+    {
+     "w": "together",
+     "p": "adv",
+     "ipa": "təˈɡeðə",
+     "vi": "cùng nhau",
+     "fam": "togetherness (n)",
+     "col": [
+      "live together",
+      "have dinner together",
+      "work together"
+     ],
+     "ex": "We have dinner together every evening.",
+     "exv": "Tối nào chúng tôi cũng ăn cơm cùng nhau."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Do you live with your parents?",
+     "Bạn có sống với bố mẹ không?"
+    ],
+    [
+     "B",
+     "No, I live with my wife and our son.",
+     "Không, tôi sống với vợ và con trai."
+    ],
+    [
+     "A",
+     "Do you have any brothers or sisters?",
+     "Bạn có anh chị em không?"
+    ],
+    [
+     "B",
+     "No, I'm an only child, but I have a lot of cousins.",
+     "Không, tôi là con một, nhưng tôi có nhiều anh chị em họ."
+    ],
+    [
+     "A",
+     "Do you often visit your relatives?",
+     "Bạn có hay đi thăm họ hàng không?"
+    ],
+    [
+     "B",
+     "Yes, we visit my grandparents every Sunday.",
+     "Có, Chủ nhật nào chúng tôi cũng thăm ông bà."
+    ]
+   ],
+   "task": "Viết 5 câu về gia đình bạn: sống ở đâu, với ai (live with), ai chăm sóc ai (look after), bạn dành thời gian cho gia đình thế nào (spend time with)."
+  },
+  "3": {
+   "gnote": "Trạng từ tần suất đứng TRƯỚC động từ thường, SAU to be: I usually check emails first. I am always busy on Mondays. Dùng first, then, after that để kể trình tự.",
+   "items": [
+    {
+     "w": "arrive",
+     "p": "v",
+     "ipa": "əˈraɪv",
+     "vi": "đến",
+     "fam": "arrival (n)",
+     "f": [
+      "arrives",
+      "arriving",
+      "arrived",
+      "arrived"
+     ],
+     "o": "at the office",
+     "ov": "văn phòng",
+     "np": 1,
+     "col": [
+      "arrive at work",
+      "arrive on time",
+      "arrive late"
+     ],
+     "ex": "I arrive at the office at 7:45.",
+     "exv": "Tôi đến văn phòng lúc 7:45."
+    },
+    {
+     "w": "get up",
+     "p": "v",
+     "ipa": "ɡet ʌp",
+     "vi": "thức dậy",
+     "fam": "—",
+     "f": [
+      "gets up",
+      "getting up",
+      "got up",
+      "got up"
+     ],
+     "o": "at 6 a.m.",
+     "ov": "lúc 6 giờ sáng",
+     "np": 1,
+     "col": [
+      "get up early",
+      "get up late"
+     ],
+     "ex": "I get up at six on weekdays.",
+     "exv": "Ngày thường tôi dậy lúc sáu giờ."
+    },
+    {
+     "w": "commute",
+     "p": "v",
+     "ipa": "kəˈmjuːt",
+     "vi": "đi làm (quãng đường hằng ngày)",
+     "vv": "đi làm",
+     "fam": "commute (n) · commuter (n)",
+     "f": [
+      "commutes",
+      "commuting",
+      "commuted",
+      "commuted"
+     ],
+     "o": "by motorbike",
+     "ov": "bằng xe máy",
+     "np": 1,
+     "col": [
+      "commute to work",
+      "a long commute"
+     ],
+     "ex": "I commute by motorbike for thirty minutes.",
+     "exv": "Tôi đi làm bằng xe máy mất ba mươi phút."
+    },
+    {
+     "w": "check",
+     "p": "v",
+     "ipa": "tʃek",
+     "vi": "kiểm tra",
+     "fam": "check (n) · checklist (n)",
+     "f": [
+      "checks",
+      "checking",
+      "checked",
+      "checked"
+     ],
+     "o": "my emails",
+     "ov": "email",
+     "col": [
+      "check emails",
+      "check the logs",
+      "double-check"
+     ],
+     "ex": "First, I check my emails and tickets.",
+     "exv": "Đầu tiên, tôi kiểm tra email và ticket."
+    },
+    {
+     "w": "have lunch",
+     "p": "v",
+     "ipa": "hæv lʌntʃ",
+     "vi": "ăn trưa",
+     "fam": "lunch (n) · lunchtime (n)",
+     "f": [
+      "has lunch",
+      "having lunch",
+      "had lunch",
+      "had lunch"
+     ],
+     "o": "with my team",
+     "ov": "cùng nhóm",
+     "np": 1,
+     "col": [
+      "have lunch together",
+      "have a quick lunch"
+     ],
+     "ex": "We have lunch at the canteen at noon.",
+     "exv": "Chúng tôi ăn trưa ở căng tin lúc 12 giờ."
+    },
+    {
+     "w": "take a break",
+     "p": "v",
+     "ipa": "teɪk ə breɪk",
+     "vi": "nghỉ giải lao",
+     "fam": "break (n)",
+     "f": [
+      "takes a break",
+      "taking a break",
+      "took a break",
+      "taken a break"
+     ],
+     "o": "at 3 p.m.",
+     "ov": "lúc 3 giờ chiều",
+     "np": 1,
+     "col": [
+      "take a short break",
+      "a coffee break"
+     ],
+     "ex": "Let's take a break for ten minutes.",
+     "exv": "Mình nghỉ giải lao mười phút nhé."
+    },
+    {
+     "w": "leave",
+     "p": "v",
+     "ipa": "liːv",
+     "vi": "rời đi",
+     "fam": "leave (n: nghỉ phép)",
+     "f": [
+      "leaves",
+      "leaving",
+      "left",
+      "left"
+     ],
+     "o": "the office at 5:30",
+     "ov": "văn phòng lúc 5:30",
+     "np": 1,
+     "col": [
+      "leave work",
+      "leave home",
+      "leave early"
+     ],
+     "ex": "I leave the office at half past five.",
+     "exv": "Tôi rời văn phòng lúc năm rưỡi."
+    },
+    {
+     "w": "meeting",
+     "p": "n",
+     "ipa": "ˈmiːtɪŋ",
+     "vi": "cuộc họp",
+     "fam": "meet (v)",
+     "col": [
+      "have a meeting",
+      "attend a meeting",
+      "a morning meeting"
+     ],
+     "ex": "We have a short meeting every morning.",
+     "exv": "Sáng nào chúng tôi cũng có một cuộc họp ngắn."
+    },
+    {
+     "w": "busy",
+     "p": "adj",
+     "ipa": "ˈbɪzi",
+     "vi": "bận",
+     "fam": "business (n) · busily (adv)",
+     "col": [
+      "a busy day",
+      "busy with sth",
+      "very busy"
+     ],
+     "ex": "Monday is always a busy day.",
+     "exv": "Thứ Hai luôn là ngày bận rộn."
+    },
+    {
+     "w": "deadline",
+     "p": "n",
+     "ipa": "ˈdedlaɪn",
+     "vi": "hạn chót",
+     "fam": "—",
+     "col": [
+      "meet a deadline",
+      "miss a deadline",
+      "a tight deadline"
+     ],
+     "ex": "The deadline for this report is Friday.",
+     "exv": "Hạn chót của báo cáo này là thứ Sáu."
+    },
+    {
+     "w": "task",
+     "p": "n",
+     "ipa": "tɑːsk",
+     "vi": "nhiệm vụ, đầu việc",
+     "fam": "—",
+     "col": [
+      "daily tasks",
+      "complete a task",
+      "an easy task"
+     ],
+     "ex": "I write my tasks on a list every morning.",
+     "exv": "Sáng nào tôi cũng ghi đầu việc vào danh sách."
+    },
+    {
+     "w": "usually",
+     "p": "adv",
+     "ipa": "ˈjuːʒuəli",
+     "vi": "thường thường",
+     "fam": "usual (adj) · unusual (adj)",
+     "col": [
+      "as usual",
+      "I usually…"
+     ],
+     "ex": "I usually answer tickets in the morning.",
+     "exv": "Tôi thường trả lời ticket vào buổi sáng."
+    },
+    {
+     "w": "shift",
+     "p": "n",
+     "ipa": "ʃɪft",
+     "vi": "ca làm việc",
+     "fam": "—",
+     "col": [
+      "the night shift",
+      "work shifts",
+      "a day shift"
+     ],
+     "ex": "This week I work the night shift.",
+     "exv": "Tuần này tôi làm ca đêm."
+    },
+    {
+     "w": "overtime",
+     "p": "n",
+     "ipa": "ˈəʊvətaɪm",
+     "vi": "làm thêm giờ",
+     "fam": "—",
+     "col": [
+      "work overtime",
+      "overtime pay"
+     ],
+     "ex": "We sometimes work overtime at the end of the month.",
+     "exv": "Thỉnh thoảng cuối tháng chúng tôi làm thêm giờ."
+    },
+    {
+     "w": "routine",
+     "p": "n",
+     "ipa": "ruːˈtiːn",
+     "vi": "thói quen, lịch hằng ngày",
+     "fam": "routinely (adv)",
+     "col": [
+      "a daily routine",
+      "a morning routine"
+     ],
+     "ex": "My morning routine is very simple.",
+     "exv": "Lịch buổi sáng của tôi rất đơn giản."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "What time do you usually start work?",
+     "Bạn thường bắt đầu làm lúc mấy giờ?"
+    ],
+    [
+     "B",
+     "I arrive at the office at 7:45 and check my emails first.",
+     "Tôi đến văn phòng lúc 7:45 và kiểm tra email trước."
+    ],
+    [
+     "A",
+     "Are you busy today?",
+     "Hôm nay bạn có bận không?"
+    ],
+    [
+     "B",
+     "Yes, I have two meetings and a deadline at 4 p.m.",
+     "Có, tôi có hai cuộc họp và một hạn chót lúc 4 giờ chiều."
+    ],
+    [
+     "A",
+     "Let's take a break and have lunch together.",
+     "Mình nghỉ giải lao rồi ăn trưa cùng nhau nhé."
+    ]
+   ],
+   "task": "Viết 6 câu mô tả một ngày làm việc của bạn, dùng first, then, after that và usually/always/sometimes."
+  },
+  "4": {
+   "gnote": "Câu mệnh lệnh để hướng dẫn: V nguyên mẫu ở đầu câu (Turn on…, Log in…). Phủ định: Don't + V. Lịch sự hơn: Please + V / Can you + V?",
+   "items": [
+    {
+     "w": "use",
+     "p": "v",
+     "ipa": "juːz",
+     "vi": "sử dụng",
+     "fam": "use (n) · user (n) · useful (adj) · usage (n)",
+     "f": [
+      "uses",
+      "using",
+      "used",
+      "used"
+     ],
+     "o": "a laptop",
+     "ov": "máy tính xách tay",
+     "col": [
+      "use a computer",
+      "easy to use",
+      "use the printer"
+     ],
+     "ex": "Everyone in my team uses a laptop.",
+     "exv": "Mọi người trong nhóm tôi đều dùng laptop."
+    },
+    {
+     "w": "turn on",
+     "p": "v",
+     "ipa": "tɜːn ɒn",
+     "vi": "bật",
+     "fam": "turn off (v: tắt)",
+     "f": [
+      "turns on",
+      "turning on",
+      "turned on",
+      "turned on"
+     ],
+     "o": "the computer",
+     "ov": "máy tính",
+     "col": [
+      "turn on / turn off",
+      "turn it on"
+     ],
+     "ex": "Turn on the computer and wait a minute.",
+     "exv": "Bật máy tính lên và đợi một phút."
+    },
+    {
+     "w": "log in",
+     "p": "v",
+     "ipa": "lɒɡ ɪn",
+     "vi": "đăng nhập",
+     "fam": "login (n) · log out (v)",
+     "f": [
+      "logs in",
+      "logging in",
+      "logged in",
+      "logged in"
+     ],
+     "o": "to the system",
+     "ov": "vào hệ thống",
+     "np": 1,
+     "col": [
+      "log in to an account",
+      "login details",
+      "log out"
+     ],
+     "ex": "Log in with your company email.",
+     "exv": "Đăng nhập bằng email công ty."
+    },
+    {
+     "w": "save",
+     "p": "v",
+     "ipa": "seɪv",
+     "vi": "lưu",
+     "fam": "save (n) · saving (n)",
+     "f": [
+      "saves",
+      "saving",
+      "saved",
+      "saved"
+     ],
+     "o": "the file",
+     "ov": "tệp",
+     "col": [
+      "save a file",
+      "save changes",
+      "save as PDF"
+     ],
+     "ex": "Save the file before you close it.",
+     "exv": "Lưu tệp trước khi đóng."
+    },
+    {
+     "w": "open",
+     "p": "v",
+     "ipa": "ˈəʊpən",
+     "vi": "mở",
+     "fam": "open (adj) · opening (n)",
+     "f": [
+      "opens",
+      "opening",
+      "opened",
+      "opened"
+     ],
+     "o": "the attachment",
+     "ov": "tệp đính kèm",
+     "col": [
+      "open a file",
+      "open an app",
+      "open a ticket"
+     ],
+     "ex": "Don't open attachments from strangers.",
+     "exv": "Đừng mở tệp đính kèm từ người lạ."
+    },
+    {
+     "w": "install",
+     "p": "v",
+     "ipa": "ɪnˈstɔːl",
+     "vi": "cài đặt",
+     "fam": "installation (n) · installer (n)",
+     "f": [
+      "installs",
+      "installing",
+      "installed",
+      "installed"
+     ],
+     "o": "the software",
+     "ov": "phần mềm",
+     "col": [
+      "install an app",
+      "install an update",
+      "install a printer"
+     ],
+     "ex": "I install new software for users.",
+     "exv": "Tôi cài phần mềm mới cho người dùng."
+    },
+    {
+     "w": "charge",
+     "p": "v",
+     "ipa": "tʃɑːdʒ",
+     "vi": "sạc",
+     "fam": "charger (n) · charge (n)",
+     "f": [
+      "charges",
+      "charging",
+      "charged",
+      "charged"
+     ],
+     "o": "my phone",
+     "ov": "điện thoại",
+     "col": [
+      "charge a battery",
+      "fully charged"
+     ],
+     "ex": "I charge my laptop at my desk.",
+     "exv": "Tôi sạc laptop ở bàn làm việc."
+    },
+    {
+     "w": "laptop",
+     "p": "n",
+     "ipa": "ˈlæptɒp",
+     "vi": "máy tính xách tay",
+     "fam": "desktop (n)",
+     "col": [
+      "a work laptop",
+      "a new laptop"
+     ],
+     "ex": "My laptop is five years old.",
+     "exv": "Laptop của tôi đã năm năm tuổi."
+    },
+    {
+     "w": "screen",
+     "p": "n",
+     "ipa": "skriːn",
+     "vi": "màn hình",
+     "fam": "screenshot (n)",
+     "col": [
+      "share your screen",
+      "a blue screen",
+      "take a screenshot"
+     ],
+     "ex": "Please share your screen with me.",
+     "exv": "Vui lòng chia sẻ màn hình cho tôi."
+    },
+    {
+     "w": "keyboard",
+     "p": "n",
+     "ipa": "ˈkiːbɔːd",
+     "vi": "bàn phím",
+     "fam": "key (n)",
+     "col": [
+      "a wireless keyboard",
+      "keyboard shortcut"
+     ],
+     "ex": "The keyboard doesn't work.",
+     "exv": "Bàn phím không hoạt động."
+    },
+    {
+     "w": "mouse",
+     "p": "n",
+     "ipa": "maʊs",
+     "vi": "chuột (máy tính)",
+     "fam": "plural: mice",
+     "col": [
+      "a wireless mouse",
+      "click the mouse"
+     ],
+     "ex": "Can I have a new mouse, please?",
+     "exv": "Cho tôi xin một con chuột mới được không?"
+    },
+    {
+     "w": "printer",
+     "p": "n",
+     "ipa": "ˈprɪntə",
+     "vi": "máy in",
+     "fam": "print (v) · printout (n)",
+     "col": [
+      "connect to a printer",
+      "the printer is out of paper"
+     ],
+     "ex": "The printer on the second floor is free.",
+     "exv": "Máy in ở tầng hai đang rảnh."
+    },
+    {
+     "w": "password",
+     "p": "n",
+     "ipa": "ˈpɑːswɜːd",
+     "vi": "mật khẩu",
+     "fam": "—",
+     "col": [
+      "change your password",
+      "forget a password",
+      "a strong password"
+     ],
+     "ex": "Never share your password with anyone.",
+     "exv": "Đừng bao giờ chia sẻ mật khẩu với ai."
+    },
+    {
+     "w": "software",
+     "p": "n",
+     "ipa": "ˈsɒftweə",
+     "vi": "phần mềm (không đếm được)",
+     "fam": "hardware (n)",
+     "col": [
+      "install software",
+      "a software update"
+     ],
+     "ex": "This software is free for staff.",
+     "exv": "Phần mềm này miễn phí cho nhân viên."
+    },
+    {
+     "w": "slow",
+     "p": "adj",
+     "ipa": "sləʊ",
+     "vi": "chậm",
+     "fam": "slowly (adv) · slow down (v)",
+     "col": [
+      "a slow computer",
+      "the network is slow"
+     ],
+     "ex": "My computer is very slow today.",
+     "exv": "Hôm nay máy tính của tôi rất chậm."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Hi, my laptop is very slow today.",
+     "Chào anh, hôm nay laptop của em rất chậm."
+    ],
+    [
+     "B",
+     "Did you turn it off last night?",
+     "Tối qua em có tắt máy không?"
+    ],
+    [
+     "A",
+     "No, I didn't.",
+     "Không ạ."
+    ],
+    [
+     "B",
+     "OK. Save your files and restart it, please.",
+     "Được. Em lưu tệp lại rồi khởi động lại máy nhé."
+    ],
+    [
+     "A",
+     "Thanks. Can I use the printer on the second floor?",
+     "Cảm ơn anh. Em dùng máy in tầng hai được không?"
+    ],
+    [
+     "B",
+     "Sure. Log in with your normal password.",
+     "Được. Em đăng nhập bằng mật khẩu thường nhé."
+    ]
+   ],
+   "task": "Viết 5 câu hướng dẫn một đồng nghiệp mới dùng máy tính công ty (câu mệnh lệnh: Turn on…, Log in…, Save…, Don't…)."
+  },
+  "5": {
+   "gnote": "Danh từ không đếm được: furniture, housework, rubbish — không thêm s, không dùng a/an: some furniture, a lot of housework.",
+   "items": [
+    {
+     "w": "clean",
+     "p": "v",
+     "ipa": "kliːn",
+     "vi": "dọn dẹp, lau chùi",
+     "vv": "dọn",
+     "fam": "clean (adj) · cleaner (n) · cleaning (n)",
+     "f": [
+      "cleans",
+      "cleaning",
+      "cleaned",
+      "cleaned"
+     ],
+     "o": "the kitchen",
+     "ov": "nhà bếp",
+     "col": [
+      "clean the house",
+      "clean up",
+      "keep sth clean"
+     ],
+     "ex": "I clean the kitchen after dinner.",
+     "exv": "Tôi dọn bếp sau bữa tối."
+    },
+    {
+     "w": "rent",
+     "p": "v",
+     "ipa": "rent",
+     "vi": "thuê",
+     "fam": "rent (n) · rental (adj)",
+     "f": [
+      "rents",
+      "renting",
+      "rented",
+      "rented"
+     ],
+     "o": "a small flat",
+     "ov": "một căn hộ nhỏ",
+     "col": [
+      "rent a flat",
+      "pay the rent",
+      "for rent"
+     ],
+     "ex": "We rent a small flat near my office.",
+     "exv": "Chúng tôi thuê một căn hộ nhỏ gần công ty."
+    },
+    {
+     "w": "tidy",
+     "p": "v",
+     "ipa": "ˈtaɪdi",
+     "vi": "dọn gọn gàng",
+     "vv": "dọn gọn",
+     "fam": "tidy (adj) · untidy (adj)",
+     "f": [
+      "tidies",
+      "tidying",
+      "tidied",
+      "tidied"
+     ],
+     "o": "my room",
+     "ov": "phòng",
+     "col": [
+      "tidy your room",
+      "tidy up",
+      "keep your desk tidy"
+     ],
+     "ex": "Please tidy your desk before you leave.",
+     "exv": "Vui lòng dọn gọn bàn trước khi về."
+    },
+    {
+     "w": "repair",
+     "p": "v",
+     "ipa": "rɪˈpeə",
+     "vi": "sửa chữa",
+     "fam": "repair (n)",
+     "f": [
+      "repairs",
+      "repairing",
+      "repaired",
+      "repaired"
+     ],
+     "o": "the washing machine",
+     "ov": "máy giặt",
+     "col": [
+      "repair a machine",
+      "get sth repaired",
+      "repair work"
+     ],
+     "ex": "A technician repairs our air conditioner every year.",
+     "exv": "Năm nào thợ cũng sửa điều hoà cho nhà tôi."
+    },
+    {
+     "w": "water",
+     "p": "v",
+     "ipa": "ˈwɔːtə",
+     "vi": "tưới nước",
+     "vv": "tưới",
+     "fam": "water (n)",
+     "f": [
+      "waters",
+      "watering",
+      "watered",
+      "watered"
+     ],
+     "o": "the plants",
+     "ov": "cây",
+     "col": [
+      "water the plants",
+      "water the garden"
+     ],
+     "ex": "I water the plants on the balcony every morning.",
+     "exv": "Sáng nào tôi cũng tưới cây ngoài ban công."
+    },
+    {
+     "w": "take out",
+     "p": "v",
+     "ipa": "teɪk aʊt",
+     "vi": "mang ra ngoài, đổ (rác)",
+     "vv": "đổ",
+     "fam": "—",
+     "f": [
+      "takes out",
+      "taking out",
+      "took out",
+      "taken out"
+     ],
+     "o": "the rubbish",
+     "ov": "rác",
+     "col": [
+      "take out the rubbish",
+      "take out the bins"
+     ],
+     "ex": "My son takes out the rubbish every evening.",
+     "exv": "Tối nào con trai tôi cũng đi đổ rác."
+    },
+    {
+     "w": "do the washing",
+     "p": "v",
+     "ipa": "duː ðə ˈwɒʃɪŋ",
+     "vi": "giặt quần áo",
+     "vv": "giặt đồ",
+     "fam": "washing machine (n)",
+     "f": [
+      "does the washing",
+      "doing the washing",
+      "did the washing",
+      "done the washing"
+     ],
+     "o": "",
+     "ov": "",
+     "np": 1,
+     "col": [
+      "do the washing",
+      "do the washing-up (rửa bát)"
+     ],
+     "ex": "I do the washing on Saturday morning.",
+     "exv": "Tôi giặt đồ vào sáng thứ Bảy."
+    },
+    {
+     "w": "flat / apartment",
+     "p": "n",
+     "ipa": "flæt / əˈpɑːtmənt",
+     "vi": "căn hộ",
+     "fam": "flatmate (n)",
+     "col": [
+      "a one-bedroom flat",
+      "rent a flat"
+     ],
+     "ex": "My flat is on the fifth floor.",
+     "exv": "Căn hộ của tôi ở tầng năm."
+    },
+    {
+     "w": "neighbour",
+     "p": "n",
+     "ipa": "ˈneɪbə",
+     "vi": "hàng xóm",
+     "fam": "neighbourhood (n)",
+     "col": [
+      "next-door neighbour",
+      "a friendly neighbour"
+     ],
+     "ex": "Our neighbours are very friendly.",
+     "exv": "Hàng xóm nhà tôi rất thân thiện."
+    },
+    {
+     "w": "furniture",
+     "p": "n",
+     "ipa": "ˈfɜːnɪtʃə",
+     "vi": "đồ nội thất (không đếm được)",
+     "fam": "furnished (adj)",
+     "col": [
+      "a piece of furniture",
+      "new furniture"
+     ],
+     "ex": "We bought some new furniture for the living room.",
+     "exv": "Chúng tôi mua ít đồ nội thất mới cho phòng khách."
+    },
+    {
+     "w": "housework",
+     "p": "n",
+     "ipa": "ˈhaʊswɜːk",
+     "vi": "việc nhà (không đếm được)",
+     "fam": "household (n)",
+     "col": [
+      "do housework",
+      "share the housework"
+     ],
+     "ex": "We share the housework at the weekend.",
+     "exv": "Cuối tuần chúng tôi chia nhau làm việc nhà."
+    },
+    {
+     "w": "sofa",
+     "p": "n",
+     "ipa": "ˈsəʊfə",
+     "vi": "ghế sofa",
+     "fam": "—",
+     "col": [
+      "sit on the sofa",
+      "a comfortable sofa"
+     ],
+     "ex": "I relax on the sofa after work.",
+     "exv": "Tôi nghỉ ngơi trên ghế sofa sau giờ làm."
+    },
+    {
+     "w": "bedroom",
+     "p": "n",
+     "ipa": "ˈbedruːm",
+     "vi": "phòng ngủ",
+     "fam": "—",
+     "col": [
+      "a two-bedroom flat",
+      "the main bedroom"
+     ],
+     "ex": "Our flat has two bedrooms.",
+     "exv": "Căn hộ của chúng tôi có hai phòng ngủ."
+    },
+    {
+     "w": "comfortable",
+     "p": "adj",
+     "ipa": "ˈkʌmftəbl",
+     "vi": "thoải mái, dễ chịu",
+     "fam": "comfort (n) · comfortably (adv) · uncomfortable (adj)",
+     "col": [
+      "a comfortable chair",
+      "feel comfortable"
+     ],
+     "ex": "The flat is small but comfortable.",
+     "exv": "Căn hộ nhỏ nhưng thoải mái."
+    },
+    {
+     "w": "noisy",
+     "p": "adj",
+     "ipa": "ˈnɔɪzi",
+     "vi": "ồn ào",
+     "fam": "noise (n) · noisily (adv) · quiet (adj, trái nghĩa)",
+     "col": [
+      "a noisy street",
+      "noisy neighbours"
+     ],
+     "ex": "The street outside is very noisy at night.",
+     "exv": "Con phố bên ngoài rất ồn vào ban đêm."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Where do you live?",
+     "Bạn sống ở đâu?"
+    ],
+    [
+     "B",
+     "I rent a small flat near my office.",
+     "Tôi thuê một căn hộ nhỏ gần công ty."
+    ],
+    [
+     "A",
+     "Is it comfortable?",
+     "Có thoải mái không?"
+    ],
+    [
+     "B",
+     "Yes, but my neighbours are a bit noisy.",
+     "Có, nhưng hàng xóm hơi ồn."
+    ],
+    [
+     "A",
+     "Who does the housework?",
+     "Ai làm việc nhà?"
+    ],
+    [
+     "B",
+     "I clean the kitchen and my wife does the washing.",
+     "Tôi lau bếp còn vợ tôi giặt đồ."
+    ]
+   ],
+   "task": "Viết 5 câu mô tả nhà bạn (flat/house, bao nhiêu phòng, hàng xóm) và việc nhà bạn làm cuối tuần."
+  },
+  "6": {
+   "gnote": "Dùng Can / Could để hỏi và nhờ: Can I help you? Could you tell me your username? Could lịch sự hơn Can. Câu hỏi Wh- ở thì hiện tại đơn: What do you need? Where is the error?",
+   "items": [
+    {
+     "w": "help",
+     "p": "v",
+     "ipa": "help",
+     "vi": "giúp đỡ, hỗ trợ",
+     "fam": "help (n) · helpful (adj) · helpless (adj)",
+     "f": [
+      "helps",
+      "helping",
+      "helped",
+      "helped"
+     ],
+     "o": "a new user",
+     "ov": "một người dùng mới",
+     "col": [
+      "help sb with sth",
+      "help sb (to) do sth",
+      "Can I help you?"
+     ],
+     "ex": "Can you help me with my email account?",
+     "exv": "Bạn giúp tôi với tài khoản email được không?"
+    },
+    {
+     "w": "answer",
+     "p": "v",
+     "ipa": "ˈɑːnsə",
+     "vi": "trả lời",
+     "fam": "answer (n)",
+     "f": [
+      "answers",
+      "answering",
+      "answered",
+      "answered"
+     ],
+     "o": "the user's question",
+     "ov": "câu hỏi của người dùng",
+     "col": [
+      "answer a question",
+      "answer the phone",
+      "answer an email"
+     ],
+     "ex": "I answer about twenty questions a day.",
+     "exv": "Mỗi ngày tôi trả lời khoảng hai mươi câu hỏi."
+    },
+    {
+     "w": "show",
+     "p": "v",
+     "ipa": "ʃəʊ",
+     "vi": "chỉ cho, cho xem",
+     "vv": "chỉ cho",
+     "fam": "show (n)",
+     "f": [
+      "shows",
+      "showing",
+      "showed",
+      "shown"
+     ],
+     "o": "users the new system",
+     "ov": "người dùng hệ thống mới",
+     "np": 1,
+     "col": [
+      "show sb how to do sth",
+      "show sb the way",
+      "show me"
+     ],
+     "ex": "Can you show me how to share this file?",
+     "exv": "Bạn chỉ tôi cách chia sẻ tệp này được không?"
+    },
+    {
+     "w": "tell",
+     "p": "v",
+     "ipa": "tel",
+     "vi": "nói, kể, cho biết",
+     "vv": "báo cho",
+     "fam": "—",
+     "f": [
+      "tells",
+      "telling",
+      "told",
+      "told"
+     ],
+     "o": "my manager about the problem",
+     "ov": "quản lý về sự cố",
+     "np": 1,
+     "col": [
+      "tell sb about sth",
+      "tell sb the truth",
+      "tell sb to do sth"
+     ],
+     "ex": "Please tell me your username.",
+     "exv": "Vui lòng cho tôi biết tên đăng nhập của bạn."
+    },
+    {
+     "w": "try",
+     "p": "v",
+     "ipa": "traɪ",
+     "vi": "thử, cố gắng",
+     "vv": "thử",
+     "fam": "try (n)",
+     "f": [
+      "tries",
+      "trying",
+      "tried",
+      "tried"
+     ],
+     "o": "a new solution",
+     "ov": "một cách xử lý mới",
+     "col": [
+      "try again",
+      "try your best",
+      "try to do sth"
+     ],
+     "ex": "Try again, and tell me what you see.",
+     "exv": "Bạn thử lại rồi cho tôi biết bạn thấy gì."
+    },
+    {
+     "w": "wait",
+     "p": "v",
+     "ipa": "weɪt",
+     "vi": "chờ, đợi",
+     "vv": "chờ",
+     "fam": "waiting (n) · waiting room (n)",
+     "f": [
+      "waits",
+      "waiting",
+      "waited",
+      "waited"
+     ],
+     "o": "for the technician",
+     "ov": "kỹ thuật viên",
+     "np": 1,
+     "col": [
+      "wait for sb",
+      "wait a minute",
+      "Sorry to keep you waiting."
+     ],
+     "ex": "Please wait a minute. I am checking it now.",
+     "exv": "Vui lòng đợi một phút, tôi đang xem ngay."
+    },
+    {
+     "w": "write down",
+     "p": "v",
+     "ipa": "raɪt daʊn",
+     "vi": "ghi lại, chép lại",
+     "vv": "ghi lại",
+     "fam": "writing (n) · written (adj)",
+     "f": [
+      "writes down",
+      "writing down",
+      "wrote down",
+      "written down"
+     ],
+     "o": "the error message",
+     "ov": "thông báo lỗi",
+     "col": [
+      "write down a number",
+      "write it down",
+      "write down the details"
+     ],
+     "ex": "Please write down the error message for me.",
+     "exv": "Bạn ghi lại thông báo lỗi giúp tôi nhé."
+    },
+    {
+     "w": "user",
+     "p": "n",
+     "ipa": "ˈjuːzə",
+     "vi": "người dùng",
+     "fam": "use (v) · useful (adj)",
+     "col": [
+      "a new user",
+      "user account",
+      "user name"
+     ],
+     "ex": "Every user has a company email.",
+     "exv": "Mỗi người dùng đều có email công ty."
+    },
+    {
+     "w": "question",
+     "p": "n",
+     "ipa": "ˈkwestʃən",
+     "vi": "câu hỏi",
+     "fam": "question (v)",
+     "col": [
+      "ask a question",
+      "a quick question",
+      "a good question"
+     ],
+     "ex": "I have a quick question about the VPN.",
+     "exv": "Tôi có một câu hỏi nhanh về VPN."
+    },
+    {
+     "w": "Could you …?",
+     "p": "phr",
+     "ipa": "kʊd juː",
+     "vi": "Bạn có thể … được không? (lịch sự)",
+     "fam": "—",
+     "col": [
+      "Could you help me?",
+      "Could you possibly …?"
+     ],
+     "ex": "Could you send me a screenshot, please?",
+     "exv": "Bạn gửi tôi ảnh chụp màn hình được không?"
+    },
+    {
+     "w": "I'm afraid …",
+     "p": "phr",
+     "ipa": "aɪm əˈfreɪd",
+     "vi": "Tôi e là… (từ chối/báo tin xấu lịch sự)",
+     "fam": "afraid (adj)",
+     "col": [
+      "I'm afraid I can't.",
+      "I'm afraid not."
+     ],
+     "ex": "I'm afraid I can't fix it today.",
+     "exv": "Tôi e là hôm nay tôi không sửa được."
+    },
+    {
+     "w": "go ahead",
+     "p": "phr",
+     "ipa": "ɡəʊ əˈhed",
+     "vi": "cứ tự nhiên, cứ làm đi",
+     "fam": "—",
+     "col": [
+      "Go ahead.",
+      "go ahead with sth"
+     ],
+     "ex": "\"Can I ask something?\" \"Sure, go ahead.\"",
+     "exv": "\"Tôi hỏi chút được không?\" \"Được, bạn cứ hỏi.\""
+    },
+    {
+     "w": "actually",
+     "p": "adv",
+     "ipa": "ˈæktʃuəli",
+     "vi": "thật ra",
+     "fam": "actual (adj)",
+     "col": [
+      "Actually, …",
+      "what actually happened"
+     ],
+     "ex": "Actually, the problem is your password, not the PC.",
+     "exv": "Thật ra vấn đề là mật khẩu của bạn, không phải máy tính."
+    },
+    {
+     "w": "sure",
+     "p": "adv",
+     "ipa": "ʃɔː",
+     "vi": "chắc chắn rồi, được thôi",
+     "fam": "surely (adv)",
+     "col": [
+      "Sure!",
+      "for sure",
+      "be sure about sth"
+     ],
+     "ex": "\"Could you help me?\" \"Sure, what's the problem?\"",
+     "exv": "\"Bạn giúp tôi được không?\" \"Được thôi, có chuyện gì vậy?\""
+    },
+    {
+     "w": "It doesn't matter",
+     "p": "phr",
+     "ipa": "ɪt ˈdʌznt ˈmætə",
+     "vi": "Không sao đâu",
+     "fam": "matter (n/v)",
+     "col": [
+      "It doesn't matter.",
+      "What does it matter?"
+     ],
+     "ex": "It doesn't matter. We can try again later.",
+     "exv": "Không sao đâu, lát nữa mình thử lại."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Hi, IT support. Can I help you?",
+     "Chào bạn, bộ phận IT. Tôi có thể giúp gì?"
+    ],
+    [
+     "B",
+     "Yes, please. I have a quick question about my email.",
+     "Vâng. Tôi có câu hỏi nhanh về email."
+    ],
+    [
+     "A",
+     "Sure. Could you tell me your username?",
+     "Được. Bạn cho tôi biết tên đăng nhập nhé?"
+    ],
+    [
+     "B",
+     "It's lan.tran. Actually, I can't open my inbox.",
+     "Là lan.tran. Thật ra tôi không mở được hộp thư."
+    ],
+    [
+     "A",
+     "OK. Please try again and write down the error message.",
+     "Được. Bạn thử lại và ghi lại thông báo lỗi nhé."
+    ],
+    [
+     "B",
+     "Just a minute… Can you show me where to look?",
+     "Đợi chút… Bạn chỉ tôi xem ở đâu được không?"
+    ]
+   ],
+   "task": "Viết 5–6 câu mô tả cách bạn giúp một người dùng: họ hỏi gì, bạn trả lời thế nào. Dùng Can/Could you…?, help sb with, try again, write down và ít nhất 1 câu \"I'm afraid…\"."
+  },
+  "7": {
+   "gnote": "Danh từ đếm được và không đếm được với đồ ăn: an apple / some apples, some rice, some water. Hỏi: Would you like some…? Gọi món lịch sự: I'd like…, Can I have…?",
+   "items": [
+    {
+     "w": "order",
+     "p": "v",
+     "ipa": "ˈɔːdə",
+     "vi": "gọi (món), đặt (hàng)",
+     "vv": "đặt",
+     "fam": "order (n) · orderly (adj)",
+     "f": [
+      "orders",
+      "ordering",
+      "ordered",
+      "ordered"
+     ],
+     "o": "lunch for the team",
+     "ov": "cơm trưa cho cả nhóm",
+     "col": [
+      "order food online",
+      "place an order",
+      "order a coffee"
+     ],
+     "ex": "We often order lunch online on Fridays.",
+     "exv": "Thứ Sáu chúng tôi hay đặt cơm trưa qua mạng."
+    },
+    {
+     "w": "eat",
+     "p": "v",
+     "ipa": "iːt",
+     "vi": "ăn",
+     "fam": "eating (n) · edible (adj)",
+     "f": [
+      "eats",
+      "eating",
+      "ate",
+      "eaten"
+     ],
+     "o": "rice and vegetables",
+     "ov": "cơm và rau",
+     "col": [
+      "eat breakfast",
+      "eat out",
+      "something to eat"
+     ],
+     "ex": "I eat rice and fish for lunch.",
+     "exv": "Bữa trưa tôi ăn cơm với cá."
+    },
+    {
+     "w": "drink",
+     "p": "v",
+     "ipa": "drɪŋk",
+     "vi": "uống",
+     "fam": "drink (n) · drinkable (adj)",
+     "f": [
+      "drinks",
+      "drinking",
+      "drank",
+      "drunk"
+     ],
+     "o": "green tea",
+     "ov": "trà xanh",
+     "col": [
+      "drink coffee",
+      "drink water",
+      "have a drink"
+     ],
+     "ex": "I drink a lot of water when it's hot.",
+     "exv": "Trời nóng tôi uống nhiều nước."
+    },
+    {
+     "w": "bring",
+     "p": "v",
+     "ipa": "brɪŋ",
+     "vi": "mang theo, đem đến",
+     "vv": "mang",
+     "fam": "—",
+     "f": [
+      "brings",
+      "bringing",
+      "brought",
+      "brought"
+     ],
+     "o": "lunch from home",
+     "ov": "cơm từ nhà",
+     "np": 1,
+     "col": [
+      "bring your own lunch",
+      "bring sth to sb",
+      "bring a friend"
+     ],
+     "ex": "My wife sometimes brings me lunch at the office.",
+     "exv": "Thỉnh thoảng vợ tôi mang cơm trưa đến văn phòng cho tôi."
+    },
+    {
+     "w": "skip",
+     "p": "v",
+     "ipa": "skɪp",
+     "vi": "bỏ (bữa), bỏ qua",
+     "vv": "bỏ",
+     "fam": "—",
+     "f": [
+      "skips",
+      "skipping",
+      "skipped",
+      "skipped"
+     ],
+     "o": "breakfast",
+     "ov": "bữa sáng",
+     "col": [
+      "skip breakfast",
+      "skip a meal",
+      "skip a step"
+     ],
+     "ex": "Don't skip breakfast before a long shift.",
+     "exv": "Đừng bỏ bữa sáng trước một ca dài."
+    },
+    {
+     "w": "eat out",
+     "p": "v",
+     "ipa": "iːt aʊt",
+     "vi": "ăn ngoài, đi ăn tiệm",
+     "vv": "ăn ngoài",
+     "fam": "—",
+     "f": [
+      "eats out",
+      "eating out",
+      "ate out",
+      "eaten out"
+     ],
+     "o": "with my colleagues",
+     "ov": "với đồng nghiệp",
+     "np": 1,
+     "col": [
+      "eat out at a restaurant",
+      "go out to eat"
+     ],
+     "ex": "We eat out together on the last Friday of the month.",
+     "exv": "Thứ Sáu cuối tháng chúng tôi đi ăn ngoài cùng nhau."
+    },
+    {
+     "w": "menu",
+     "p": "n",
+     "ipa": "ˈmenjuː",
+     "vi": "thực đơn",
+     "fam": "—",
+     "col": [
+      "look at the menu",
+      "on the menu",
+      "a lunch menu"
+     ],
+     "ex": "Can I see the menu, please?",
+     "exv": "Cho tôi xem thực đơn nhé?"
+    },
+    {
+     "w": "canteen",
+     "p": "n",
+     "ipa": "kænˈtiːn",
+     "vi": "căng tin",
+     "fam": "—",
+     "col": [
+      "the staff canteen",
+      "eat in the canteen"
+     ],
+     "ex": "The canteen opens at 11:30.",
+     "exv": "Căng tin mở cửa lúc 11 giờ 30."
+    },
+    {
+     "w": "vegetables",
+     "p": "n",
+     "ipa": "ˈvedʒtəblz",
+     "vi": "rau củ",
+     "fam": "vegetable (n) · vegetarian (n)",
+     "col": [
+      "fresh vegetables",
+      "eat more vegetables",
+      "green vegetables"
+     ],
+     "ex": "I try to eat more vegetables at lunch.",
+     "exv": "Tôi cố ăn nhiều rau hơn vào bữa trưa."
+    },
+    {
+     "w": "vegetarian",
+     "p": "n",
+     "ipa": "ˌvedʒəˈteəriən",
+     "vi": "người ăn chay; món chay",
+     "fam": "vegetarian (adj)",
+     "col": [
+      "be a vegetarian",
+      "a vegetarian dish"
+     ],
+     "ex": "My manager is a vegetarian, so she doesn't eat meat.",
+     "exv": "Quản lý của tôi ăn chay nên không ăn thịt."
+    },
+    {
+     "w": "hungry",
+     "p": "adj",
+     "ipa": "ˈhʌŋɡri",
+     "vi": "đói",
+     "fam": "hunger (n) · hungrily (adv)",
+     "col": [
+      "feel hungry",
+      "be hungry",
+      "very hungry"
+     ],
+     "ex": "I'm hungry. Let's have lunch now.",
+     "exv": "Tôi đói rồi, đi ăn trưa thôi."
+    },
+    {
+     "w": "delicious",
+     "p": "adj",
+     "ipa": "dɪˈlɪʃəs",
+     "vi": "ngon",
+     "fam": "deliciously (adv)",
+     "col": [
+      "delicious food",
+      "smell delicious"
+     ],
+     "ex": "The pho at this place is delicious.",
+     "exv": "Phở ở quán này ngon lắm."
+    },
+    {
+     "w": "spicy",
+     "p": "adj",
+     "ipa": "ˈspaɪsi",
+     "vi": "cay",
+     "fam": "spice (n)",
+     "col": [
+      "spicy food",
+      "too spicy",
+      "a bit spicy"
+     ],
+     "ex": "This soup is a bit spicy for me.",
+     "exv": "Món canh này hơi cay với tôi."
+    },
+    {
+     "w": "Help yourself",
+     "p": "phr",
+     "ipa": "help jɔːˈself",
+     "vi": "Cứ tự nhiên (lấy đồ ăn/uống)",
+     "fam": "—",
+     "col": [
+      "Help yourself to some cake.",
+      "Please help yourselves."
+     ],
+     "ex": "There is fruit on the table. Help yourself!",
+     "exv": "Có trái cây trên bàn đấy, cứ tự nhiên nhé!"
+    },
+    {
+     "w": "How about …?",
+     "p": "phr",
+     "ipa": "haʊ əˈbaʊt",
+     "vi": "Thế còn… thì sao? (gợi ý)",
+     "fam": "—",
+     "col": [
+      "How about you?",
+      "How about + V-ing?"
+     ],
+     "ex": "How about pizza for lunch today?",
+     "exv": "Trưa nay ăn pizza nhé?"
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "I'm hungry. Are you eating in the canteen today?",
+     "Tôi đói rồi. Hôm nay bạn ăn ở căng tin à?"
+    ],
+    [
+     "B",
+     "No, the menu isn't good today. How about we order something?",
+     "Không, thực đơn hôm nay không ngon. Hay mình đặt đồ ăn đi?"
+    ],
+    [
+     "A",
+     "Good idea. I'd like some rice with chicken and vegetables.",
+     "Ý hay đấy. Tôi muốn cơm gà với rau."
+    ],
+    [
+     "B",
+     "I want the noodle soup, but not too spicy.",
+     "Tôi muốn món mì nước, nhưng đừng cay quá."
+    ],
+    [
+     "A",
+     "OK, I'll order lunch for both of us now.",
+     "Được, tôi đặt cơm cho cả hai ngay đây."
+    ],
+    [
+     "B",
+     "Thanks! I skipped breakfast this morning.",
+     "Cảm ơn nhé! Sáng nay tôi bỏ bữa sáng."
+    ]
+   ],
+   "task": "Viết 5–6 câu về bữa trưa của bạn: bạn thường ăn ở đâu (canteen / eat out / bring lunch from home), ăn uống gì, có hay order đồ ăn không. Dùng some / a lot of với danh từ không đếm được và một câu gợi ý How about…?"
+  },
+  "8": {
+   "gnote": "Hiện tại tiếp diễn (am/is/are + V-ing) cho việc đang xảy ra lúc nói: She is talking on the phone. I'm calling about my laptop. Trên điện thoại dùng \"This is…\" để giới thiệu mình, không dùng \"I am…\".",
+   "items": [
+    {
+     "w": "call",
+     "p": "v",
+     "ipa": "kɔːl",
+     "vi": "gọi điện",
+     "vv": "gọi",
+     "fam": "call (n) · caller (n)",
+     "f": [
+      "calls",
+      "calling",
+      "called",
+      "called"
+     ],
+     "o": "the help desk",
+     "ov": "bộ phận hỗ trợ",
+     "col": [
+      "call sb on their mobile",
+      "make a phone call",
+      "a missed call"
+     ],
+     "ex": "I'm calling about my laptop. It won't start.",
+     "exv": "Tôi gọi về chiếc laptop của tôi, nó không khởi động được."
+    },
+    {
+     "w": "call back",
+     "p": "v",
+     "ipa": "kɔːl bæk",
+     "vi": "gọi lại",
+     "vv": "gọi lại cho",
+     "fam": "—",
+     "f": [
+      "calls back",
+      "calling back",
+      "called back",
+      "called back"
+     ],
+     "o": "the customer",
+     "ov": "khách hàng",
+     "col": [
+      "call sb back later",
+      "call back in ten minutes"
+     ],
+     "ex": "He's in a meeting. Can he call you back?",
+     "exv": "Anh ấy đang họp. Anh ấy gọi lại cho bạn được không?"
+    },
+    {
+     "w": "text",
+     "p": "v",
+     "ipa": "tekst",
+     "vi": "nhắn tin",
+     "vv": "nhắn tin cho",
+     "fam": "text (n) · texting (n)",
+     "f": [
+      "texts",
+      "texting",
+      "texted",
+      "texted"
+     ],
+     "o": "my team leader",
+     "ov": "trưởng nhóm",
+     "col": [
+      "text sb",
+      "send a text",
+      "text message"
+     ],
+     "ex": "I'll text you the meeting room number.",
+     "exv": "Tôi sẽ nhắn số phòng họp cho bạn."
+    },
+    {
+     "w": "dial",
+     "p": "v",
+     "ipa": "ˈdaɪəl",
+     "vi": "bấm số, quay số",
+     "vv": "bấm",
+     "fam": "dial (n)",
+     "f": [
+      "dials",
+      "dialling",
+      "dialled",
+      "dialled"
+     ],
+     "o": "the extension number",
+     "ov": "số máy lẻ",
+     "col": [
+      "dial a number",
+      "dial 0 for an outside line"
+     ],
+     "ex": "Dial 105 for the IT help desk.",
+     "exv": "Bấm 105 để gọi bộ phận IT."
+    },
+    {
+     "w": "hang up",
+     "p": "v",
+     "ipa": "hæŋ ʌp",
+     "vi": "cúp máy",
+     "vv": "cúp",
+     "fam": "—",
+     "f": [
+      "hangs up",
+      "hanging up",
+      "hung up",
+      "hung up"
+     ],
+     "o": "the phone",
+     "ov": "máy",
+     "np": 1,
+     "col": [
+      "Don't hang up.",
+      "hang up on sb"
+     ],
+     "ex": "Please don't hang up. I'm checking now.",
+     "exv": "Đừng cúp máy nhé, tôi đang xem."
+    },
+    {
+     "w": "unlock",
+     "p": "v",
+     "ipa": "ʌnˈlɒk",
+     "vi": "mở khoá",
+     "fam": "lock (v/n) · locked (adj) · unlocked (adj)",
+     "f": [
+      "unlocks",
+      "unlocking",
+      "unlocked",
+      "unlocked"
+     ],
+     "o": "my phone",
+     "ov": "điện thoại",
+     "col": [
+      "unlock a phone",
+      "unlock an account",
+      "unlock the screen"
+     ],
+     "ex": "I unlock my phone with my fingerprint.",
+     "exv": "Tôi mở khoá điện thoại bằng vân tay."
+    },
+    {
+     "w": "delete",
+     "p": "v",
+     "ipa": "dɪˈliːt",
+     "vi": "xoá",
+     "fam": "deletion (n)",
+     "f": [
+      "deletes",
+      "deleting",
+      "deleted",
+      "deleted"
+     ],
+     "o": "the old voicemail",
+     "ov": "tin nhắn thoại cũ",
+     "col": [
+      "delete a message",
+      "delete an app",
+      "delete a file"
+     ],
+     "ex": "I delete old messages every Friday.",
+     "exv": "Thứ Sáu nào tôi cũng xoá tin nhắn cũ."
+    },
+    {
+     "w": "voicemail",
+     "p": "n",
+     "ipa": "ˈvɔɪsmeɪl",
+     "vi": "hộp thư thoại, tin nhắn thoại",
+     "fam": "—",
+     "col": [
+      "leave a voicemail",
+      "check your voicemail"
+     ],
+     "ex": "I left a voicemail for the supplier.",
+     "exv": "Tôi đã để lại tin nhắn thoại cho nhà cung cấp."
+    },
+    {
+     "w": "missed call",
+     "p": "n",
+     "ipa": "mɪst kɔːl",
+     "vi": "cuộc gọi nhỡ",
+     "fam": "miss (v)",
+     "col": [
+      "have a missed call",
+      "three missed calls"
+     ],
+     "ex": "I have two missed calls from my boss.",
+     "exv": "Tôi có hai cuộc gọi nhỡ từ sếp."
+    },
+    {
+     "w": "wrong number",
+     "p": "n",
+     "ipa": "rɒŋ ˈnʌmbə",
+     "vi": "nhầm số",
+     "fam": "—",
+     "col": [
+      "have the wrong number",
+      "call a wrong number"
+     ],
+     "ex": "Sorry, I think you have the wrong number.",
+     "exv": "Xin lỗi, tôi nghĩ bạn gọi nhầm số rồi."
+    },
+    {
+     "w": "engaged",
+     "p": "adj",
+     "ipa": "ɪnˈɡeɪdʒd",
+     "vi": "(máy) bận",
+     "fam": "—",
+     "col": [
+      "The line is engaged.",
+      "an engaged tone"
+     ],
+     "ex": "I called the bank, but the line was engaged.",
+     "exv": "Tôi gọi ngân hàng nhưng máy bận."
+    },
+    {
+     "w": "mobile number",
+     "p": "n",
+     "ipa": "ˈməʊbaɪl ˈnʌmbə",
+     "vi": "số di động",
+     "fam": "mobile (n/adj)",
+     "col": [
+      "give sb your mobile number",
+      "a work mobile number"
+     ],
+     "ex": "Can I have your mobile number, please?",
+     "exv": "Cho tôi xin số di động của bạn nhé?"
+    },
+    {
+     "w": "battery",
+     "p": "n",
+     "ipa": "ˈbætri",
+     "vi": "pin",
+     "fam": "—",
+     "col": [
+      "a low battery",
+      "the battery is dead",
+      "battery life"
+     ],
+     "ex": "My battery is low. Can I call you later?",
+     "exv": "Pin tôi yếu rồi, lát tôi gọi lại được không?"
+    },
+    {
+     "w": "Who's calling?",
+     "p": "phr",
+     "ipa": "huːz ˈkɔːlɪŋ",
+     "vi": "Ai đang gọi vậy ạ?",
+     "fam": "—",
+     "col": [
+      "Who's calling, please?",
+      "May I ask who's calling?"
+     ],
+     "ex": "\"Can I speak to Minh?\" \"Who's calling, please?\"",
+     "exv": "\"Cho tôi gặp Minh.\" \"Xin hỏi ai đang gọi ạ?\""
+    },
+    {
+     "w": "Can I take a message?",
+     "p": "phr",
+     "ipa": "kæn aɪ teɪk ə ˈmesɪdʒ",
+     "vi": "Bạn có muốn để lại lời nhắn không?",
+     "fam": "message (n)",
+     "col": [
+      "take a message",
+      "leave a message"
+     ],
+     "ex": "She isn't here. Can I take a message?",
+     "exv": "Chị ấy không có ở đây, bạn có muốn nhắn gì không?"
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Hello, IT help desk. This is Nam speaking.",
+     "Xin chào, bộ phận IT, Nam nghe đây."
+    ],
+    [
+     "B",
+     "Hi Nam. I'm calling about my phone. I can't unlock it.",
+     "Chào Nam. Tôi gọi về chiếc điện thoại, tôi không mở khoá được."
+    ],
+    [
+     "A",
+     "OK. Are you using your PIN or your fingerprint?",
+     "Vâng. Chị đang dùng mã PIN hay vân tay ạ?"
+    ],
+    [
+     "B",
+     "My PIN. Sorry, my battery is low.",
+     "Mã PIN. Xin lỗi, pin tôi yếu rồi."
+    ],
+    [
+     "A",
+     "No problem. Please charge it, and I'll call you back in ten minutes.",
+     "Không sao. Chị sạc pin đi, mười phút nữa tôi gọi lại."
+    ],
+    [
+     "B",
+     "Thanks. If I don't answer, please text me.",
+     "Cảm ơn. Nếu tôi không nghe máy thì nhắn tin cho tôi nhé."
+    ]
+   ],
+   "task": "Viết một đoạn hội thoại điện thoại 6 câu giữa bạn (IT support) và một người dùng. Dùng \"This is…\", \"I'm calling about…\", call back, Can I take a message? và ít nhất 2 câu hiện tại tiếp diễn."
+  },
+  "9": {
+   "gnote": "Hỏi giá: How much is this? / How much are these? / How much does it cost? Dùng this/that cho số ít, these/those cho số nhiều. So sánh đơn giản: cheaper, more expensive than.",
+   "items": [
+    {
+     "w": "buy",
+     "p": "v",
+     "ipa": "baɪ",
+     "vi": "mua",
+     "fam": "buyer (n)",
+     "f": [
+      "buys",
+      "buying",
+      "bought",
+      "bought"
+     ],
+     "o": "fresh fruit",
+     "ov": "trái cây tươi",
+     "col": [
+      "buy sth for sb",
+      "buy sth online",
+      "buy a present"
+     ],
+     "ex": "I buy fresh fruit at the market near my house.",
+     "exv": "Tôi mua trái cây tươi ở chợ gần nhà."
+    },
+    {
+     "w": "try on",
+     "p": "v",
+     "ipa": "traɪ ɒn",
+     "vi": "mặc thử",
+     "vv": "mặc thử",
+     "fam": "—",
+     "f": [
+      "tries on",
+      "trying on",
+      "tried on",
+      "tried on"
+     ],
+     "o": "a new jacket",
+     "ov": "một chiếc áo khoác mới",
+     "col": [
+      "try on a shirt",
+      "try it on",
+      "try on shoes"
+     ],
+     "ex": "Can I try this shirt on, please?",
+     "exv": "Tôi mặc thử chiếc áo này được không?"
+    },
+    {
+     "w": "sell",
+     "p": "v",
+     "ipa": "sel",
+     "vi": "bán",
+     "fam": "sale (n) · seller (n)",
+     "f": [
+      "sells",
+      "selling",
+      "sold",
+      "sold"
+     ],
+     "o": "my old phone",
+     "ov": "điện thoại cũ",
+     "np": 1,
+     "col": [
+      "sell sth online",
+      "sell sth to sb",
+      "sold out"
+     ],
+     "ex": "This shop sells phone cases and chargers.",
+     "exv": "Cửa hàng này bán ốp điện thoại và sạc."
+    },
+    {
+     "w": "choose",
+     "p": "v",
+     "ipa": "tʃuːz",
+     "vi": "chọn",
+     "fam": "choice (n) · choosy (adj)",
+     "f": [
+      "chooses",
+      "choosing",
+      "chose",
+      "chosen"
+     ],
+     "o": "a birthday present",
+     "ov": "một món quà sinh nhật",
+     "col": [
+      "choose between A and B",
+      "choose a colour",
+      "choose carefully"
+     ],
+     "ex": "I can't choose. Both colours are nice.",
+     "exv": "Tôi không chọn được, cả hai màu đều đẹp."
+    },
+    {
+     "w": "queue",
+     "p": "v",
+     "ipa": "kjuː",
+     "vi": "xếp hàng",
+     "fam": "queue (n)",
+     "f": [
+      "queues",
+      "queuing",
+      "queued",
+      "queued"
+     ],
+     "o": "at the checkout",
+     "ov": "ở quầy thanh toán",
+     "np": 1,
+     "col": [
+      "queue for sth",
+      "queue up",
+      "a long queue"
+     ],
+     "ex": "We queued for twenty minutes at the supermarket.",
+     "exv": "Chúng tôi xếp hàng hai mươi phút ở siêu thị."
+    },
+    {
+     "w": "compare",
+     "p": "v",
+     "ipa": "kəmˈpeə",
+     "vi": "so sánh",
+     "fam": "comparison (n) · comparative (adj)",
+     "f": [
+      "compares",
+      "comparing",
+      "compared",
+      "compared"
+     ],
+     "o": "the prices online",
+     "ov": "giá trên mạng",
+     "np": 1,
+     "col": [
+      "compare prices",
+      "compare A with B",
+      "compared to"
+     ],
+     "ex": "I always compare prices before I buy a laptop.",
+     "exv": "Tôi luôn so sánh giá trước khi mua laptop."
+    },
+    {
+     "w": "receipt",
+     "p": "n",
+     "ipa": "rɪˈsiːt",
+     "vi": "hoá đơn, biên lai",
+     "fam": "—",
+     "col": [
+      "keep the receipt",
+      "ask for a receipt"
+     ],
+     "ex": "Please keep the receipt for the new mouse.",
+     "exv": "Nhớ giữ hoá đơn mua chuột mới nhé."
+    },
+    {
+     "w": "cash",
+     "p": "n",
+     "ipa": "kæʃ",
+     "vi": "tiền mặt",
+     "fam": "cashier (n)",
+     "col": [
+      "pay in cash",
+      "cash machine",
+      "not much cash"
+     ],
+     "ex": "Do you take cash or only card?",
+     "exv": "Ở đây nhận tiền mặt hay chỉ thẻ?"
+    },
+    {
+     "w": "special offer",
+     "p": "n",
+     "ipa": "ˈspeʃl ˈɒfə",
+     "vi": "khuyến mãi",
+     "fam": "—",
+     "col": [
+      "on special offer",
+      "a special offer on sth"
+     ],
+     "ex": "These headphones are on special offer this week.",
+     "exv": "Tuần này tai nghe này đang khuyến mãi."
+    },
+    {
+     "w": "size",
+     "p": "n",
+     "ipa": "saɪz",
+     "vi": "cỡ, kích cỡ",
+     "fam": "—",
+     "col": [
+      "a bigger size",
+      "What size …?",
+      "the right size"
+     ],
+     "ex": "Do you have this in a smaller size?",
+     "exv": "Cái này có cỡ nhỏ hơn không?"
+    },
+    {
+     "w": "checkout",
+     "p": "n",
+     "ipa": "ˈtʃekaʊt",
+     "vi": "quầy thanh toán",
+     "fam": "—",
+     "col": [
+      "at the checkout",
+      "go to the checkout",
+      "self-checkout"
+     ],
+     "ex": "There is a long queue at the checkout.",
+     "exv": "Quầy thanh toán đang có hàng dài."
+    },
+    {
+     "w": "supermarket",
+     "p": "n",
+     "ipa": "ˈsuːpəmɑːkɪt",
+     "vi": "siêu thị",
+     "fam": "—",
+     "col": [
+      "go to the supermarket",
+      "a big supermarket"
+     ],
+     "ex": "I go to the supermarket on Saturday morning.",
+     "exv": "Sáng thứ Bảy tôi đi siêu thị."
+    },
+    {
+     "w": "expensive",
+     "p": "adj",
+     "ipa": "ɪkˈspensɪv",
+     "vi": "đắt",
+     "fam": "expense (n) · inexpensive (adj)",
+     "col": [
+      "too expensive",
+      "more expensive than"
+     ],
+     "ex": "This keyboard is too expensive for me.",
+     "exv": "Bàn phím này quá đắt với tôi."
+    },
+    {
+     "w": "cheap",
+     "p": "adj",
+     "ipa": "tʃiːp",
+     "vi": "rẻ",
+     "fam": "cheaply (adv)",
+     "col": [
+      "cheap and good",
+      "cheaper than",
+      "very cheap"
+     ],
+     "ex": "Fruit is cheaper at the market than in the supermarket.",
+     "exv": "Trái cây ở chợ rẻ hơn ở siêu thị."
+    },
+    {
+     "w": "How much does it cost?",
+     "p": "phr",
+     "ipa": "haʊ mʌtʃ dʌz ɪt kɒst",
+     "vi": "Cái này giá bao nhiêu?",
+     "fam": "cost (n/v)",
+     "col": [
+      "How much is it?",
+      "It costs …"
+     ],
+     "ex": "\"How much does it cost?\" \"It costs 200,000 dong.\"",
+     "exv": "\"Cái này giá bao nhiêu?\" \"200.000 đồng.\""
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Can I help you?",
+     "Tôi giúp gì được cho anh?"
+    ],
+    [
+     "B",
+     "Yes. Can I try on this jacket in a bigger size?",
+     "Vâng. Tôi mặc thử chiếc áo khoác này cỡ lớn hơn được không?"
+    ],
+    [
+     "A",
+     "Sure. Here you are. It's on special offer this week.",
+     "Dạ được, đây ạ. Tuần này nó đang khuyến mãi."
+    ],
+    [
+     "B",
+     "Great. How much does it cost?",
+     "Tốt quá. Giá bao nhiêu vậy?"
+    ],
+    [
+     "A",
+     "It's 450,000 dong. It was 600,000 last week.",
+     "Dạ 450.000 đồng, tuần trước là 600.000."
+    ],
+    [
+     "B",
+     "That's cheap! I'll pay in cash. Can I have a receipt, please?",
+     "Rẻ đấy! Tôi trả tiền mặt. Cho tôi xin hoá đơn nhé?"
+    ]
+   ],
+   "task": "Viết 5–6 câu kể lần mua sắm gần nhất của bạn: đi đâu (supermarket/market/online), mua gì, có try on hay compare prices không, giá bao nhiêu. Dùng thì quá khứ đơn (bought, chose, tried on) và ít nhất một câu so sánh cheaper/more expensive than."
+  },
+  "10": {
+   "gnote": "Email công việc ngắn: mở bằng Hi / Dear + tên, kết bằng Best regards / Thanks. Dùng I'm writing to… để nêu mục đích và Please find attached… khi gửi tệp. Quá khứ đơn: I sent it yesterday.",
+   "items": [
+    {
+     "w": "send",
+     "p": "v",
+     "ipa": "send",
+     "vi": "gửi",
+     "fam": "sender (n)",
+     "f": [
+      "sends",
+      "sending",
+      "sent",
+      "sent"
+     ],
+     "o": "an email to the team",
+     "ov": "email cho cả nhóm",
+     "col": [
+      "send sb an email",
+      "send a file",
+      "send a reminder"
+     ],
+     "ex": "I sent you the file this morning.",
+     "exv": "Sáng nay tôi đã gửi tệp cho bạn."
+    },
+    {
+     "w": "reply to",
+     "p": "v",
+     "ipa": "rɪˈplaɪ tə",
+     "vi": "trả lời (thư)",
+     "vv": "trả lời",
+     "fam": "reply (n)",
+     "f": [
+      "replies to",
+      "replying to",
+      "replied to",
+      "replied to"
+     ],
+     "o": "the customer's email",
+     "ov": "email của khách hàng",
+     "np": 1,
+     "col": [
+      "reply to an email",
+      "reply to all",
+      "a quick reply"
+     ],
+     "ex": "Please reply to this email by Friday.",
+     "exv": "Vui lòng trả lời email này trước thứ Sáu."
+    },
+    {
+     "w": "forward",
+     "p": "v",
+     "ipa": "ˈfɔːwəd",
+     "vi": "chuyển tiếp",
+     "vv": "chuyển tiếp",
+     "fam": "forward (adv)",
+     "f": [
+      "forwards",
+      "forwarding",
+      "forwarded",
+      "forwarded"
+     ],
+     "o": "the message to my manager",
+     "ov": "tin nhắn cho quản lý",
+     "col": [
+      "forward an email",
+      "forward sth to sb"
+     ],
+     "ex": "Can you forward me the email from the supplier?",
+     "exv": "Bạn chuyển tiếp cho tôi email của nhà cung cấp nhé?"
+    },
+    {
+     "w": "attach",
+     "p": "v",
+     "ipa": "əˈtætʃ",
+     "vi": "đính kèm",
+     "fam": "attachment (n) · attached (adj)",
+     "f": [
+      "attaches",
+      "attaching",
+      "attached",
+      "attached"
+     ],
+     "o": "a file to the email",
+     "ov": "tệp vào email",
+     "col": [
+      "attach a file",
+      "attach a photo",
+      "Please find attached …"
+     ],
+     "ex": "I attached the price list to the email.",
+     "exv": "Tôi đã đính kèm bảng giá vào email."
+    },
+    {
+     "w": "read",
+     "p": "v",
+     "ipa": "riːd",
+     "vi": "đọc",
+     "fam": "reader (n) · reading (n) · readable (adj)",
+     "f": [
+      "reads",
+      "reading",
+      "read",
+      "read"
+     ],
+     "o": "the company newsletter",
+     "ov": "bản tin công ty",
+     "col": [
+      "read an email",
+      "read carefully",
+      "read the instructions"
+     ],
+     "ex": "Please read the instructions before you install it.",
+     "exv": "Hãy đọc hướng dẫn trước khi cài đặt."
+    },
+    {
+     "w": "write",
+     "p": "v",
+     "ipa": "raɪt",
+     "vi": "viết",
+     "fam": "writer (n) · writing (n) · written (adj)",
+     "f": [
+      "writes",
+      "writing",
+      "wrote",
+      "written"
+     ],
+     "o": "a short email",
+     "ov": "một email ngắn",
+     "col": [
+      "write an email",
+      "write to sb",
+      "write a report"
+     ],
+     "ex": "I'm writing to ask about my new account.",
+     "exv": "Tôi viết thư này để hỏi về tài khoản mới."
+    },
+    {
+     "w": "upload",
+     "p": "v",
+     "ipa": "ʌpˈləʊd",
+     "vi": "tải lên",
+     "vv": "tải",
+     "fam": "upload (n)",
+     "f": [
+      "uploads",
+      "uploading",
+      "uploaded",
+      "uploaded"
+     ],
+     "o": "the file to the shared drive",
+     "ov": "tệp lên ổ chung",
+     "col": [
+      "upload a file",
+      "upload photos",
+      "upload sth to the cloud"
+     ],
+     "ex": "The file is too big, so I uploaded it to the shared drive.",
+     "exv": "Tệp lớn quá nên tôi đã tải lên ổ chung."
+    },
+    {
+     "w": "click",
+     "p": "v",
+     "ipa": "klɪk",
+     "vi": "nhấp, bấm (chuột)",
+     "vv": "bấm",
+     "fam": "click (n)",
+     "f": [
+      "clicks",
+      "clicking",
+      "clicked",
+      "clicked"
+     ],
+     "o": "the link",
+     "ov": "đường link",
+     "col": [
+      "click on a link",
+      "click the button",
+      "double-click"
+     ],
+     "ex": "Don't click links in strange emails.",
+     "exv": "Đừng bấm link trong email lạ."
+    },
+    {
+     "w": "attachment",
+     "p": "n",
+     "ipa": "əˈtætʃmənt",
+     "vi": "tệp đính kèm",
+     "fam": "attach (v)",
+     "col": [
+      "open an attachment",
+      "send sth as an attachment"
+     ],
+     "ex": "I can't open the attachment. Can you send it again?",
+     "exv": "Tôi không mở được tệp đính kèm, bạn gửi lại được không?"
+    },
+    {
+     "w": "subject line",
+     "p": "n",
+     "ipa": "ˈsʌbdʒɪkt laɪn",
+     "vi": "dòng tiêu đề (email)",
+     "fam": "—",
+     "col": [
+      "a clear subject line",
+      "in the subject line"
+     ],
+     "ex": "Write \"Laptop problem\" in the subject line.",
+     "exv": "Ghi \"Laptop problem\" ở dòng tiêu đề."
+    },
+    {
+     "w": "inbox",
+     "p": "n",
+     "ipa": "ˈɪnbɒks",
+     "vi": "hộp thư đến",
+     "fam": "—",
+     "col": [
+      "a full inbox",
+      "in my inbox",
+      "clear your inbox"
+     ],
+     "ex": "My inbox is full of emails from the weekend.",
+     "exv": "Hộp thư của tôi đầy email từ cuối tuần."
+    },
+    {
+     "w": "spam",
+     "p": "n",
+     "ipa": "spæm",
+     "vi": "thư rác",
+     "fam": "spammer (n)",
+     "col": [
+      "a spam email",
+      "spam folder",
+      "mark as spam"
+     ],
+     "ex": "Your email went into my spam folder.",
+     "exv": "Email của bạn bị vào thư mục thư rác của tôi."
+    },
+    {
+     "w": "email address",
+     "p": "n",
+     "ipa": "ˈiːmeɪl əˈdres",
+     "vi": "địa chỉ email",
+     "fam": "—",
+     "col": [
+      "a work email address",
+      "a personal email address"
+     ],
+     "ex": "What's your work email address?",
+     "exv": "Địa chỉ email công việc của bạn là gì?"
+    },
+    {
+     "w": "Best regards",
+     "p": "phr",
+     "ipa": "best rɪˈɡɑːdz",
+     "vi": "Trân trọng (kết thư)",
+     "fam": "regards (n)",
+     "col": [
+      "Best regards,",
+      "Kind regards,"
+     ],
+     "ex": "Best regards, Tuan – IT Support",
+     "exv": "Trân trọng, Tuấn – Hỗ trợ IT"
+    },
+    {
+     "w": "Thanks for your email",
+     "p": "phr",
+     "ipa": "θæŋks fə jɔːr ˈiːmeɪl",
+     "vi": "Cảm ơn email của bạn",
+     "fam": "—",
+     "col": [
+      "Thanks for your email.",
+      "Thanks for your quick reply."
+     ],
+     "ex": "Thanks for your email. I will check it today.",
+     "exv": "Cảm ơn email của bạn, hôm nay tôi sẽ xem."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Did you get my email about the new printer?",
+     "Bạn nhận được email của tôi về máy in mới chưa?"
+    ],
+    [
+     "B",
+     "No, I didn't. Maybe it went into my spam folder.",
+     "Chưa. Có lẽ nó vào thư mục thư rác."
+    ],
+    [
+     "A",
+     "OK, I'll send it again. The price list is in the attachment.",
+     "Được, tôi gửi lại. Bảng giá nằm trong tệp đính kèm."
+    ],
+    [
+     "B",
+     "Thanks. Please write \"Printer\" in the subject line.",
+     "Cảm ơn. Bạn ghi \"Printer\" ở dòng tiêu đề nhé."
+    ],
+    [
+     "A",
+     "Sure. Can you forward it to your manager too?",
+     "Được. Bạn chuyển tiếp cho quản lý của bạn luôn nhé?"
+    ],
+    [
+     "B",
+     "Yes, and I'll reply to you this afternoon.",
+     "Được, chiều nay tôi sẽ trả lời bạn."
+    ]
+   ],
+   "task": "Viết một email ngắn 5–6 câu gửi đồng nghiệp: chào (Hi …), nêu mục đích (I'm writing to…), nói bạn đã attach một tệp (Please find attached…), nhờ họ reply hoặc forward cho ai đó, kết bằng Best regards."
+  },
+  "11": {
+   "gnote": "Hỏi thăm sức khoẻ: What's the matter? / How are you feeling? Nói triệu chứng: I have a headache / a cold / a sore throat; My back hurts. Khuyên đơn giản bằng should: You should rest.",
+   "items": [
+    {
+     "w": "feel",
+     "p": "v",
+     "ipa": "fiːl",
+     "vi": "cảm thấy",
+     "fam": "feeling (n)",
+     "f": [
+      "feels",
+      "feeling",
+      "felt",
+      "felt"
+     ],
+     "o": "tired",
+     "ov": "mệt",
+     "np": 1,
+     "col": [
+      "feel ill",
+      "feel better",
+      "feel sick"
+     ],
+     "ex": "I don't feel very well today.",
+     "exv": "Hôm nay tôi thấy không khoẻ lắm."
+    },
+    {
+     "w": "hurt",
+     "p": "v",
+     "ipa": "hɜːt",
+     "vi": "đau; làm đau",
+     "vv": "bị đau",
+     "fam": "hurt (adj) · hurtful (adj)",
+     "f": [
+      "hurts",
+      "hurting",
+      "hurt",
+      "hurt"
+     ],
+     "o": "my back at the gym",
+     "ov": "lưng ở phòng tập",
+     "np": 1,
+     "col": [
+      "My head hurts.",
+      "hurt your back",
+      "It hurts when …"
+     ],
+     "ex": "My eyes hurt after a long day at the screen.",
+     "exv": "Mắt tôi đau sau cả ngày nhìn màn hình."
+    },
+    {
+     "w": "see",
+     "p": "v",
+     "ipa": "siː",
+     "vi": "gặp, khám (bác sĩ)",
+     "vv": "đi gặp",
+     "fam": "sight (n)",
+     "f": [
+      "sees",
+      "seeing",
+      "saw",
+      "seen"
+     ],
+     "o": "a doctor",
+     "ov": "bác sĩ",
+     "np": 1,
+     "col": [
+      "see a doctor",
+      "see a dentist",
+      "go and see sb"
+     ],
+     "ex": "You should see a doctor about that cough.",
+     "exv": "Bạn nên đi khám bác sĩ về cơn ho đó."
+    },
+    {
+     "w": "rest",
+     "p": "v",
+     "ipa": "rest",
+     "vi": "nghỉ ngơi",
+     "vv": "nghỉ ngơi",
+     "fam": "rest (n) · restful (adj)",
+     "f": [
+      "rests",
+      "resting",
+      "rested",
+      "rested"
+     ],
+     "o": "at home",
+     "ov": "ở nhà",
+     "np": 1,
+     "col": [
+      "have a rest",
+      "get some rest",
+      "rest your eyes"
+     ],
+     "ex": "Stay at home and rest for two days.",
+     "exv": "Ở nhà nghỉ ngơi hai ngày đi."
+    },
+    {
+     "w": "exercise",
+     "p": "v",
+     "ipa": "ˈeksəsaɪz",
+     "vi": "tập thể dục",
+     "vv": "tập thể dục",
+     "fam": "exercise (n)",
+     "f": [
+      "exercises",
+      "exercising",
+      "exercised",
+      "exercised"
+     ],
+     "o": "in the park",
+     "ov": "ở công viên",
+     "np": 1,
+     "col": [
+      "do exercise",
+      "exercise regularly",
+      "get some exercise"
+     ],
+     "ex": "I exercise three times a week after work.",
+     "exv": "Tôi tập thể dục ba lần một tuần sau giờ làm."
+    },
+    {
+     "w": "sleep",
+     "p": "v",
+     "ipa": "sliːp",
+     "vi": "ngủ",
+     "fam": "sleep (n) · sleepy (adj) · asleep (adj)",
+     "f": [
+      "sleeps",
+      "sleeping",
+      "slept",
+      "slept"
+     ],
+     "o": "for eight hours",
+     "ov": "tám tiếng",
+     "np": 1,
+     "col": [
+      "sleep well",
+      "go to sleep",
+      "not enough sleep"
+     ],
+     "ex": "I didn't sleep well last night.",
+     "exv": "Tối qua tôi ngủ không ngon."
+    },
+    {
+     "w": "headache",
+     "p": "n",
+     "ipa": "ˈhedeɪk",
+     "vi": "đau đầu",
+     "fam": "ache (n/v)",
+     "col": [
+      "have a headache",
+      "a bad headache",
+      "give sb a headache"
+     ],
+     "ex": "I have a headache. I need some water.",
+     "exv": "Tôi bị đau đầu, tôi cần chút nước."
+    },
+    {
+     "w": "a cold",
+     "p": "n",
+     "ipa": "ə kəʊld",
+     "vi": "cảm lạnh",
+     "fam": "cold (adj)",
+     "col": [
+      "have a cold",
+      "catch a cold",
+      "a bad cold"
+     ],
+     "ex": "I have a cold, so I'm working from home today.",
+     "exv": "Tôi bị cảm nên hôm nay làm việc ở nhà."
+    },
+    {
+     "w": "sore throat",
+     "p": "n",
+     "ipa": "sɔː θrəʊt",
+     "vi": "đau họng",
+     "fam": "sore (adj)",
+     "col": [
+      "have a sore throat",
+      "a bad sore throat"
+     ],
+     "ex": "I have a sore throat and I can't talk much.",
+     "exv": "Tôi bị đau họng nên không nói nhiều được."
+    },
+    {
+     "w": "temperature",
+     "p": "n",
+     "ipa": "ˈtemprətʃə",
+     "vi": "nhiệt độ; sốt",
+     "fam": "—",
+     "col": [
+      "have a temperature",
+      "take your temperature",
+      "a high temperature"
+     ],
+     "ex": "My son has a temperature, so I need to leave early.",
+     "exv": "Con trai tôi bị sốt nên tôi cần về sớm."
+    },
+    {
+     "w": "medicine",
+     "p": "n",
+     "ipa": "ˈmedsn",
+     "vi": "thuốc",
+     "fam": "medical (adj)",
+     "col": [
+      "take medicine",
+      "cough medicine",
+      "buy medicine"
+     ],
+     "ex": "Take this medicine after meals.",
+     "exv": "Uống thuốc này sau bữa ăn."
+    },
+    {
+     "w": "chemist's",
+     "p": "n",
+     "ipa": "ˈkemɪsts",
+     "vi": "hiệu thuốc",
+     "fam": "chemist (n) · pharmacy (n)",
+     "col": [
+      "go to the chemist's",
+      "a chemist's near here"
+     ],
+     "ex": "Is there a chemist's near the office?",
+     "exv": "Gần văn phòng có hiệu thuốc nào không?"
+    },
+    {
+     "w": "ill",
+     "p": "adj",
+     "ipa": "ɪl",
+     "vi": "ốm",
+     "fam": "illness (n)",
+     "col": [
+      "feel ill",
+      "be ill",
+      "get ill"
+     ],
+     "ex": "Lan is ill today, so she is not at work.",
+     "exv": "Hôm nay Lan bị ốm nên không đi làm."
+    },
+    {
+     "w": "stressed",
+     "p": "adj",
+     "ipa": "strest",
+     "vi": "căng thẳng",
+     "fam": "stress (n) · stressful (adj)",
+     "col": [
+      "feel stressed",
+      "stressed about sth",
+      "very stressed"
+     ],
+     "ex": "I feel stressed when there are too many tickets.",
+     "exv": "Tôi thấy căng thẳng khi có quá nhiều ticket."
+    },
+    {
+     "w": "What's the matter?",
+     "p": "phr",
+     "ipa": "wɒts ðə ˈmætə",
+     "vi": "Có chuyện gì vậy? / Bạn bị sao thế?",
+     "fam": "matter (n)",
+     "col": [
+      "What's the matter with you?",
+      "What's wrong?"
+     ],
+     "ex": "You look tired. What's the matter?",
+     "exv": "Trông bạn mệt quá. Bạn bị sao thế?"
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "You look tired. What's the matter?",
+     "Trông bạn mệt quá. Bạn bị sao thế?"
+    ],
+    [
+     "B",
+     "I don't feel very well. I have a headache and a sore throat.",
+     "Tôi thấy không khoẻ lắm. Tôi bị đau đầu và đau họng."
+    ],
+    [
+     "A",
+     "Do you have a temperature?",
+     "Bạn có bị sốt không?"
+    ],
+    [
+     "B",
+     "I don't think so, but I didn't sleep well last night.",
+     "Chắc là không, nhưng tối qua tôi ngủ không ngon."
+    ],
+    [
+     "A",
+     "You should go home and rest. There's a chemist's next to the office.",
+     "Bạn nên về nhà nghỉ đi. Cạnh văn phòng có hiệu thuốc đấy."
+    ],
+    [
+     "B",
+     "Thanks. If I don't feel better tomorrow, I'll see a doctor.",
+     "Cảm ơn. Nếu mai không đỡ thì tôi sẽ đi khám."
+    ]
+   ],
+   "task": "Viết 5–6 câu về lần gần nhất bạn bị ốm: bạn bị gì (have a cold / a headache…), cảm thấy thế nào (feel), bạn đã làm gì (rest, see a doctor, take medicine). Thêm 1–2 lời khuyên với should để giữ sức khoẻ khi làm IT."
+  },
+  "12": {
+   "gnote": "Mô tả sự cố bằng hiện tại tiếp diễn và phủ định: The printer isn't working. My screen is frozen. Kể điều vừa xảy ra bằng quá khứ đơn: I lost my card. It crashed again.",
+   "items": [
+    {
+     "w": "fix",
+     "p": "v",
+     "ipa": "fɪks",
+     "vi": "sửa",
+     "fam": "fix (n) · fixed (adj)",
+     "f": [
+      "fixes",
+      "fixing",
+      "fixed",
+      "fixed"
+     ],
+     "o": "the Wi-Fi connection",
+     "ov": "kết nối Wi-Fi",
+     "col": [
+      "fix a problem",
+      "fix a bug",
+      "get sth fixed"
+     ],
+     "ex": "Can you fix my printer before lunch?",
+     "exv": "Bạn sửa máy in cho tôi trước giờ trưa được không?"
+    },
+    {
+     "w": "lose",
+     "p": "v",
+     "ipa": "luːz",
+     "vi": "làm mất",
+     "fam": "loss (n) · lost (adj)",
+     "f": [
+      "loses",
+      "losing",
+      "lost",
+      "lost"
+     ],
+     "o": "my access card",
+     "ov": "thẻ ra vào",
+     "col": [
+      "lose your keys",
+      "lose data",
+      "lose a file"
+     ],
+     "ex": "I lost my access card. I can't open the door.",
+     "exv": "Tôi làm mất thẻ ra vào, không mở cửa được."
+    },
+    {
+     "w": "replace",
+     "p": "v",
+     "ipa": "rɪˈpleɪs",
+     "vi": "thay thế",
+     "vv": "thay",
+     "fam": "replacement (n)",
+     "f": [
+      "replaces",
+      "replacing",
+      "replaced",
+      "replaced"
+     ],
+     "o": "the old cable",
+     "ov": "dây cáp cũ",
+     "col": [
+      "replace a battery",
+      "replace A with B",
+      "need replacing"
+     ],
+     "ex": "We need to replace the battery in this laptop.",
+     "exv": "Chúng ta cần thay pin cho chiếc laptop này."
+    },
+    {
+     "w": "unplug",
+     "p": "v",
+     "ipa": "ʌnˈplʌɡ",
+     "vi": "rút phích cắm",
+     "vv": "rút điện",
+     "fam": "plug (n/v)",
+     "f": [
+      "unplugs",
+      "unplugging",
+      "unplugged",
+      "unplugged"
+     ],
+     "o": "the router",
+     "ov": "bộ phát Wi-Fi",
+     "col": [
+      "unplug the cable",
+      "unplug sth from the wall"
+     ],
+     "ex": "Unplug the router and wait for one minute.",
+     "exv": "Rút điện bộ phát Wi-Fi rồi đợi một phút."
+    },
+    {
+     "w": "plug in",
+     "p": "v",
+     "ipa": "plʌɡ ɪn",
+     "vi": "cắm (điện, cáp)",
+     "vv": "cắm",
+     "fam": "plug (n) · plug-in (n)",
+     "f": [
+      "plugs in",
+      "plugging in",
+      "plugged in",
+      "plugged in"
+     ],
+     "o": "the charger",
+     "ov": "bộ sạc",
+     "col": [
+      "plug in a cable",
+      "plug it in",
+      "plugged in"
+     ],
+     "ex": "Is the monitor cable plugged in?",
+     "exv": "Dây màn hình đã cắm vào chưa?"
+    },
+    {
+     "w": "reset",
+     "p": "v",
+     "ipa": "ˌriːˈset",
+     "vi": "đặt lại",
+     "fam": "reset (n)",
+     "f": [
+      "resets",
+      "resetting",
+      "reset",
+      "reset"
+     ],
+     "o": "the user's password",
+     "ov": "mật khẩu của người dùng",
+     "col": [
+      "reset a password",
+      "reset the settings",
+      "reset to factory settings"
+     ],
+     "ex": "I can reset your password in two minutes.",
+     "exv": "Tôi có thể đặt lại mật khẩu cho bạn trong hai phút."
+    },
+    {
+     "w": "solve",
+     "p": "v",
+     "ipa": "sɒlv",
+     "vi": "giải quyết",
+     "fam": "solution (n)",
+     "f": [
+      "solves",
+      "solving",
+      "solved",
+      "solved"
+     ],
+     "o": "the problem",
+     "ov": "vấn đề",
+     "col": [
+      "solve a problem",
+      "easy to solve",
+      "solve the issue"
+     ],
+     "ex": "A new cable solved the problem.",
+     "exv": "Một sợi cáp mới đã giải quyết được vấn đề."
+    },
+    {
+     "w": "broken",
+     "p": "adj",
+     "ipa": "ˈbrəʊkən",
+     "vi": "hỏng, vỡ",
+     "fam": "break (v)",
+     "col": [
+      "a broken screen",
+      "be broken",
+      "a broken chair"
+     ],
+     "ex": "The screen on my phone is broken.",
+     "exv": "Màn hình điện thoại tôi bị vỡ rồi."
+    },
+    {
+     "w": "out of order",
+     "p": "phr",
+     "ipa": "aʊt əv ˈɔːdə",
+     "vi": "hỏng, không hoạt động (máy công cộng)",
+     "fam": "—",
+     "col": [
+      "be out of order",
+      "The lift is out of order."
+     ],
+     "ex": "The coffee machine is out of order again.",
+     "exv": "Máy pha cà phê lại hỏng rồi."
+    },
+    {
+     "w": "frozen",
+     "p": "adj",
+     "ipa": "ˈfrəʊzn",
+     "vi": "bị treo, đứng hình",
+     "fam": "freeze (v)",
+     "col": [
+      "a frozen screen",
+      "My computer is frozen."
+     ],
+     "ex": "My screen is frozen. I can't move the mouse.",
+     "exv": "Màn hình tôi bị treo, không di chuột được."
+    },
+    {
+     "w": "error message",
+     "p": "n",
+     "ipa": "ˈerə ˈmesɪdʒ",
+     "vi": "thông báo lỗi",
+     "fam": "error (n)",
+     "col": [
+      "get an error message",
+      "read the error message"
+     ],
+     "ex": "I get an error message when I open Excel.",
+     "exv": "Tôi bị báo lỗi khi mở Excel."
+    },
+    {
+     "w": "cable",
+     "p": "n",
+     "ipa": "ˈkeɪbl",
+     "vi": "dây cáp",
+     "fam": "—",
+     "col": [
+      "a network cable",
+      "a power cable",
+      "a USB cable"
+     ],
+     "ex": "This network cable is too short.",
+     "exv": "Dây mạng này ngắn quá."
+    },
+    {
+     "w": "It isn't working",
+     "p": "phr",
+     "ipa": "ɪt ˈɪznt ˈwɜːkɪŋ",
+     "vi": "Nó không chạy / không hoạt động",
+     "fam": "—",
+     "col": [
+      "It isn't working.",
+      "My mouse isn't working."
+     ],
+     "ex": "The projector isn't working. Can you come and look?",
+     "exv": "Máy chiếu không chạy, bạn qua xem được không?"
+    },
+    {
+     "w": "in a bad mood",
+     "p": "phr",
+     "ipa": "ɪn ə bæd muːd",
+     "vi": "tâm trạng không tốt",
+     "fam": "mood (n) · moody (adj)",
+     "col": [
+      "be in a bad mood",
+      "put sb in a bad mood"
+     ],
+     "ex": "My boss is in a bad mood because the server is down.",
+     "exv": "Sếp tôi đang bực vì máy chủ bị sập."
+    },
+    {
+     "w": "have a bad day",
+     "p": "phr",
+     "ipa": "hæv ə bæd deɪ",
+     "vi": "gặp một ngày tồi tệ",
+     "fam": "—",
+     "col": [
+      "have a bad day",
+      "a bad day at work"
+     ],
+     "ex": "I had a bad day. Three laptops crashed.",
+     "exv": "Hôm nay tôi gặp ngày tệ, ba cái laptop bị sập."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Hi, my computer isn't working. The screen is frozen.",
+     "Chào bạn, máy tính tôi không chạy. Màn hình bị treo."
+    ],
+    [
+     "B",
+     "Did you get an error message?",
+     "Bạn có thấy thông báo lỗi nào không?"
+    ],
+    [
+     "A",
+     "Yes, but I didn't write it down. And my mouse is broken too.",
+     "Có, nhưng tôi không ghi lại. Chuột của tôi cũng hỏng luôn."
+    ],
+    [
+     "B",
+     "OK. First, unplug the power cable and plug it in again.",
+     "Được. Trước tiên bạn rút dây nguồn rồi cắm lại."
+    ],
+    [
+     "A",
+     "It's working now! What about the mouse?",
+     "Chạy rồi! Còn con chuột thì sao?"
+    ],
+    [
+     "B",
+     "I'll replace it with a new one this afternoon.",
+     "Chiều nay tôi sẽ thay cho bạn con mới."
+    ]
+   ],
+   "task": "Viết 5–6 câu mô tả một sự cố ở chỗ làm: thiết bị nào hỏng (isn't working / is broken / is frozen), bạn đã làm gì (unplug, plug in, reset, replace) và kết quả (solved / fixed). Dùng quá khứ đơn cho các bước bạn đã làm."
+  },
+  "13": {
+   "gnote": "Giới từ chỉ thời gian: at + giờ (at 9 a.m.), on + ngày/thứ (on Monday, on 5 May), in + tháng/năm/buổi (in June, in the morning). Dùng hiện tại tiếp diễn cho lịch hẹn đã sắp xếp: I'm meeting Hoa on Friday.",
+   "items": [
+    {
+     "w": "meet",
+     "p": "v",
+     "ipa": "miːt",
+     "vi": "gặp",
+     "fam": "meeting (n)",
+     "f": [
+      "meets",
+      "meeting",
+      "met",
+      "met"
+     ],
+     "o": "my best friend",
+     "ov": "bạn thân",
+     "np": 1,
+     "col": [
+      "meet sb for coffee",
+      "meet up with sb",
+      "Nice to meet you."
+     ],
+     "ex": "I'm meeting my cousin for coffee on Saturday.",
+     "exv": "Thứ Bảy tôi gặp anh họ đi uống cà phê."
+    },
+    {
+     "w": "cancel",
+     "p": "v",
+     "ipa": "ˈkænsl",
+     "vi": "huỷ",
+     "vv": "huỷ",
+     "fam": "cancellation (n)",
+     "f": [
+      "cancels",
+      "cancelling",
+      "cancelled",
+      "cancelled"
+     ],
+     "o": "the appointment",
+     "ov": "cuộc hẹn",
+     "col": [
+      "cancel an appointment",
+      "cancel a trip",
+      "cancel an order"
+     ],
+     "ex": "I have to cancel our dinner. I'm working late.",
+     "exv": "Tôi phải huỷ bữa tối của mình, tôi làm muộn."
+    },
+    {
+     "w": "change",
+     "p": "v",
+     "ipa": "tʃeɪndʒ",
+     "vi": "đổi, thay đổi",
+     "vv": "đổi",
+     "fam": "change (n) · changeable (adj)",
+     "f": [
+      "changes",
+      "changing",
+      "changed",
+      "changed"
+     ],
+     "o": "the date",
+     "ov": "ngày hẹn",
+     "col": [
+      "change the time",
+      "change your plans",
+      "change your mind"
+     ],
+     "ex": "Can we change the time to 4 p.m.?",
+     "exv": "Mình đổi giờ sang 4 giờ chiều được không?"
+    },
+    {
+     "w": "put off",
+     "p": "v",
+     "ipa": "pʊt ɒf",
+     "vi": "hoãn lại",
+     "vv": "hoãn",
+     "fam": "—",
+     "f": [
+      "puts off",
+      "putting off",
+      "put off",
+      "put off"
+     ],
+     "o": "the dinner",
+     "ov": "bữa tối",
+     "col": [
+      "put off a meeting",
+      "put sth off until …",
+      "put off doing sth"
+     ],
+     "ex": "Let's put off the party until next week.",
+     "exv": "Mình hoãn bữa tiệc sang tuần sau nhé."
+    },
+    {
+     "w": "pick up",
+     "p": "v",
+     "ipa": "pɪk ʌp",
+     "vi": "đón (ai đó)",
+     "vv": "đón",
+     "fam": "pick-up (n)",
+     "f": [
+      "picks up",
+      "picking up",
+      "picked up",
+      "picked up"
+     ],
+     "o": "my son from school",
+     "ov": "con trai ở trường",
+     "np": 1,
+     "col": [
+      "pick sb up at the airport",
+      "pick up the kids"
+     ],
+     "ex": "I'll pick you up at seven.",
+     "exv": "Bảy giờ tôi sẽ đến đón bạn."
+    },
+    {
+     "w": "come over",
+     "p": "v",
+     "ipa": "kʌm ˈəʊvə",
+     "vi": "ghé chơi, sang nhà",
+     "vv": "sang",
+     "fam": "—",
+     "f": [
+      "comes over",
+      "coming over",
+      "came over",
+      "come over"
+     ],
+     "o": "to my place",
+     "ov": "nhà tôi",
+     "np": 1,
+     "col": [
+      "come over for dinner",
+      "come over to my place"
+     ],
+     "ex": "Do you want to come over on Sunday?",
+     "exv": "Chủ nhật bạn có muốn sang nhà tôi chơi không?"
+    },
+    {
+     "w": "appointment",
+     "p": "n",
+     "ipa": "əˈpɔɪntmənt",
+     "vi": "cuộc hẹn (bác sĩ, dịch vụ…)",
+     "fam": "appoint (v)",
+     "col": [
+      "have an appointment",
+      "make an appointment",
+      "a dentist appointment"
+     ],
+     "ex": "I have a dentist appointment at 10 a.m. tomorrow.",
+     "exv": "Mười giờ sáng mai tôi có hẹn nha sĩ."
+    },
+    {
+     "w": "weekend",
+     "p": "n",
+     "ipa": "ˌwiːkˈend",
+     "vi": "cuối tuần",
+     "fam": "—",
+     "col": [
+      "at the weekend",
+      "this weekend",
+      "a long weekend"
+     ],
+     "ex": "What are you doing this weekend?",
+     "exv": "Cuối tuần này bạn làm gì?"
+    },
+    {
+     "w": "fortnight",
+     "p": "n",
+     "ipa": "ˈfɔːtnaɪt",
+     "vi": "hai tuần",
+     "fam": "fortnightly (adj/adv)",
+     "col": [
+      "a fortnight",
+      "in a fortnight",
+      "for a fortnight"
+     ],
+     "ex": "I see my parents once a fortnight.",
+     "exv": "Hai tuần tôi về thăm bố mẹ một lần."
+    },
+    {
+     "w": "on time",
+     "p": "phr",
+     "ipa": "ɒn taɪm",
+     "vi": "đúng giờ",
+     "fam": "—",
+     "col": [
+      "be on time",
+      "arrive on time",
+      "start on time"
+     ],
+     "ex": "Please be on time. The film starts at 8.",
+     "exv": "Nhớ đến đúng giờ nhé, phim chiếu lúc 8 giờ."
+    },
+    {
+     "w": "soon",
+     "p": "adv",
+     "ipa": "suːn",
+     "vi": "sớm, chẳng bao lâu nữa",
+     "fam": "—",
+     "col": [
+      "See you soon.",
+      "as soon as possible",
+      "very soon"
+     ],
+     "ex": "The bus will be here soon.",
+     "exv": "Xe buýt sắp đến rồi."
+    },
+    {
+     "w": "at the moment",
+     "p": "phr",
+     "ipa": "æt ðə ˈməʊmənt",
+     "vi": "lúc này, hiện giờ",
+     "fam": "—",
+     "col": [
+      "I'm busy at the moment.",
+      "at the moment"
+     ],
+     "ex": "Sorry, I can't talk at the moment.",
+     "exv": "Xin lỗi, giờ tôi không nói chuyện được."
+    },
+    {
+     "w": "the day after tomorrow",
+     "p": "phr",
+     "ipa": "ðə deɪ ˈɑːftə təˈmɒrəʊ",
+     "vi": "ngày kia",
+     "fam": "—",
+     "col": [
+      "the day after tomorrow",
+      "the day before yesterday"
+     ],
+     "ex": "Let's meet the day after tomorrow.",
+     "exv": "Mình gặp nhau vào ngày kia nhé."
+    },
+    {
+     "w": "twice a week",
+     "p": "phr",
+     "ipa": "twaɪs ə wiːk",
+     "vi": "hai lần một tuần",
+     "fam": "—",
+     "col": [
+      "once a week",
+      "twice a month",
+      "three times a year"
+     ],
+     "ex": "I play badminton twice a week.",
+     "exv": "Tôi chơi cầu lông hai lần một tuần."
+    },
+    {
+     "w": "ago",
+     "p": "adv",
+     "ipa": "əˈɡəʊ",
+     "vi": "cách đây (… trước)",
+     "fam": "—",
+     "col": [
+      "two days ago",
+      "a long time ago",
+      "a week ago"
+     ],
+     "ex": "I met him three years ago.",
+     "exv": "Tôi gặp anh ấy cách đây ba năm."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Are you free this weekend? Do you want to meet for coffee?",
+     "Cuối tuần này bạn rảnh không? Đi cà phê nhé?"
+    ],
+    [
+     "B",
+     "I'm busy on Saturday. I have a dentist appointment.",
+     "Thứ Bảy tôi bận, tôi có hẹn nha sĩ."
+    ],
+    [
+     "A",
+     "How about Sunday at 9 a.m.?",
+     "Thế chủ nhật lúc 9 giờ sáng thì sao?"
+    ],
+    [
+     "B",
+     "Sunday is fine. Can I come over to your place?",
+     "Chủ nhật được. Tôi sang nhà bạn nhé?"
+    ],
+    [
+     "A",
+     "Sure. And please be on time this time!",
+     "Được. Lần này nhớ đến đúng giờ nhé!"
+    ],
+    [
+     "B",
+     "Don't worry. I'll see you soon.",
+     "Đừng lo. Hẹn sớm gặp lại."
+    ]
+   ],
+   "task": "Viết 5–6 câu về lịch hẹn tuần tới của bạn: gặp ai, ngày nào, mấy giờ (at/on/in), có hẹn nào bị cancel hay put off không. Dùng hiện tại tiếp diễn cho kế hoạch (I'm meeting…) và một cụm tần suất như twice a week."
+  },
+  "14": {
+   "gnote": "Have + danh từ diễn tả hoạt động (have a look, have a word, have lunch); take + danh từ (take notes, take a course, take the bus). Hỏi thời gian cần: How long does it take to + V? – It takes about 10 minutes. Have to + V = phải làm gì.",
+   "items": [
+    {
+     "w": "take",
+     "p": "v",
+     "ipa": "teɪk",
+     "vi": "lấy, cầm; chụp; mất (thời gian); đi (xe)",
+     "vv": "chụp",
+     "fam": "taker (n)",
+     "f": [
+      "takes",
+      "taking",
+      "took",
+      "taken"
+     ],
+     "o": "a photo of the screen",
+     "ov": "ảnh màn hình",
+     "col": [
+      "take a photo",
+      "take notes",
+      "it takes + time"
+     ],
+     "ex": "It takes about ten minutes to set up a new mouse.",
+     "exv": "Lắp một con chuột mới mất khoảng mười phút."
+    },
+    {
+     "w": "have a look",
+     "p": "v",
+     "ipa": "hæv ə lʊk",
+     "vi": "xem qua, xem thử",
+     "vv": "xem qua",
+     "fam": "—",
+     "f": [
+      "has a look",
+      "having a look",
+      "had a look",
+      "had a look"
+     ],
+     "o": "at the problem",
+     "ov": "vấn đề",
+     "np": 1,
+     "col": [
+      "have a look at sth",
+      "have a quick look"
+     ],
+     "ex": "Let me have a look at your laptop.",
+     "exv": "Để tôi xem qua laptop của bạn."
+    },
+    {
+     "w": "have a word with",
+     "p": "v",
+     "ipa": "hæv ə wɜːd wɪð",
+     "vi": "nói chuyện nhanh với",
+     "vv": "nói chuyện với",
+     "fam": "—",
+     "f": [
+      "has a word with",
+      "having a word with",
+      "had a word with",
+      "had a word with"
+     ],
+     "o": "my manager",
+     "ov": "quản lý",
+     "np": 1,
+     "col": [
+      "have a word with sb",
+      "have a quick word"
+     ],
+     "ex": "Can I have a word with you after the meeting?",
+     "exv": "Sau buổi họp tôi nói chuyện với bạn một chút được không?"
+    },
+    {
+     "w": "take notes",
+     "p": "v",
+     "ipa": "teɪk nəʊts",
+     "vi": "ghi chép",
+     "vv": "ghi chép",
+     "fam": "note (n/v) · notebook (n)",
+     "f": [
+      "takes notes",
+      "taking notes",
+      "took notes",
+      "taken notes"
+     ],
+     "o": "in the meeting",
+     "ov": "trong cuộc họp",
+     "np": 1,
+     "col": [
+      "take notes in class",
+      "take notes on sth"
+     ],
+     "ex": "I always take notes when a user explains a problem.",
+     "exv": "Tôi luôn ghi chép khi người dùng mô tả sự cố."
+    },
+    {
+     "w": "take a course",
+     "p": "v",
+     "ipa": "teɪk ə kɔːs",
+     "vi": "tham gia một khoá học",
+     "vv": "học một khoá",
+     "fam": "course (n)",
+     "f": [
+      "takes a course",
+      "taking a course",
+      "took a course",
+      "taken a course"
+     ],
+     "o": "in networking",
+     "ov": "về mạng máy tính",
+     "np": 1,
+     "col": [
+      "take an online course",
+      "take a course in sth"
+     ],
+     "ex": "I'm taking an English course in the evenings.",
+     "exv": "Tôi đang học một khoá tiếng Anh buổi tối."
+    },
+    {
+     "w": "take the bus",
+     "p": "v",
+     "ipa": "teɪk ðə bʌs",
+     "vi": "đi xe buýt",
+     "vv": "đi xe buýt",
+     "fam": "—",
+     "f": [
+      "takes the bus",
+      "taking the bus",
+      "took the bus",
+      "taken the bus"
+     ],
+     "o": "to work",
+     "ov": "đi làm",
+     "np": 1,
+     "col": [
+      "take the bus to work",
+      "take a taxi",
+      "take the train"
+     ],
+     "ex": "When it rains, I take the bus to work.",
+     "exv": "Khi trời mưa, tôi đi xe buýt đi làm."
+    },
+    {
+     "w": "How long does it take?",
+     "p": "phr",
+     "ipa": "haʊ lɒŋ dʌz ɪt teɪk",
+     "vi": "Mất bao lâu?",
+     "fam": "—",
+     "col": [
+      "How long does it take to + V?",
+      "It takes about …"
+     ],
+     "ex": "How long does it take to install Windows?",
+     "exv": "Cài Windows mất bao lâu?"
+    },
+    {
+     "w": "Do you have a moment?",
+     "p": "phr",
+     "ipa": "duː juː hæv ə ˈməʊmənt",
+     "vi": "Bạn có rảnh một chút không?",
+     "fam": "—",
+     "col": [
+      "Have you got a moment?",
+      "Just a moment."
+     ],
+     "ex": "Do you have a moment? My screen is black.",
+     "exv": "Bạn rảnh chút không? Màn hình tôi bị đen."
+    },
+    {
+     "w": "have to",
+     "p": "phr",
+     "ipa": "hæv tə",
+     "vi": "phải (làm gì)",
+     "fam": "—",
+     "col": [
+      "have to + V",
+      "don't have to",
+      "had to"
+     ],
+     "ex": "I have to finish this ticket before five.",
+     "exv": "Tôi phải xong ticket này trước năm giờ."
+    },
+    {
+     "w": "have got",
+     "p": "phr",
+     "ipa": "hæv ɡɒt",
+     "vi": "có (Anh-Anh, văn nói)",
+     "fam": "—",
+     "col": [
+      "I've got …",
+      "Have you got …?",
+      "I've got a cold."
+     ],
+     "ex": "I've got two monitors on my desk.",
+     "exv": "Tôi có hai màn hình trên bàn."
+    },
+    {
+     "w": "Have a good weekend!",
+     "p": "phr",
+     "ipa": "hæv ə ɡʊd ˌwiːkˈend",
+     "vi": "Cuối tuần vui vẻ!",
+     "fam": "—",
+     "col": [
+      "Have a good day!",
+      "Have a good trip!",
+      "You too!"
+     ],
+     "ex": "\"Have a good weekend!\" \"Thanks, you too!\"",
+     "exv": "\"Cuối tuần vui vẻ nhé!\" \"Cảm ơn, bạn cũng thế!\""
+    },
+    {
+     "w": "lunch break",
+     "p": "n",
+     "ipa": "lʌntʃ breɪk",
+     "vi": "giờ nghỉ trưa",
+     "fam": "—",
+     "col": [
+      "on my lunch break",
+      "a one-hour lunch break"
+     ],
+     "ex": "Our lunch break is from 12 to 1.",
+     "exv": "Giờ nghỉ trưa của chúng tôi từ 12 đến 1 giờ."
+    },
+    {
+     "w": "exam",
+     "p": "n",
+     "ipa": "ɪɡˈzæm",
+     "vi": "kỳ thi, bài thi",
+     "fam": "examine (v) · examination (n)",
+     "col": [
+      "take an exam",
+      "pass an exam",
+      "fail an exam"
+     ],
+     "ex": "I'm taking a networking exam next month.",
+     "exv": "Tháng sau tôi thi chứng chỉ mạng."
+    },
+    {
+     "w": "screenshot",
+     "p": "n",
+     "ipa": "ˈskriːnʃɒt",
+     "vi": "ảnh chụp màn hình",
+     "fam": "—",
+     "col": [
+      "take a screenshot",
+      "send a screenshot"
+     ],
+     "ex": "Please take a screenshot and send it to me.",
+     "exv": "Bạn chụp màn hình rồi gửi cho tôi nhé."
+    },
+    {
+     "w": "taxi",
+     "p": "n",
+     "ipa": "ˈtæksi",
+     "vi": "xe taxi",
+     "fam": "—",
+     "col": [
+      "take a taxi",
+      "call a taxi",
+      "a taxi driver"
+     ],
+     "ex": "It's late, so I'll take a taxi home.",
+     "exv": "Muộn rồi nên tôi sẽ đi taxi về nhà."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Hi, do you have a moment? Outlook is very slow.",
+     "Chào bạn, bạn rảnh chút không? Outlook chạy chậm quá."
+    ],
+    [
+     "B",
+     "Sure. Can you take a screenshot of the error?",
+     "Được. Bạn chụp màn hình lỗi được không?"
+    ],
+    [
+     "A",
+     "Here it is. How long does it take to fix?",
+     "Đây. Sửa mất bao lâu vậy?"
+    ],
+    [
+     "B",
+     "Let me have a look… It takes about twenty minutes.",
+     "Để tôi xem qua… Mất khoảng hai mươi phút."
+    ],
+    [
+     "A",
+     "OK. I have to go to a meeting now. I'll take notes on paper.",
+     "Được. Giờ tôi phải đi họp, tôi sẽ ghi chép ra giấy."
+    ],
+    [
+     "B",
+     "No problem. I'll have it ready after your lunch break.",
+     "Không sao. Sau giờ nghỉ trưa của bạn là xong."
+    ]
+   ],
+   "task": "Viết 6 câu về một ngày làm việc, mỗi câu dùng một cụm với have hoặc take (have a look, have a word with, take notes, take the bus, take a screenshot…) và ít nhất một câu How long does it take…? / It takes…."
+  },
+  "15": {
+   "gnote": "Nói về thời tiết dùng It: It's sunny. It's raining. What's the weather like? Phương tiện: by bus / by motorbike / by taxi, nhưng on foot (đi bộ). Hỏi: How do you get to work?",
+   "items": [
+    {
+     "w": "travel",
+     "p": "v",
+     "ipa": "ˈtrævl",
+     "vi": "đi lại, du lịch",
+     "vv": "đi",
+     "fam": "travel (n) · traveller (n)",
+     "f": [
+      "travels",
+      "travelling",
+      "travelled",
+      "travelled"
+     ],
+     "o": "around the city by motorbike",
+     "ov": "quanh thành phố bằng xe máy",
+     "np": 1,
+     "col": [
+      "travel to work",
+      "travel by train",
+      "travel abroad"
+     ],
+     "ex": "I travel to work by motorbike every day.",
+     "exv": "Ngày nào tôi cũng đi làm bằng xe máy."
+    },
+    {
+     "w": "ride",
+     "p": "v",
+     "ipa": "raɪd",
+     "vi": "đi (xe máy, xe đạp), cưỡi",
+     "vv": "đi",
+     "fam": "ride (n) · rider (n)",
+     "f": [
+      "rides",
+      "riding",
+      "rode",
+      "ridden"
+     ],
+     "o": "my motorbike to work",
+     "ov": "xe máy đi làm",
+     "np": 1,
+     "col": [
+      "ride a bike",
+      "ride a motorbike",
+      "give sb a ride"
+     ],
+     "ex": "I ride my bike to the office when the weather is nice.",
+     "exv": "Khi thời tiết đẹp tôi đạp xe đến văn phòng."
+    },
+    {
+     "w": "catch",
+     "p": "v",
+     "ipa": "kætʃ",
+     "vi": "bắt (xe), kịp (chuyến)",
+     "vv": "bắt",
+     "fam": "—",
+     "f": [
+      "catches",
+      "catching",
+      "caught",
+      "caught"
+     ],
+     "o": "the bus near my house",
+     "ov": "xe buýt gần nhà",
+     "np": 1,
+     "col": [
+      "catch a bus",
+      "catch a train",
+      "catch a flight"
+     ],
+     "ex": "I catch the 7:15 bus to work.",
+     "exv": "Tôi bắt chuyến xe buýt 7 giờ 15 đi làm."
+    },
+    {
+     "w": "miss",
+     "p": "v",
+     "ipa": "mɪs",
+     "vi": "lỡ, nhỡ (chuyến)",
+     "vv": "lỡ",
+     "fam": "missing (adj)",
+     "f": [
+      "misses",
+      "missing",
+      "missed",
+      "missed"
+     ],
+     "o": "the last train",
+     "ov": "chuyến tàu cuối",
+     "np": 1,
+     "col": [
+      "miss the bus",
+      "miss a flight",
+      "miss a meeting"
+     ],
+     "ex": "Hurry up, or we will miss the train!",
+     "exv": "Nhanh lên, không thì mình lỡ tàu!"
+    },
+    {
+     "w": "walk",
+     "p": "v",
+     "ipa": "wɔːk",
+     "vi": "đi bộ",
+     "fam": "walk (n) · walker (n)",
+     "f": [
+      "walks",
+      "walking",
+      "walked",
+      "walked"
+     ],
+     "o": "to the office",
+     "ov": "đến văn phòng",
+     "np": 1,
+     "col": [
+      "walk to work",
+      "go for a walk",
+      "walk the dog"
+     ],
+     "ex": "It only takes ten minutes to walk to the station.",
+     "exv": "Đi bộ ra ga chỉ mất mười phút."
+    },
+    {
+     "w": "park",
+     "p": "v",
+     "ipa": "pɑːk",
+     "vi": "đỗ xe",
+     "vv": "đỗ",
+     "fam": "parking (n) · car park (n)",
+     "f": [
+      "parks",
+      "parking",
+      "parked",
+      "parked"
+     ],
+     "o": "the car near the office",
+     "ov": "xe ô tô gần văn phòng",
+     "col": [
+      "park the car",
+      "a parking space",
+      "no parking"
+     ],
+     "ex": "Where can I park my motorbike?",
+     "exv": "Tôi có thể gửi xe máy ở đâu?"
+    },
+    {
+     "w": "hire",
+     "p": "v",
+     "ipa": "ˈhaɪə",
+     "vi": "thuê (xe…)",
+     "vv": "thuê",
+     "fam": "hire (n)",
+     "f": [
+      "hires",
+      "hiring",
+      "hired",
+      "hired"
+     ],
+     "o": "a car for the trip",
+     "ov": "ô tô cho chuyến đi",
+     "col": [
+      "hire a car",
+      "hire a bike",
+      "car hire"
+     ],
+     "ex": "We hired a car for our trip to Da Lat.",
+     "exv": "Chúng tôi thuê ô tô cho chuyến đi Đà Lạt."
+    },
+    {
+     "w": "weather",
+     "p": "n",
+     "ipa": "ˈweðə",
+     "vi": "thời tiết",
+     "fam": "—",
+     "col": [
+      "good weather",
+      "the weather forecast",
+      "bad weather"
+     ],
+     "ex": "The weather in Hanoi is cold in January.",
+     "exv": "Thời tiết Hà Nội tháng Một lạnh."
+    },
+    {
+     "w": "sunny",
+     "p": "adj",
+     "ipa": "ˈsʌni",
+     "vi": "nắng",
+     "fam": "sun (n)",
+     "col": [
+      "a sunny day",
+      "sunny and hot",
+      "It's sunny."
+     ],
+     "ex": "It's sunny today. Let's eat outside.",
+     "exv": "Hôm nay trời nắng, mình ăn ngoài trời đi."
+    },
+    {
+     "w": "humid",
+     "p": "adj",
+     "ipa": "ˈhjuːmɪd",
+     "vi": "nồm, ẩm",
+     "fam": "humidity (n)",
+     "col": [
+      "hot and humid",
+      "very humid"
+     ],
+     "ex": "Saigon is hot and humid in April.",
+     "exv": "Tháng Tư Sài Gòn nóng và ẩm."
+    },
+    {
+     "w": "heavy rain",
+     "p": "n",
+     "ipa": "ˈhevi reɪn",
+     "vi": "mưa to",
+     "fam": "rainy (adj) · rain (v)",
+     "col": [
+      "heavy rain",
+      "in the rain",
+      "It's raining."
+     ],
+     "ex": "There's heavy rain, so the roads are flooded.",
+     "exv": "Mưa to nên đường bị ngập."
+    },
+    {
+     "w": "traffic jam",
+     "p": "n",
+     "ipa": "ˈtræfɪk dʒæm",
+     "vi": "tắc đường",
+     "fam": "traffic (n)",
+     "col": [
+      "be stuck in a traffic jam",
+      "a bad traffic jam"
+     ],
+     "ex": "Sorry I'm late. There was a traffic jam.",
+     "exv": "Xin lỗi tôi đến muộn, đường bị tắc."
+    },
+    {
+     "w": "journey",
+     "p": "n",
+     "ipa": "ˈdʒɜːni",
+     "vi": "chuyến đi, quãng đường",
+     "fam": "—",
+     "col": [
+      "a long journey",
+      "the journey to work",
+      "Have a good journey!"
+     ],
+     "ex": "My journey to work takes forty minutes.",
+     "exv": "Đường đi làm của tôi mất bốn mươi phút."
+    },
+    {
+     "w": "umbrella",
+     "p": "n",
+     "ipa": "ʌmˈbrelə",
+     "vi": "cái ô",
+     "fam": "—",
+     "col": [
+      "take an umbrella",
+      "open an umbrella"
+     ],
+     "ex": "Take an umbrella. It might rain later.",
+     "exv": "Mang ô đi, lát có thể mưa đấy."
+    },
+    {
+     "w": "What's the weather like?",
+     "p": "phr",
+     "ipa": "wɒts ðə ˈweðə laɪk",
+     "vi": "Thời tiết thế nào?",
+     "fam": "—",
+     "col": [
+      "What's the weather like in …?",
+      "What's it like outside?"
+     ],
+     "ex": "What's the weather like in Da Nang today?",
+     "exv": "Hôm nay thời tiết Đà Nẵng thế nào?"
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "What's the weather like outside?",
+     "Ngoài trời thời tiết thế nào?"
+    ],
+    [
+     "B",
+     "It's raining. There's heavy rain on Nguyen Trai Street.",
+     "Trời đang mưa. Đường Nguyễn Trãi mưa to lắm."
+    ],
+    [
+     "A",
+     "Oh no. I usually ride my motorbike home.",
+     "Ôi không. Tôi thường đi xe máy về nhà."
+    ],
+    [
+     "B",
+     "Why not take a taxi? There may be a traffic jam.",
+     "Sao không đi taxi? Có thể đang tắc đường đấy."
+    ],
+    [
+     "A",
+     "Good idea. I can park my bike here tonight.",
+     "Ý hay. Tối nay tôi gửi xe ở đây."
+    ],
+    [
+     "B",
+     "And take my umbrella. Have a good journey!",
+     "Cầm ô của tôi đi. Đi đường cẩn thận nhé!"
+    ]
+   ],
+   "task": "Viết 5–6 câu về cách bạn đi làm: phương tiện (by motorbike / by bus / on foot), quãng đường mất bao lâu (It takes…), điều gì xảy ra khi thời tiết xấu (heavy rain, traffic jam, miss the bus). Dùng It's + tính từ thời tiết."
+  },
+  "16": {
+   "gnote": "Make thường đi với việc tạo ra cái gì (make a list, make coffee, make a mistake, make a decision); do đi với công việc/nhiệm vụ chung (do the paperwork, do a backup, do your best). Câu hỏi với do: What do you do? Did you do it?",
+   "items": [
+    {
+     "w": "make",
+     "p": "v",
+     "ipa": "meɪk",
+     "vi": "làm, tạo ra, lập",
+     "vv": "lập",
+     "fam": "maker (n) · make (n)",
+     "f": [
+      "makes",
+      "making",
+      "made",
+      "made"
+     ],
+     "o": "a to-do list",
+     "ov": "danh sách việc cần làm",
+     "col": [
+      "make a mistake",
+      "make a decision",
+      "make a list"
+     ],
+     "ex": "I make a to-do list before I open my emails.",
+     "exv": "Tôi lập danh sách việc cần làm trước khi mở email."
+    },
+    {
+     "w": "do",
+     "p": "v",
+     "ipa": "duː",
+     "vi": "làm",
+     "vv": "làm",
+     "fam": "doer (n)",
+     "f": [
+      "does",
+      "doing",
+      "did",
+      "done"
+     ],
+     "o": "the paperwork",
+     "ov": "giấy tờ",
+     "col": [
+      "do the paperwork",
+      "do a good job",
+      "do business"
+     ],
+     "ex": "I do the paperwork for new laptops on Fridays.",
+     "exv": "Thứ Sáu tôi làm giấy tờ cho laptop mới."
+    },
+    {
+     "w": "make a decision",
+     "p": "v",
+     "ipa": "meɪk ə dɪˈsɪʒn",
+     "vi": "ra quyết định",
+     "vv": "ra quyết định",
+     "fam": "decide (v) · decisive (adj)",
+     "f": [
+      "makes a decision",
+      "making a decision",
+      "made a decision",
+      "made a decision"
+     ],
+     "o": "about the new laptops",
+     "ov": "về laptop mới",
+     "np": 1,
+     "col": [
+      "make a quick decision",
+      "make the right decision"
+     ],
+     "ex": "My manager makes the final decision about software.",
+     "exv": "Quản lý của tôi quyết định cuối cùng về phần mềm."
+    },
+    {
+     "w": "do business with",
+     "p": "v",
+     "ipa": "duː ˈbɪznəs wɪð",
+     "vi": "làm ăn với",
+     "vv": "làm ăn với",
+     "fam": "business (n) · businessman (n)",
+     "f": [
+      "does business with",
+      "doing business with",
+      "did business with",
+      "done business with"
+     ],
+     "o": "a Japanese company",
+     "ov": "một công ty Nhật",
+     "np": 1,
+     "col": [
+      "do business with sb",
+      "do business online"
+     ],
+     "ex": "We do business with three suppliers in Singapore.",
+     "exv": "Chúng tôi làm ăn với ba nhà cung cấp ở Singapore."
+    },
+    {
+     "w": "make an appointment",
+     "p": "v",
+     "ipa": "meɪk ən əˈpɔɪntmənt",
+     "vi": "đặt lịch hẹn",
+     "vv": "đặt hẹn",
+     "fam": "appointment (n)",
+     "f": [
+      "makes an appointment",
+      "making an appointment",
+      "made an appointment",
+      "made an appointment"
+     ],
+     "o": "with the dentist",
+     "ov": "với nha sĩ",
+     "np": 1,
+     "col": [
+      "make an appointment with sb",
+      "make an appointment for sth"
+     ],
+     "ex": "I need to make an appointment with the bank.",
+     "exv": "Tôi cần đặt lịch hẹn với ngân hàng."
+    },
+    {
+     "w": "make a photocopy",
+     "p": "v",
+     "ipa": "meɪk ə ˈfəʊtəʊkɒpi",
+     "vi": "photo, sao chụp",
+     "vv": "photo",
+     "fam": "photocopy (v) · photocopier (n)",
+     "f": [
+      "makes a photocopy",
+      "making a photocopy",
+      "made a photocopy",
+      "made a photocopy"
+     ],
+     "o": "of the contract",
+     "ov": "hợp đồng",
+     "np": 1,
+     "col": [
+      "make a photocopy of sth",
+      "make two copies"
+     ],
+     "ex": "Can you make a photocopy of my ID card?",
+     "exv": "Bạn photo giúp tôi thẻ căn cước được không?"
+    },
+    {
+     "w": "do a backup",
+     "p": "v",
+     "ipa": "duː ə ˈbækʌp",
+     "vi": "sao lưu (dữ liệu)",
+     "vv": "sao lưu",
+     "fam": "back up (v) · backup (n)",
+     "f": [
+      "does a backup",
+      "doing a backup",
+      "did a backup",
+      "done a backup"
+     ],
+     "o": "of the server",
+     "ov": "máy chủ",
+     "np": 1,
+     "col": [
+      "do a full backup",
+      "do a backup of sth"
+     ],
+     "ex": "We do a backup of all files every Friday night.",
+     "exv": "Tối thứ Sáu nào chúng tôi cũng sao lưu toàn bộ tệp."
+    },
+    {
+     "w": "make a mistake",
+     "p": "phr",
+     "ipa": "meɪk ə mɪˈsteɪk",
+     "vi": "mắc lỗi",
+     "fam": "mistaken (adj)",
+     "col": [
+      "make a big mistake",
+      "by mistake",
+      "make the same mistake"
+     ],
+     "ex": "Sorry, I made a mistake in the email.",
+     "exv": "Xin lỗi, tôi viết nhầm trong email."
+    },
+    {
+     "w": "do your best",
+     "p": "phr",
+     "ipa": "duː jɔː best",
+     "vi": "cố gắng hết sức",
+     "fam": "—",
+     "col": [
+      "I'll do my best.",
+      "do your best to + V"
+     ],
+     "ex": "I'll do my best to fix it today.",
+     "exv": "Tôi sẽ cố hết sức sửa xong trong hôm nay."
+    },
+    {
+     "w": "make a mess",
+     "p": "phr",
+     "ipa": "meɪk ə mes",
+     "vi": "bày bừa, làm lộn xộn",
+     "fam": "messy (adj)",
+     "col": [
+      "make a mess of sth",
+      "a terrible mess"
+     ],
+     "ex": "Please don't make a mess in the server room.",
+     "exv": "Đừng bày bừa trong phòng máy chủ nhé."
+    },
+    {
+     "w": "make friends",
+     "p": "phr",
+     "ipa": "meɪk frendz",
+     "vi": "kết bạn",
+     "fam": "friendly (adj) · friendship (n)",
+     "col": [
+      "make friends with sb",
+      "make new friends"
+     ],
+     "ex": "I made friends with people from other departments.",
+     "exv": "Tôi kết bạn với mọi người ở các phòng khác."
+    },
+    {
+     "w": "make sure",
+     "p": "phr",
+     "ipa": "meɪk ʃɔː",
+     "vi": "đảm bảo, chắc chắn rằng",
+     "fam": "—",
+     "col": [
+      "make sure (that) …",
+      "make sure to + V"
+     ],
+     "ex": "Make sure you save your work before you leave.",
+     "exv": "Nhớ lưu bài trước khi về nhé."
+    },
+    {
+     "w": "paperwork",
+     "p": "n",
+     "ipa": "ˈpeɪpəwɜːk",
+     "vi": "giấy tờ, thủ tục giấy",
+     "fam": "paper (n)",
+     "col": [
+      "do the paperwork",
+      "a lot of paperwork"
+     ],
+     "ex": "There is too much paperwork for one new laptop.",
+     "exv": "Một cái laptop mới mà nhiều giấy tờ quá."
+    },
+    {
+     "w": "photocopier",
+     "p": "n",
+     "ipa": "ˈfəʊtəʊkɒpiə",
+     "vi": "máy photo",
+     "fam": "photocopy (n/v)",
+     "col": [
+      "use the photocopier",
+      "the photocopier is jammed"
+     ],
+     "ex": "The photocopier on the second floor is out of paper.",
+     "exv": "Máy photo tầng hai hết giấy rồi."
+    },
+    {
+     "w": "form",
+     "p": "n",
+     "ipa": "fɔːm",
+     "vi": "mẫu đơn, biểu mẫu",
+     "fam": "—",
+     "col": [
+      "fill in a form",
+      "an online form",
+      "a request form"
+     ],
+     "ex": "Please fill in this form for a new account.",
+     "exv": "Vui lòng điền mẫu này để tạo tài khoản mới."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "What are you doing? You look busy.",
+     "Bạn đang làm gì thế? Trông bận quá."
+    ],
+    [
+     "B",
+     "I'm doing the paperwork for the new laptops. I made a mistake on the form.",
+     "Tôi đang làm giấy tờ cho laptop mới. Tôi điền nhầm mẫu đơn."
+    ],
+    [
+     "A",
+     "Do you need a copy? I can make a photocopy for you.",
+     "Bạn cần bản sao không? Tôi photo giúp bạn."
+    ],
+    [
+     "B",
+     "Thanks! And did you do a backup of the server last night?",
+     "Cảm ơn! Mà tối qua bạn đã sao lưu máy chủ chưa?"
+    ],
+    [
+     "A",
+     "Yes, I did. I always make sure it finishes before I go home.",
+     "Rồi. Tôi luôn đảm bảo nó chạy xong trước khi về."
+    ],
+    [
+     "B",
+     "Great. Let's make a to-do list for tomorrow.",
+     "Tốt. Mình lập danh sách việc cho ngày mai nhé."
+    ]
+   ],
+   "task": "Viết 6 câu về công việc của bạn trong tuần, chia đôi: 3 câu với make (make a list, make a decision, make a mistake…) và 3 câu với do (do the paperwork, do a backup, do your best…). Gạch chân để phân biệt make/do."
+  },
+  "17": {
+   "gnote": "Tính từ cảm xúc sau be/feel: I am nervous. I feel proud. Tính từ + giới từ: worried about, angry with sb, proud of, excited about. Enjoy + V-ing: I enjoy talking with my colleagues.",
+   "items": [
+    {
+     "w": "worry",
+     "p": "v",
+     "ipa": "ˈwʌri",
+     "vi": "lo lắng",
+     "vv": "lo",
+     "fam": "worry (n) · worried (adj) · worrying (adj)",
+     "f": [
+      "worries",
+      "worrying",
+      "worried",
+      "worried"
+     ],
+     "o": "about my exam",
+     "ov": "về kỳ thi",
+     "np": 1,
+     "col": [
+      "worry about sth",
+      "Don't worry.",
+      "nothing to worry about"
+     ],
+     "ex": "Don't worry about the server. It's OK now.",
+     "exv": "Đừng lo về máy chủ, giờ ổn rồi."
+    },
+    {
+     "w": "enjoy",
+     "p": "v",
+     "ipa": "ɪnˈdʒɔɪ",
+     "vi": "thích, tận hưởng",
+     "vv": "tận hưởng",
+     "fam": "enjoyment (n) · enjoyable (adj)",
+     "f": [
+      "enjoys",
+      "enjoying",
+      "enjoyed",
+      "enjoyed"
+     ],
+     "o": "my free time",
+     "ov": "thời gian rảnh",
+     "np": 1,
+     "col": [
+      "enjoy + V-ing",
+      "enjoy yourself",
+      "enjoy the weekend"
+     ],
+     "ex": "I really enjoy working with my team.",
+     "exv": "Tôi thật sự thích làm việc với nhóm mình."
+    },
+    {
+     "w": "relax",
+     "p": "v",
+     "ipa": "rɪˈlæks",
+     "vi": "thư giãn",
+     "fam": "relaxation (n) · relaxed (adj) · relaxing (adj)",
+     "f": [
+      "relaxes",
+      "relaxing",
+      "relaxed",
+      "relaxed"
+     ],
+     "o": "with some music",
+     "ov": "với chút âm nhạc",
+     "np": 1,
+     "col": [
+      "relax at home",
+      "try to relax",
+      "feel relaxed"
+     ],
+     "ex": "I relax with a cup of tea after a long day.",
+     "exv": "Tôi thư giãn với tách trà sau một ngày dài."
+    },
+    {
+     "w": "laugh",
+     "p": "v",
+     "ipa": "lɑːf",
+     "vi": "cười (thành tiếng)",
+     "vv": "cười",
+     "fam": "laugh (n) · laughter (n)",
+     "f": [
+      "laughs",
+      "laughing",
+      "laughed",
+      "laughed"
+     ],
+     "o": "at my friend's jokes",
+     "ov": "chuyện cười của bạn",
+     "np": 1,
+     "col": [
+      "laugh at sth",
+      "make sb laugh",
+      "laugh a lot"
+     ],
+     "ex": "We laughed a lot at the team party.",
+     "exv": "Chúng tôi cười rất nhiều ở buổi tiệc nhóm."
+    },
+    {
+     "w": "cry",
+     "p": "v",
+     "ipa": "kraɪ",
+     "vi": "khóc",
+     "vv": "khóc",
+     "fam": "cry (n)",
+     "f": [
+      "cries",
+      "crying",
+      "cried",
+      "cried"
+     ],
+     "o": "at sad films",
+     "ov": "khi xem phim buồn",
+     "np": 1,
+     "col": [
+      "start to cry",
+      "cry for help",
+      "make sb cry"
+     ],
+     "ex": "My daughter cried when her cat was ill.",
+     "exv": "Con gái tôi khóc khi con mèo bị ốm."
+    },
+    {
+     "w": "calm down",
+     "p": "v",
+     "ipa": "kɑːm daʊn",
+     "vi": "bình tĩnh lại",
+     "vv": "bình tĩnh lại",
+     "fam": "calm (adj) · calmly (adv)",
+     "f": [
+      "calms down",
+      "calming down",
+      "calmed down",
+      "calmed down"
+     ],
+     "o": "after a long call",
+     "ov": "sau một cuộc gọi dài",
+     "np": 1,
+     "col": [
+      "calm down",
+      "calm sb down",
+      "Please calm down."
+     ],
+     "ex": "The user was angry, so I asked her to calm down.",
+     "exv": "Người dùng đang bực nên tôi bảo chị ấy bình tĩnh."
+    },
+    {
+     "w": "upset",
+     "p": "adj",
+     "ipa": "ʌpˈset",
+     "vi": "buồn bực, khó chịu",
+     "fam": "upset (v)",
+     "col": [
+      "be upset about sth",
+      "feel upset",
+      "very upset"
+     ],
+     "ex": "She was upset because she lost her files.",
+     "exv": "Chị ấy buồn vì bị mất tệp."
+    },
+    {
+     "w": "angry",
+     "p": "adj",
+     "ipa": "ˈæŋɡri",
+     "vi": "tức giận",
+     "fam": "anger (n) · angrily (adv)",
+     "col": [
+      "angry with sb",
+      "angry about sth",
+      "get angry"
+     ],
+     "ex": "Don't get angry with the printer. It's old!",
+     "exv": "Đừng giận cái máy in, nó cũ rồi mà!"
+    },
+    {
+     "w": "proud",
+     "p": "adj",
+     "ipa": "praʊd",
+     "vi": "tự hào",
+     "fam": "pride (n) · proudly (adv)",
+     "col": [
+      "proud of sb/sth",
+      "feel proud"
+     ],
+     "ex": "I'm proud of my team. We fixed everything.",
+     "exv": "Tôi tự hào về nhóm mình, chúng tôi sửa xong hết."
+    },
+    {
+     "w": "nervous",
+     "p": "adj",
+     "ipa": "ˈnɜːvəs",
+     "vi": "hồi hộp, lo",
+     "fam": "nervously (adv) · nerves (n)",
+     "col": [
+      "feel nervous",
+      "nervous about sth",
+      "a bit nervous"
+     ],
+     "ex": "I'm nervous about my English presentation.",
+     "exv": "Tôi hồi hộp về bài thuyết trình tiếng Anh."
+    },
+    {
+     "w": "excited",
+     "p": "adj",
+     "ipa": "ɪkˈsaɪtɪd",
+     "vi": "hào hứng",
+     "fam": "excite (v) · exciting (adj) · excitement (n)",
+     "col": [
+      "excited about sth",
+      "get excited",
+      "very excited"
+     ],
+     "ex": "We're excited about our trip to Phu Quoc.",
+     "exv": "Chúng tôi hào hứng với chuyến đi Phú Quốc."
+    },
+    {
+     "w": "disappointed",
+     "p": "adj",
+     "ipa": "ˌdɪsəˈpɔɪntɪd",
+     "vi": "thất vọng",
+     "fam": "disappoint (v) · disappointing (adj)",
+     "col": [
+      "disappointed with sth",
+      "feel disappointed"
+     ],
+     "ex": "I was disappointed with my new phone.",
+     "exv": "Tôi thất vọng với chiếc điện thoại mới."
+    },
+    {
+     "w": "bored",
+     "p": "adj",
+     "ipa": "bɔːd",
+     "vi": "chán",
+     "fam": "boring (adj) · boredom (n)",
+     "col": [
+      "get bored",
+      "bored with sth",
+      "feel bored"
+     ],
+     "ex": "I get bored when there are no tickets.",
+     "exv": "Tôi thấy chán khi không có ticket nào."
+    },
+    {
+     "w": "in a good mood",
+     "p": "phr",
+     "ipa": "ɪn ə ɡʊd muːd",
+     "vi": "tâm trạng vui",
+     "fam": "mood (n)",
+     "col": [
+      "be in a good mood",
+      "put sb in a good mood"
+     ],
+     "ex": "The boss is in a good mood today.",
+     "exv": "Hôm nay sếp đang vui."
+    },
+    {
+     "w": "stress",
+     "p": "n",
+     "ipa": "stres",
+     "vi": "sự căng thẳng",
+     "fam": "stressful (adj) · stress (v)",
+     "col": [
+      "under stress",
+      "reduce stress",
+      "a lot of stress"
+     ],
+     "ex": "Music helps me with stress after work.",
+     "exv": "Âm nhạc giúp tôi giảm căng thẳng sau giờ làm."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "You look a bit nervous. What's wrong?",
+     "Trông bạn hơi hồi hộp. Có chuyện gì vậy?"
+    ],
+    [
+     "B",
+     "I'm worried about my English exam on Friday.",
+     "Tôi lo về bài thi tiếng Anh vào thứ Sáu."
+    ],
+    [
+     "A",
+     "Don't worry. You study every day. I'm proud of you.",
+     "Đừng lo. Ngày nào bạn cũng học mà. Tôi tự hào về bạn."
+    ],
+    [
+     "B",
+     "Thanks. How do you relax when you feel stressed?",
+     "Cảm ơn. Bạn thư giãn thế nào khi thấy căng thẳng?"
+    ],
+    [
+     "A",
+     "I enjoy listening to music and watching funny videos.",
+     "Tôi thích nghe nhạc và xem video hài."
+    ],
+    [
+     "B",
+     "Good idea. A good laugh always puts me in a good mood.",
+     "Ý hay. Cười một trận luôn làm tôi vui lên."
+    ]
+   ],
+   "task": "Viết 5–6 câu về cảm xúc của bạn trong một tuần làm việc: khi nào bạn nervous / stressed / proud / bored, điều gì làm bạn lo (worry about), và bạn relax thế nào. Dùng tính từ + giới từ (worried about, proud of) và enjoy + V-ing."
+  },
+  "18": {
+   "gnote": "get có nhiều nghĩa: get + danh từ = nhận/lấy (get an email), get + tính từ = trở nên (get tired), get to + nơi chốn = đến (get to the office). go to + nơi chốn, go + V-ing cho hoạt động (go shopping). Quá khứ bất quy tắc: get → got, go → went.",
+   "items": [
+    {
+     "w": "get",
+     "p": "v",
+     "ipa": "ɡet",
+     "vi": "nhận, lấy, có được",
+     "vv": "nhận",
+     "fam": "—",
+     "f": [
+      "gets",
+      "getting",
+      "got",
+      "got"
+     ],
+     "o": "an email from my manager",
+     "ov": "email từ quản lý",
+     "np": 1,
+     "col": [
+      "get an email",
+      "get a new laptop",
+      "get tired"
+     ],
+     "ex": "I got a new laptop from IT this morning.",
+     "exv": "Sáng nay tôi nhận được một máy tính xách tay mới từ phòng IT."
+    },
+    {
+     "w": "get to",
+     "p": "v",
+     "ipa": "ˈɡet tuː",
+     "vi": "đến (nơi nào đó)",
+     "vv": "đến",
+     "fam": "—",
+     "f": [
+      "gets to",
+      "getting to",
+      "got to",
+      "got to"
+     ],
+     "o": "the head office",
+     "ov": "trụ sở chính",
+     "np": 1,
+     "col": [
+      "get to work",
+      "get to the office",
+      "How can I get to…?"
+     ],
+     "ex": "How do you get to work every morning?",
+     "exv": "Sáng nào bạn đi làm bằng cách nào?"
+    },
+    {
+     "w": "get back",
+     "p": "v",
+     "ipa": "ɡet ˈbæk",
+     "vi": "quay lại; phản hồi lại (sau)",
+     "vv": "phản hồi lại",
+     "fam": "—",
+     "f": [
+      "gets back",
+      "getting back",
+      "got back",
+      "got back"
+     ],
+     "o": "to the user",
+     "ov": "người dùng",
+     "np": 1,
+     "col": [
+      "get back to sb",
+      "get back to work",
+      "get back home"
+     ],
+     "ex": "I'll check and get back to you after lunch.",
+     "exv": "Tôi sẽ kiểm tra rồi phản hồi lại bạn sau bữa trưa."
+    },
+    {
+     "w": "go",
+     "p": "v",
+     "ipa": "ɡəʊ",
+     "vi": "đi",
+     "vv": "đi đến",
+     "fam": "—",
+     "f": [
+      "goes",
+      "going",
+      "went",
+      "gone"
+     ],
+     "o": "to the server room",
+     "ov": "phòng máy chủ",
+     "np": 1,
+     "col": [
+      "go to work",
+      "go home",
+      "go on a business trip"
+     ],
+     "ex": "I went to the server room to check the cables.",
+     "exv": "Tôi đã đến phòng máy chủ để kiểm tra dây cáp."
+    },
+    {
+     "w": "go out",
+     "p": "v",
+     "ipa": "ɡəʊ ˈaʊt",
+     "vi": "ra ngoài",
+     "fam": "outing (n)",
+     "f": [
+      "goes out",
+      "going out",
+      "went out",
+      "gone out"
+     ],
+     "o": "for lunch",
+     "ov": "ăn trưa",
+     "np": 1,
+     "col": [
+      "go out for lunch",
+      "go out for a coffee",
+      "go out with friends"
+     ],
+     "ex": "Do you want to go out for lunch today?",
+     "exv": "Hôm nay bạn có muốn ra ngoài ăn trưa không?"
+    },
+    {
+     "w": "go up",
+     "p": "v",
+     "ipa": "ɡəʊ ˈʌp",
+     "vi": "đi lên",
+     "vv": "lên",
+     "fam": "go down (v)",
+     "f": [
+      "goes up",
+      "going up",
+      "went up",
+      "gone up"
+     ],
+     "o": "to the third floor",
+     "ov": "tầng ba",
+     "np": 1,
+     "col": [
+      "go up the stairs",
+      "go up to the third floor",
+      "go up in the lift"
+     ],
+     "ex": "Go up to the third floor and turn left.",
+     "exv": "Đi lên tầng ba rồi rẽ trái."
+    },
+    {
+     "w": "get stuck",
+     "p": "v",
+     "ipa": "ɡet ˈstʌk",
+     "vi": "bị kẹt",
+     "fam": "stuck (adj)",
+     "f": [
+      "gets stuck",
+      "getting stuck",
+      "got stuck",
+      "got stuck"
+     ],
+     "o": "in the lift",
+     "ov": "trong thang máy",
+     "np": 1,
+     "col": [
+      "get stuck in traffic",
+      "get stuck in the lift",
+      "get stuck on a problem"
+     ],
+     "ex": "I got stuck in traffic, so I was late.",
+     "exv": "Tôi bị kẹt xe nên đến muộn."
+    },
+    {
+     "w": "lift",
+     "p": "n",
+     "ipa": "lɪft",
+     "vi": "thang máy",
+     "fam": "lift (v)",
+     "col": [
+      "take the lift",
+      "the lift is out of order",
+      "in the lift"
+     ],
+     "ex": "The lift is slow, so I use the stairs.",
+     "exv": "Thang máy chậm nên tôi đi cầu thang bộ."
+    },
+    {
+     "w": "floor",
+     "p": "n",
+     "ipa": "flɔː",
+     "vi": "tầng (nhà)",
+     "fam": "—",
+     "col": [
+      "on the second floor",
+      "the ground floor",
+      "the top floor"
+     ],
+     "ex": "The IT room is on the fifth floor.",
+     "exv": "Phòng IT ở tầng năm."
+    },
+    {
+     "w": "server room",
+     "p": "n",
+     "ipa": "ˈsɜːvə ruːm",
+     "vi": "phòng máy chủ",
+     "fam": "server (n)",
+     "col": [
+      "in the server room",
+      "lock the server room",
+      "the server room key"
+     ],
+     "ex": "Only IT staff can go into the server room.",
+     "exv": "Chỉ nhân viên IT mới được vào phòng máy chủ."
+    },
+    {
+     "w": "tired",
+     "p": "adj",
+     "ipa": "ˈtaɪəd",
+     "vi": "mệt",
+     "fam": "tiring (adj) · tiredness (n)",
+     "col": [
+      "get tired",
+      "feel tired",
+      "tired of sth"
+     ],
+     "ex": "I get tired after a long day of calls.",
+     "exv": "Tôi mệt sau một ngày dài nghe điện thoại."
+    },
+    {
+     "w": "late",
+     "p": "adj",
+     "ipa": "leɪt",
+     "vi": "muộn, trễ",
+     "fam": "lately (adv) · later (adv)",
+     "col": [
+      "be late for work",
+      "get home late",
+      "work late"
+     ],
+     "ex": "Sorry, I'm late. The bus was full.",
+     "exv": "Xin lỗi, tôi đến muộn. Xe buýt đầy người."
+    },
+    {
+     "w": "in a hurry",
+     "p": "phr",
+     "ipa": "ɪn ə ˈhʌri",
+     "vi": "vội vàng",
+     "fam": "hurry (v) · hurry (n)",
+     "col": [
+      "be in a hurry",
+      "leave in a hurry",
+      "in a hurry to get to work"
+     ],
+     "ex": "Sorry, I can't talk now. I'm in a hurry.",
+     "exv": "Xin lỗi, giờ tôi không nói chuyện được. Tôi đang vội."
+    },
+    {
+     "w": "security pass",
+     "p": "n",
+     "ipa": "sɪˈkjʊərəti pɑːs",
+     "vi": "thẻ ra vào",
+     "fam": "secure (adj) · security (n)",
+     "col": [
+      "show your security pass",
+      "forget your security pass",
+      "a lost security pass"
+     ],
+     "ex": "I forgot my security pass, so I can't get in.",
+     "exv": "Tôi quên thẻ ra vào nên không vào được."
+    },
+    {
+     "w": "business trip",
+     "p": "n",
+     "ipa": "ˈbɪznəs trɪp",
+     "vi": "chuyến công tác",
+     "fam": "—",
+     "col": [
+      "go on a business trip",
+      "be on a business trip",
+      "a short business trip"
+     ],
+     "ex": "My manager is on a business trip this week.",
+     "exv": "Tuần này quản lý của tôi đi công tác."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Hi Lan, you look tired. Are you OK?",
+     "Chào Lan, trông bạn mệt quá. Bạn ổn chứ?"
+    ],
+    [
+     "B",
+     "I got stuck in a traffic jam and got to work late.",
+     "Mình bị kẹt xe và đến chỗ làm muộn."
+    ],
+    [
+     "A",
+     "Oh no. By the way, did you get my email about the new laptop?",
+     "Ôi. À này, bạn đã nhận được email của mình về máy tính mới chưa?"
+    ],
+    [
+     "B",
+     "Yes, I did. Where do I get it?",
+     "Rồi. Mình nhận nó ở đâu?"
+    ],
+    [
+     "A",
+     "Go up to the fifth floor. It's in the server room.",
+     "Bạn lên tầng năm nhé. Nó ở trong phòng máy chủ."
+    ],
+    [
+     "B",
+     "Thanks. I'll go after lunch and get back to you.",
+     "Cảm ơn. Mình sẽ đi sau bữa trưa rồi báo lại bạn."
+    ]
+   ],
+   "task": "Viết 6 câu kể hôm qua bạn đi làm thế nào: bạn đến công ty (get to) lúc mấy giờ, có bị kẹt xe không (get stuck), bạn đi đâu trong văn phòng (go up / go to), bạn nhận được gì (get). Dùng thì quá khứ got / went."
+  },
+  "19": {
+   "gnote": "Nói về sở thích: enjoy / like / love + V-ing (I enjoy watching films). Present Continuous cho việc đang làm ngay lúc nói: I'm reading a novel now. listen TO music, nhưng watch TV (không có giới từ).",
+   "items": [
+    {
+     "w": "watch",
+     "p": "v",
+     "ipa": "wɒtʃ",
+     "vi": "xem",
+     "fam": "watch (n) · watcher (n)",
+     "f": [
+      "watches",
+      "watching",
+      "watched",
+      "watched"
+     ],
+     "o": "a film",
+     "ov": "một bộ phim",
+     "col": [
+      "watch TV",
+      "watch a film",
+      "watch the news"
+     ],
+     "ex": "We usually watch a film on Saturday night.",
+     "exv": "Tối thứ Bảy chúng tôi thường xem một bộ phim."
+    },
+    {
+     "w": "listen to",
+     "p": "v",
+     "ipa": "ˈlɪsn tuː",
+     "vi": "nghe",
+     "fam": "listener (n)",
+     "f": [
+      "listens to",
+      "listening to",
+      "listened to",
+      "listened to"
+     ],
+     "o": "music",
+     "ov": "nhạc",
+     "np": 1,
+     "col": [
+      "listen to music",
+      "listen to the radio",
+      "listen to a podcast"
+     ],
+     "ex": "I listen to music on my way home.",
+     "exv": "Tôi nghe nhạc trên đường về nhà."
+    },
+    {
+     "w": "play",
+     "p": "v",
+     "ipa": "pleɪ",
+     "vi": "chơi",
+     "fam": "player (n) · playful (adj)",
+     "f": [
+      "plays",
+      "playing",
+      "played",
+      "played"
+     ],
+     "o": "a video game",
+     "ov": "một trò chơi điện tử",
+     "col": [
+      "play video games",
+      "play the guitar",
+      "play with the kids"
+     ],
+     "ex": "My son plays video games after dinner.",
+     "exv": "Con trai tôi chơi trò chơi điện tử sau bữa tối."
+    },
+    {
+     "w": "chat",
+     "p": "v",
+     "ipa": "tʃæt",
+     "vi": "trò chuyện",
+     "fam": "chat (n) · chatty (adj)",
+     "f": [
+      "chats",
+      "chatting",
+      "chatted",
+      "chatted"
+     ],
+     "o": "online with my friends",
+     "ov": "trực tuyến với bạn bè",
+     "np": 1,
+     "col": [
+      "chat online",
+      "chat with friends",
+      "have a chat"
+     ],
+     "ex": "I chat with my cousins online every evening.",
+     "exv": "Tối nào tôi cũng trò chuyện trực tuyến với các anh chị em họ."
+    },
+    {
+     "w": "doze off",
+     "p": "v",
+     "ipa": "dəʊz ˈɒf",
+     "vi": "ngủ gật",
+     "fam": "doze (n) · dozy (adj)",
+     "f": [
+      "dozes off",
+      "dozing off",
+      "dozed off",
+      "dozed off"
+     ],
+     "o": "on the sofa",
+     "ov": "trên ghế sofa",
+     "np": 1,
+     "col": [
+      "doze off on the sofa",
+      "doze off in front of the TV",
+      "start to doze off"
+     ],
+     "ex": "I often doze off in front of the TV.",
+     "exv": "Tôi hay ngủ gật trước TV."
+    },
+    {
+     "w": "binge-watch",
+     "p": "v",
+     "ipa": "ˈbɪndʒ wɒtʃ",
+     "vi": "xem liền một mạch",
+     "vv": "xem liền",
+     "fam": "binge (n) · binge-watching (n)",
+     "f": [
+      "binge-watches",
+      "binge-watching",
+      "binge-watched",
+      "binge-watched"
+     ],
+     "o": "a TV series",
+     "ov": "một bộ phim truyền hình",
+     "col": [
+      "binge-watch a series",
+      "binge-watch a whole season",
+      "binge-watch at the weekend"
+     ],
+     "ex": "We binge-watched the whole series on Saturday.",
+     "exv": "Thứ Bảy chúng tôi xem liền một mạch cả bộ phim."
+    },
+    {
+     "w": "have a nap",
+     "p": "v",
+     "ipa": "hæv ə ˈnæp",
+     "vi": "chợp mắt, ngủ trưa",
+     "vv": "chợp mắt",
+     "fam": "nap (n, v)",
+     "f": [
+      "has a nap",
+      "having a nap",
+      "had a nap",
+      "had a nap"
+     ],
+     "o": "on the sofa",
+     "ov": "trên ghế sofa",
+     "np": 1,
+     "col": [
+      "have a short nap",
+      "have a nap after lunch",
+      "need a nap"
+     ],
+     "ex": "Grandpa has a nap every afternoon.",
+     "exv": "Chiều nào ông cũng chợp mắt một lát."
+    },
+    {
+     "w": "programme",
+     "p": "n",
+     "ipa": "ˈprəʊɡræm",
+     "vi": "chương trình (TV)",
+     "fam": "—",
+     "col": [
+      "a TV programme",
+      "a cooking programme",
+      "my favourite programme"
+     ],
+     "ex": "What's your favourite TV programme?",
+     "exv": "Chương trình TV yêu thích của bạn là gì?"
+    },
+    {
+     "w": "headphones",
+     "p": "n",
+     "ipa": "ˈhedfəʊnz",
+     "vi": "tai nghe",
+     "fam": "—",
+     "col": [
+      "wear headphones",
+      "wireless headphones",
+      "put on headphones"
+     ],
+     "ex": "I use headphones so I don't wake the baby.",
+     "exv": "Tôi dùng tai nghe để không đánh thức em bé."
+    },
+    {
+     "w": "magazine",
+     "p": "n",
+     "ipa": "ˌmæɡəˈziːn",
+     "vi": "tạp chí",
+     "fam": "—",
+     "col": [
+      "a fashion magazine",
+      "a tech magazine",
+      "read a magazine"
+     ],
+     "ex": "My sister buys a fashion magazine every month.",
+     "exv": "Chị tôi mua một cuốn tạp chí thời trang mỗi tháng."
+    },
+    {
+     "w": "free time",
+     "p": "n",
+     "ipa": "ˌfriː ˈtaɪm",
+     "vi": "thời gian rảnh",
+     "fam": "—",
+     "col": [
+      "in my free time",
+      "have free time",
+      "a lot of free time"
+     ],
+     "ex": "What do you do in your free time?",
+     "exv": "Lúc rảnh bạn làm gì?"
+    },
+    {
+     "w": "series",
+     "p": "n",
+     "ipa": "ˈsɪəriːz",
+     "vi": "phim bộ, loạt (chương trình)",
+     "fam": "—",
+     "col": [
+      "a TV series",
+      "a new series",
+      "watch a whole series"
+     ],
+     "ex": "We are watching a Korean series at the moment.",
+     "exv": "Dạo này chúng tôi đang xem một bộ phim Hàn."
+    },
+    {
+     "w": "hobby",
+     "p": "n",
+     "ipa": "ˈhɒbi",
+     "vi": "sở thích",
+     "fam": "—",
+     "col": [
+      "have a hobby",
+      "a new hobby",
+      "my favourite hobby"
+     ],
+     "ex": "Cooking is my favourite hobby.",
+     "exv": "Nấu ăn là sở thích yêu thích của tôi."
+    },
+    {
+     "w": "gardening",
+     "p": "n",
+     "ipa": "ˈɡɑːdnɪŋ",
+     "vi": "làm vườn",
+     "fam": "garden (n) · gardener (n)",
+     "col": [
+      "do some gardening",
+      "enjoy gardening",
+      "gardening tools"
+     ],
+     "ex": "My mum enjoys gardening on the balcony.",
+     "exv": "Mẹ tôi thích làm vườn trên ban công."
+    },
+    {
+     "w": "boring",
+     "p": "adj",
+     "ipa": "ˈbɔːrɪŋ",
+     "vi": "nhàm chán",
+     "fam": "bored (adj) · boredom (n)",
+     "col": [
+      "a boring film",
+      "really boring",
+      "get bored"
+     ],
+     "ex": "This programme is boring. Let's watch something else.",
+     "exv": "Chương trình này chán quá. Xem cái khác đi."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "What do you usually do in your free time?",
+     "Lúc rảnh bạn thường làm gì?"
+    ],
+    [
+     "B",
+     "I relax at home. I enjoy watching TV series.",
+     "Mình thư giãn ở nhà. Mình thích xem phim bộ."
+    ],
+    [
+     "A",
+     "Me too! What are you watching at the moment?",
+     "Mình cũng vậy! Dạo này bạn đang xem phim gì?"
+    ],
+    [
+     "B",
+     "A Korean series. It isn't boring at all.",
+     "Một bộ phim Hàn. Không chán chút nào."
+    ],
+    [
+     "A",
+     "I don't watch much TV. I read novels and listen to music.",
+     "Mình không xem TV nhiều. Mình đọc tiểu thuyết và nghe nhạc."
+    ],
+    [
+     "B",
+     "That sounds nice. Do you play video games too?",
+     "Nghe hay đấy. Bạn có chơi trò chơi điện tử không?"
+    ]
+   ],
+   "task": "Viết 5 câu về thời gian rảnh ở nhà của bạn: bạn thích làm gì (enjoy + V-ing), bạn xem/nghe/đọc gì (watch, listen to, read) và bây giờ bạn đang xem hoặc đọc gì (Present Continuous)."
+  },
+  "20": {
+   "gnote": "say sth (to sb) nhưng tell sb sth: She told me the password (không nói \"said me\"). explain sth TO sb — không nói \"explain me\": Can you explain it to me? Dùng can để nhờ: Can you repeat that, please?",
+   "items": [
+    {
+     "w": "explain",
+     "p": "v",
+     "ipa": "ɪkˈspleɪn",
+     "vi": "giải thích",
+     "fam": "explanation (n) · explanatory (adj)",
+     "f": [
+      "explains",
+      "explaining",
+      "explained",
+      "explained"
+     ],
+     "o": "the new process",
+     "ov": "quy trình mới",
+     "col": [
+      "explain sth to sb",
+      "explain how to do sth",
+      "explain clearly"
+     ],
+     "ex": "Can you explain the new process to me?",
+     "exv": "Bạn giải thích quy trình mới cho tôi được không?"
+    },
+    {
+     "w": "point to",
+     "p": "v",
+     "ipa": "ˈpɔɪnt tə",
+     "vi": "chỉ vào",
+     "fam": "point (n) · pointer (n)",
+     "f": [
+      "points to",
+      "pointing to",
+      "pointed to",
+      "pointed to"
+     ],
+     "o": "the right button",
+     "ov": "đúng nút",
+     "np": 1,
+     "col": [
+      "point to the screen",
+      "point to the icon",
+      "point to a word"
+     ],
+     "ex": "Can you point to the icon you clicked?",
+     "exv": "Bạn chỉ vào biểu tượng bạn đã bấm được không?"
+    },
+    {
+     "w": "say",
+     "p": "v",
+     "ipa": "seɪ",
+     "vi": "nói",
+     "vv": "chào",
+     "fam": "saying (n)",
+     "f": [
+      "says",
+      "saying",
+      "said",
+      "said"
+     ],
+     "o": "hello to everyone",
+     "ov": "mọi người",
+     "np": 1,
+     "col": [
+      "say hello",
+      "say thank you",
+      "say sth to sb"
+     ],
+     "ex": "What does the error message say?",
+     "exv": "Thông báo lỗi ghi gì?"
+    },
+    {
+     "w": "speak",
+     "p": "v",
+     "ipa": "spiːk",
+     "vi": "nói (ngôn ngữ), phát biểu",
+     "vv": "nói",
+     "fam": "speaker (n) · speech (n)",
+     "f": [
+      "speaks",
+      "speaking",
+      "spoke",
+      "spoken"
+     ],
+     "o": "English with customers",
+     "ov": "tiếng Anh với khách hàng",
+     "np": 1,
+     "col": [
+      "speak English",
+      "speak slowly",
+      "speak to sb"
+     ],
+     "ex": "Could you speak more slowly, please?",
+     "exv": "Bạn có thể nói chậm hơn được không?"
+    },
+    {
+     "w": "talk to",
+     "p": "v",
+     "ipa": "ˈtɔːk tuː",
+     "vi": "nói chuyện với",
+     "fam": "talk (n) · talkative (adj)",
+     "f": [
+      "talks to",
+      "talking to",
+      "talked to",
+      "talked to"
+     ],
+     "o": "the customer",
+     "ov": "khách hàng",
+     "np": 1,
+     "col": [
+      "talk to sb about sth",
+      "talk on the phone",
+      "have a talk"
+     ],
+     "ex": "I need to talk to you about your account.",
+     "exv": "Tôi cần nói chuyện với bạn về tài khoản của bạn."
+    },
+    {
+     "w": "rephrase",
+     "p": "v",
+     "ipa": "ˌriːˈfreɪz",
+     "vi": "diễn đạt lại",
+     "fam": "phrase (n) · rephrasing (n)",
+     "f": [
+      "rephrases",
+      "rephrasing",
+      "rephrased",
+      "rephrased"
+     ],
+     "o": "the question",
+     "ov": "câu hỏi",
+     "col": [
+      "rephrase the question",
+      "let me rephrase that",
+      "rephrase a sentence"
+     ],
+     "ex": "Let me rephrase that in simpler words.",
+     "exv": "Để tôi diễn đạt lại bằng từ đơn giản hơn."
+    },
+    {
+     "w": "note down",
+     "p": "v",
+     "ipa": "nəʊt ˈdaʊn",
+     "vi": "ghi lại",
+     "vv": "ghi lại",
+     "fam": "note (n) · notes (n) · notebook (n)",
+     "f": [
+      "notes down",
+      "noting down",
+      "noted down",
+      "noted down"
+     ],
+     "o": "the key points",
+     "ov": "các ý chính",
+     "col": [
+      "note down the steps",
+      "note down a number",
+      "note down the key points"
+     ],
+     "ex": "Please note down the steps before you start.",
+     "exv": "Vui lòng ghi lại các bước trước khi bắt đầu."
+    },
+    {
+     "w": "repeat",
+     "p": "v",
+     "ipa": "rɪˈpiːt",
+     "vi": "nhắc lại, lặp lại",
+     "vv": "nhắc lại",
+     "fam": "repetition (n) · repeated (adj)",
+     "f": [
+      "repeats",
+      "repeating",
+      "repeated",
+      "repeated"
+     ],
+     "o": "the last step",
+     "ov": "bước cuối cùng",
+     "col": [
+      "repeat a question",
+      "repeat the steps",
+      "Could you repeat that?"
+     ],
+     "ex": "Could you repeat that, please? I didn't hear you.",
+     "exv": "Bạn nhắc lại được không? Tôi không nghe rõ."
+    },
+    {
+     "w": "step",
+     "p": "n",
+     "ipa": "step",
+     "vi": "bước",
+     "fam": "step (v)",
+     "col": [
+      "step by step",
+      "the first step",
+      "follow the steps"
+     ],
+     "ex": "I'll explain it step by step.",
+     "exv": "Tôi sẽ giải thích từng bước một."
+    },
+    {
+     "w": "instruction",
+     "p": "n",
+     "ipa": "ɪnˈstrʌkʃn",
+     "vi": "hướng dẫn, chỉ dẫn",
+     "fam": "instruct (v) · instructor (n)",
+     "col": [
+      "give instructions",
+      "read the instructions",
+      "clear instructions"
+     ],
+     "ex": "The instructions are on the company website.",
+     "exv": "Hướng dẫn có trên trang web công ty."
+    },
+    {
+     "w": "example",
+     "p": "n",
+     "ipa": "ɪɡˈzɑːmpl",
+     "vi": "ví dụ",
+     "fam": "—",
+     "col": [
+      "for example",
+      "give an example",
+      "a good example"
+     ],
+     "ex": "Can you give me an example?",
+     "exv": "Bạn cho tôi một ví dụ được không?"
+    },
+    {
+     "w": "meaning",
+     "p": "n",
+     "ipa": "ˈmiːnɪŋ",
+     "vi": "nghĩa, ý nghĩa",
+     "fam": "mean (v) · meaningful (adj)",
+     "col": [
+      "the meaning of a word",
+      "What does it mean?",
+      "the same meaning"
+     ],
+     "ex": "What's the meaning of this error code?",
+     "exv": "Mã lỗi này có nghĩa là gì?"
+    },
+    {
+     "w": "clearly",
+     "p": "adv",
+     "ipa": "ˈklɪəli",
+     "vi": "rõ ràng",
+     "fam": "clear (adj) · clarity (n)",
+     "col": [
+      "speak clearly",
+      "explain clearly",
+      "see clearly"
+     ],
+     "ex": "She explains things very clearly.",
+     "exv": "Cô ấy giải thích mọi thứ rất rõ ràng."
+    },
+    {
+     "w": "slowly",
+     "p": "adv",
+     "ipa": "ˈsləʊli",
+     "vi": "chậm rãi",
+     "fam": "slow (adj)",
+     "col": [
+      "speak slowly",
+      "move slowly",
+      "slowly and clearly"
+     ],
+     "ex": "Please speak slowly. My English isn't very good.",
+     "exv": "Vui lòng nói chậm thôi. Tiếng Anh của tôi không tốt lắm."
+    },
+    {
+     "w": "language",
+     "p": "n",
+     "ipa": "ˈlæŋɡwɪdʒ",
+     "vi": "ngôn ngữ",
+     "fam": "linguistic (adj)",
+     "col": [
+      "speak a language",
+      "a foreign language",
+      "change the language"
+     ],
+     "ex": "How many languages do you speak?",
+     "exv": "Bạn nói được bao nhiêu thứ tiếng?"
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Hi, I don't understand the new login process. Can you explain it to me?",
+     "Chào anh, tôi không hiểu quy trình đăng nhập mới. Anh giải thích cho tôi được không?"
+    ],
+    [
+     "B",
+     "Sure. I'll explain it step by step.",
+     "Được chứ. Tôi sẽ giải thích từng bước."
+    ],
+    [
+     "A",
+     "Thanks. Please speak slowly.",
+     "Cảm ơn. Anh nói chậm thôi nhé."
+    ],
+    [
+     "B",
+     "First, open the app. Then it tells you to enter a code.",
+     "Đầu tiên, mở ứng dụng. Sau đó nó bảo chị nhập một mã."
+    ],
+    [
+     "A",
+     "Sorry, could you repeat the last step?",
+     "Xin lỗi, anh nhắc lại bước cuối được không?"
+    ],
+    [
+     "B",
+     "Of course. The app sends you a code, and you type it here.",
+     "Tất nhiên. Ứng dụng gửi cho chị một mã, và chị gõ nó vào đây."
+    ]
+   ],
+   "task": "Viết 5 câu hướng dẫn một đồng nghiệp làm một việc đơn giản trên máy tính (step by step: first, then, after that). Dùng ít nhất 3 từ: explain, tell, repeat, instruction, clearly."
+  },
+  "21": {
+   "gnote": "Gọi món lịch sự: I'd like… / Could I have…, please? pay for + thứ được mua (pay for the coffee), pay by card / pay in cash. Câu hỏi giá: How much is it?",
+   "items": [
+    {
+     "w": "pay",
+     "p": "v",
+     "ipa": "peɪ",
+     "vi": "trả (tiền), thanh toán",
+     "vv": "trả",
+     "fam": "payment (n) · pay (n)",
+     "f": [
+      "pays",
+      "paying",
+      "paid",
+      "paid"
+     ],
+     "o": "the bill",
+     "ov": "hoá đơn",
+     "col": [
+      "pay the bill",
+      "pay by card",
+      "pay in cash"
+     ],
+     "ex": "Can I pay by card, please?",
+     "exv": "Tôi trả bằng thẻ được không?"
+    },
+    {
+     "w": "sip",
+     "p": "v",
+     "ipa": "sɪp",
+     "vi": "nhấp, uống từng ngụm",
+     "vv": "nhấp",
+     "fam": "sip (n)",
+     "f": [
+      "sips",
+      "sipping",
+      "sipped",
+      "sipped"
+     ],
+     "o": "my coffee",
+     "ov": "cà phê của tôi",
+     "col": [
+      "sip coffee",
+      "sip a drink slowly",
+      "take a sip"
+     ],
+     "ex": "She sat by the window, sipping her tea.",
+     "exv": "Cô ấy ngồi bên cửa sổ, nhấp từng ngụm trà."
+    },
+    {
+     "w": "dine out",
+     "p": "v",
+     "ipa": "daɪn ˈaʊt",
+     "vi": "đi ăn ngoài (nhà hàng)",
+     "vv": "đi ăn ngoài",
+     "fam": "dinner (n) · diner (n)",
+     "f": [
+      "dines out",
+      "dining out",
+      "dined out",
+      "dined out"
+     ],
+     "o": "with friends",
+     "ov": "với bạn bè",
+     "np": 1,
+     "col": [
+      "dine out with friends",
+      "dine out at weekends",
+      "dine out once a week"
+     ],
+     "ex": "We dine out with my parents on Sundays.",
+     "exv": "Chủ nhật chúng tôi đi ăn ngoài với bố mẹ."
+    },
+    {
+     "w": "heat up",
+     "p": "v",
+     "ipa": "ˌhiːt ˈʌp",
+     "vi": "hâm nóng",
+     "fam": "heat (n) · heater (n)",
+     "f": [
+      "heats up",
+      "heating up",
+      "heated up",
+      "heated up"
+     ],
+     "o": "the sandwich",
+     "ov": "bánh mì kẹp",
+     "col": [
+      "heat up food",
+      "heat up in the microwave",
+      "heat up lunch"
+     ],
+     "ex": "Can you heat up this sandwich, please?",
+     "exv": "Bạn hâm nóng cái bánh mì kẹp này giúp tôi được không?"
+    },
+    {
+     "w": "split",
+     "p": "v",
+     "ipa": "splɪt",
+     "vi": "chia",
+     "fam": "split (n)",
+     "f": [
+      "splits",
+      "splitting",
+      "split",
+      "split"
+     ],
+     "o": "the bill",
+     "ov": "hoá đơn",
+     "col": [
+      "split the bill",
+      "split sth in half",
+      "split the cost"
+     ],
+     "ex": "Shall we split the bill?",
+     "exv": "Mình chia hoá đơn nhé?"
+    },
+    {
+     "w": "refill",
+     "p": "v",
+     "ipa": "ˌriːˈfɪl",
+     "vi": "rót thêm, làm đầy lại",
+     "vv": "rót thêm",
+     "fam": "refill (n) · fill (v)",
+     "f": [
+      "refills",
+      "refilling",
+      "refilled",
+      "refilled"
+     ],
+     "o": "my cup",
+     "ov": "cốc của tôi",
+     "col": [
+      "refill a glass",
+      "refill your cup",
+      "free refills"
+     ],
+     "ex": "The waiter refilled our glasses with water.",
+     "exv": "Người phục vụ rót thêm nước vào ly cho chúng tôi."
+    },
+    {
+     "w": "waiter",
+     "p": "n",
+     "ipa": "ˈweɪtə",
+     "vi": "người phục vụ (nam)",
+     "fam": "waitress (n) · wait (v)",
+     "col": [
+      "ask the waiter",
+      "call the waiter",
+      "a friendly waiter"
+     ],
+     "ex": "Excuse me, can we ask the waiter for water?",
+     "exv": "Xin lỗi, mình gọi người phục vụ lấy nước được không?"
+    },
+    {
+     "w": "bill",
+     "p": "n",
+     "ipa": "bɪl",
+     "vi": "hoá đơn",
+     "fam": "—",
+     "col": [
+      "ask for the bill",
+      "Could I have the bill?",
+      "pay the bill"
+     ],
+     "ex": "Excuse me, could I have the bill, please?",
+     "exv": "Xin lỗi, cho tôi xin hoá đơn."
+    },
+    {
+     "w": "tip",
+     "p": "n",
+     "ipa": "tɪp",
+     "vi": "tiền boa",
+     "fam": "tip (v)",
+     "col": [
+      "leave a tip",
+      "a big tip",
+      "include a tip"
+     ],
+     "ex": "The service was great, so we left a tip.",
+     "exv": "Phục vụ rất tốt nên chúng tôi để lại tiền boa."
+    },
+    {
+     "w": "takeaway",
+     "p": "n",
+     "ipa": "ˈteɪkəweɪ",
+     "vi": "đồ ăn mang đi",
+     "fam": "take away (v)",
+     "col": [
+      "get a takeaway",
+      "a takeaway coffee",
+      "to take away"
+     ],
+     "ex": "Let's get a takeaway and eat at our desks.",
+     "exv": "Mua đồ mang đi rồi ăn ở bàn làm việc nhé."
+    },
+    {
+     "w": "dessert",
+     "p": "n",
+     "ipa": "dɪˈzɜːt",
+     "vi": "món tráng miệng",
+     "fam": "—",
+     "col": [
+      "have dessert",
+      "for dessert",
+      "the dessert menu"
+     ],
+     "ex": "What would you like for dessert?",
+     "exv": "Bạn muốn ăn tráng miệng món gì?"
+    },
+    {
+     "w": "snack",
+     "p": "n",
+     "ipa": "snæk",
+     "vi": "đồ ăn vặt",
+     "fam": "snack (v)",
+     "col": [
+      "have a snack",
+      "a healthy snack",
+      "a snack bar"
+     ],
+     "ex": "I have a small snack at three o'clock.",
+     "exv": "Tôi ăn nhẹ một chút lúc ba giờ."
+    },
+    {
+     "w": "crispy",
+     "p": "adj",
+     "ipa": "ˈkrɪspi",
+     "vi": "giòn",
+     "fam": "crisp (adj) · crisps (n)",
+     "col": [
+      "crispy chicken",
+      "crispy fries",
+      "nice and crispy"
+     ],
+     "ex": "The spring rolls here are hot and crispy.",
+     "exv": "Chả giò ở đây nóng và giòn."
+    },
+    {
+     "w": "fizzy",
+     "p": "adj",
+     "ipa": "ˈfɪzi",
+     "vi": "có ga",
+     "fam": "fizz (n)",
+     "col": [
+      "fizzy drink",
+      "fizzy water",
+      "go fizzy"
+     ],
+     "ex": "I'd like a fizzy drink with my lunch.",
+     "exv": "Tôi muốn một ly nước có ga với bữa trưa."
+    },
+    {
+     "w": "napkin",
+     "p": "n",
+     "ipa": "ˈnæpkɪn",
+     "vi": "khăn ăn",
+     "fam": "—",
+     "col": [
+      "a paper napkin",
+      "ask for a napkin",
+      "wipe with a napkin"
+     ],
+     "ex": "Could we have some more napkins, please?",
+     "exv": "Cho chúng tôi thêm ít khăn ăn được không?"
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "This café is new. Do you want to try it?",
+     "Quán cà phê này mới mở. Bạn muốn thử không?"
+    ],
+    [
+     "B",
+     "Sure. Let's choose a table by the window.",
+     "Được. Mình chọn bàn cạnh cửa sổ nhé."
+    ],
+    [
+     "A",
+     "I'd like a latte and a sandwich. What about you?",
+     "Mình muốn một ly latte và một bánh mì kẹp. Còn bạn?"
+    ],
+    [
+     "B",
+     "Just a cake for dessert. It looks delicious!",
+     "Chỉ một cái bánh tráng miệng thôi. Trông ngon quá!"
+    ],
+    [
+     "A",
+     "Excuse me, could we have the bill, please? Can we pay by card?",
+     "Anh ơi, cho chúng tôi xin hoá đơn. Trả bằng thẻ được không?"
+    ],
+    [
+     "B",
+     "Let's split the bill. I'll leave a tip.",
+     "Mình chia hoá đơn đi. Mình sẽ để lại tiền boa."
+    ]
+   ],
+   "task": "Viết 5–6 câu kể về một quán cà phê hoặc nhà hàng bạn hay đến: bạn thường chọn món gì, món nào ngon (delicious), bạn trả tiền thế nào (pay by card / in cash), có chia hoá đơn không (split the bill)."
+  },
+  "22": {
+   "gnote": "Phrasal verb có tân ngữ là danh từ có thể tách hoặc không: turn off the monitor = turn the monitor off. Nếu tân ngữ là đại từ thì PHẢI tách: turn it off (không nói \"turn off it\"). Dùng câu mệnh lệnh để hướng dẫn: Shut down the laptop, then restart it.",
+   "items": [
+    {
+     "w": "restart",
+     "p": "v",
+     "ipa": "ˌriːˈstɑːt",
+     "vi": "khởi động lại",
+     "fam": "restart (n)",
+     "f": [
+      "restarts",
+      "restarting",
+      "restarted",
+      "restarted"
+     ],
+     "o": "the laptop",
+     "ov": "máy tính xách tay",
+     "col": [
+      "restart the computer",
+      "restart the router",
+      "restart an app"
+     ],
+     "ex": "Please restart your laptop and try again.",
+     "exv": "Vui lòng khởi động lại máy tính xách tay rồi thử lại."
+    },
+    {
+     "w": "turn off",
+     "p": "v",
+     "ipa": "ˌtɜːn ˈɒf",
+     "vi": "tắt",
+     "fam": "turn on (v)",
+     "f": [
+      "turns off",
+      "turning off",
+      "turned off",
+      "turned off"
+     ],
+     "o": "the monitor",
+     "ov": "màn hình",
+     "col": [
+      "turn off the light",
+      "turn off the monitor",
+      "turn it off"
+     ],
+     "ex": "Turn off your monitor before you go home.",
+     "exv": "Tắt màn hình trước khi về nhà nhé."
+    },
+    {
+     "w": "log out",
+     "p": "v",
+     "ipa": "ˌlɒɡ ˈaʊt",
+     "vi": "đăng xuất",
+     "fam": "logout (n)",
+     "f": [
+      "logs out",
+      "logging out",
+      "logged out",
+      "logged out"
+     ],
+     "o": "of the system",
+     "ov": "khỏi hệ thống",
+     "np": 1,
+     "col": [
+      "log out of an account",
+      "log out of the system",
+      "forget to log out"
+     ],
+     "ex": "Always log out of the shared computer.",
+     "exv": "Luôn đăng xuất khỏi máy tính dùng chung."
+    },
+    {
+     "w": "shut down",
+     "p": "v",
+     "ipa": "ˌʃʌt ˈdaʊn",
+     "vi": "tắt (hẳn) máy",
+     "vv": "tắt",
+     "fam": "shutdown (n)",
+     "f": [
+      "shuts down",
+      "shutting down",
+      "shut down",
+      "shut down"
+     ],
+     "o": "the old server",
+     "ov": "máy chủ cũ",
+     "col": [
+      "shut down the computer",
+      "shut down properly",
+      "shut down the system"
+     ],
+     "ex": "Don't shut down your PC during an update.",
+     "exv": "Đừng tắt máy tính khi đang cập nhật."
+    },
+    {
+     "w": "switch on",
+     "p": "v",
+     "ipa": "swɪtʃ ˈɒn",
+     "vi": "bật (thiết bị)",
+     "vv": "bật",
+     "fam": "switch (n) · switch off (v)",
+     "f": [
+      "switches on",
+      "switching on",
+      "switched on",
+      "switched on"
+     ],
+     "o": "the projector",
+     "ov": "máy chiếu",
+     "col": [
+      "switch on the projector",
+      "switch on the light",
+      "switch on the monitor"
+     ],
+     "ex": "Can you switch on the projector for me?",
+     "exv": "Bạn bật máy chiếu giúp tôi được không?"
+    },
+    {
+     "w": "power on",
+     "p": "v",
+     "ipa": "ˈpaʊər ɒn",
+     "vi": "bật nguồn",
+     "fam": "power (n) · power button (n)",
+     "f": [
+      "powers on",
+      "powering on",
+      "powered on",
+      "powered on"
+     ],
+     "o": "the laptop",
+     "ov": "máy tính xách tay",
+     "col": [
+      "power on the laptop",
+      "power on the device",
+      "fail to power on"
+     ],
+     "ex": "Press and hold the button to power on the laptop.",
+     "exv": "Nhấn giữ nút để bật nguồn laptop."
+    },
+    {
+     "w": "turn up",
+     "p": "v",
+     "ipa": "ˌtɜːn ˈʌp",
+     "vi": "tăng (âm lượng, độ sáng)",
+     "vv": "tăng",
+     "fam": "turn down (v)",
+     "f": [
+      "turns up",
+      "turning up",
+      "turned up",
+      "turned up"
+     ],
+     "o": "the volume",
+     "ov": "âm lượng",
+     "col": [
+      "turn up the volume",
+      "turn up the brightness",
+      "turn it up"
+     ],
+     "ex": "I can't hear you. Can you turn up the volume?",
+     "exv": "Tôi không nghe thấy. Bạn tăng âm lượng lên được không?"
+    },
+    {
+     "w": "back up",
+     "p": "v",
+     "ipa": "ˌbæk ˈʌp",
+     "vi": "sao lưu",
+     "fam": "backup (n)",
+     "f": [
+      "backs up",
+      "backing up",
+      "backed up",
+      "backed up"
+     ],
+     "o": "my data",
+     "ov": "dữ liệu của tôi",
+     "col": [
+      "back up your files",
+      "back up data",
+      "back up to the cloud"
+     ],
+     "ex": "Back up your files before the update.",
+     "exv": "Hãy sao lưu tệp của bạn trước khi cập nhật."
+    },
+    {
+     "w": "sign up",
+     "p": "v",
+     "ipa": "ˌsaɪn ˈʌp",
+     "vi": "đăng ký (tài khoản)",
+     "vv": "đăng ký",
+     "fam": "sign-up (n)",
+     "f": [
+      "signs up",
+      "signing up",
+      "signed up",
+      "signed up"
+     ],
+     "o": "for an account",
+     "ov": "một tài khoản",
+     "np": 1,
+     "col": [
+      "sign up for an account",
+      "sign up online",
+      "sign up with your email"
+     ],
+     "ex": "Use your work email to sign up.",
+     "exv": "Dùng email công việc để đăng ký."
+    },
+    {
+     "w": "socket",
+     "p": "n",
+     "ipa": "ˈsɒkɪt",
+     "vi": "ổ cắm điện",
+     "fam": "plug (n)",
+     "col": [
+      "a power socket",
+      "plug it into the socket",
+      "a wall socket"
+     ],
+     "ex": "There's a free socket under the desk.",
+     "exv": "Dưới bàn có một ổ cắm còn trống."
+    },
+    {
+     "w": "router",
+     "p": "n",
+     "ipa": "ˈruːtə",
+     "vi": "bộ định tuyến (router)",
+     "fam": "route (n)",
+     "col": [
+      "restart the router",
+      "a Wi-Fi router",
+      "the router light"
+     ],
+     "ex": "The router is in the meeting room.",
+     "exv": "Bộ định tuyến ở trong phòng họp."
+    },
+    {
+     "w": "power button",
+     "p": "n",
+     "ipa": "ˈpaʊə ˌbʌtn",
+     "vi": "nút nguồn",
+     "fam": "power (n)",
+     "col": [
+      "press the power button",
+      "hold the power button",
+      "the power button light"
+     ],
+     "ex": "Hold the power button for five seconds.",
+     "exv": "Giữ nút nguồn trong năm giây."
+    },
+    {
+     "w": "account",
+     "p": "n",
+     "ipa": "əˈkaʊnt",
+     "vi": "tài khoản",
+     "fam": "—",
+     "col": [
+      "create an account",
+      "a user account",
+      "lock an account"
+     ],
+     "ex": "Your account is locked. I'll unlock it for you.",
+     "exv": "Tài khoản của bạn bị khoá. Tôi sẽ mở khoá giúp bạn."
+    },
+    {
+     "w": "flashing",
+     "p": "adj",
+     "ipa": "ˈflæʃɪŋ",
+     "vi": "nhấp nháy",
+     "fam": "flash (v) · flash (n)",
+     "col": [
+      "a flashing light",
+      "a flashing cursor",
+      "keep flashing"
+     ],
+     "ex": "The router has a flashing red light.",
+     "exv": "Bộ định tuyến có một đèn đỏ nhấp nháy."
+    },
+    {
+     "w": "wireless",
+     "p": "adj",
+     "ipa": "ˈwaɪələs",
+     "vi": "không dây",
+     "fam": "wire (n)",
+     "col": [
+      "a wireless mouse",
+      "a wireless network",
+      "wireless headphones"
+     ],
+     "ex": "I need a new wireless keyboard.",
+     "exv": "Tôi cần một bàn phím không dây mới."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "IT support, this is Nam. How can I help?",
+     "Hỗ trợ IT, Nam nghe. Tôi giúp gì được ạ?"
+    ],
+    [
+     "B",
+     "Hi, my screen is frozen. I can't do anything.",
+     "Chào anh, màn hình của tôi bị treo. Tôi không làm gì được."
+    ],
+    [
+     "A",
+     "OK. Hold the power button and shut down the laptop.",
+     "Được. Chị giữ nút nguồn và tắt hẳn máy tính."
+    ],
+    [
+     "B",
+     "It's off now. What do I do next?",
+     "Máy tắt rồi. Tiếp theo tôi làm gì?"
+    ],
+    [
+     "A",
+     "Plug in the charger and restart it.",
+     "Chị cắm sạc vào rồi khởi động lại máy."
+    ],
+    [
+     "B",
+     "Great, it's working again. Thank you!",
+     "Tuyệt, máy chạy lại rồi. Cảm ơn anh!"
+    ]
+   ],
+   "task": "Viết 6 câu mệnh lệnh hướng dẫn người dùng xử lý máy tính bị treo hoặc mất mạng. Dùng ít nhất 4 phrasal verb: shut down, restart, plug in, unplug, turn off, log out, back up (chú ý: turn it off, plug it in)."
+  },
+  "23": {
+   "gnote": "Chỉ đường bằng câu mệnh lệnh: Go straight on, turn left, cross the road. Giới từ nơi chốn: next to, opposite, on the corner, between. Hỏi đường lịch sự: Excuse me, can you tell me the way to…? / Is there a … near here?",
+   "items": [
+    {
+     "w": "find",
+     "p": "v",
+     "ipa": "faɪnd",
+     "vi": "tìm thấy, tìm ra",
+     "vv": "tìm",
+     "fam": "finding (n)",
+     "f": [
+      "finds",
+      "finding",
+      "found",
+      "found"
+     ],
+     "o": "a parking space",
+     "ov": "chỗ đỗ xe",
+     "np": 1,
+     "col": [
+      "find the way",
+      "find a parking space",
+      "easy to find"
+     ],
+     "ex": "I can't find the post office. Can you help me?",
+     "exv": "Tôi không tìm thấy bưu điện. Bạn giúp tôi được không?"
+    },
+    {
+     "w": "turn",
+     "p": "v",
+     "ipa": "tɜːn",
+     "vi": "rẽ",
+     "fam": "turn (n)",
+     "f": [
+      "turns",
+      "turning",
+      "turned",
+      "turned"
+     ],
+     "o": "left at the bank",
+     "ov": "trái ở ngân hàng",
+     "np": 1,
+     "col": [
+      "turn left",
+      "turn right",
+      "take the second turning"
+     ],
+     "ex": "Turn right at the traffic lights.",
+     "exv": "Rẽ phải ở chỗ đèn giao thông."
+    },
+    {
+     "w": "go straight on",
+     "p": "v",
+     "ipa": "ɡəʊ ˌstreɪt ˈɒn",
+     "vi": "đi thẳng",
+     "fam": "—",
+     "f": [
+      "goes straight on",
+      "going straight on",
+      "went straight on",
+      "gone straight on"
+     ],
+     "o": "to the end of the road",
+     "ov": "đến cuối đường",
+     "np": 1,
+     "col": [
+      "go straight on for 100 metres",
+      "go straight on past the bank",
+      "go straight ahead"
+     ],
+     "ex": "Go straight on and it's on your left.",
+     "exv": "Đi thẳng là nó ở bên tay trái bạn."
+    },
+    {
+     "w": "cross",
+     "p": "v",
+     "ipa": "krɒs",
+     "vi": "băng qua, sang (đường)",
+     "vv": "băng qua",
+     "fam": "crossing (n)",
+     "f": [
+      "crosses",
+      "crossing",
+      "crossed",
+      "crossed"
+     ],
+     "o": "the main road",
+     "ov": "đường lớn",
+     "np": 1,
+     "col": [
+      "cross the road",
+      "cross the bridge",
+      "a zebra crossing"
+     ],
+     "ex": "Be careful when you cross the road.",
+     "exv": "Cẩn thận khi sang đường nhé."
+    },
+    {
+     "w": "go past",
+     "p": "v",
+     "ipa": "ɡəʊ ˈpɑːst",
+     "vi": "đi ngang qua",
+     "vv": "đi ngang qua",
+     "fam": "past (prep)",
+     "f": [
+      "goes past",
+      "going past",
+      "went past",
+      "gone past"
+     ],
+     "o": "the bank",
+     "ov": "ngân hàng",
+     "np": 1,
+     "col": [
+      "go past the bank",
+      "go past the church",
+      "go past the turning"
+     ],
+     "ex": "Go past the bank and turn right.",
+     "exv": "Đi ngang qua ngân hàng rồi rẽ phải."
+    },
+    {
+     "w": "head for",
+     "p": "v",
+     "ipa": "ˈhed fə",
+     "vi": "đi về phía",
+     "fam": "head (n)",
+     "f": [
+      "heads for",
+      "heading for",
+      "headed for",
+      "headed for"
+     ],
+     "o": "the station",
+     "ov": "nhà ga",
+     "np": 1,
+     "col": [
+      "head for the station",
+      "head for home",
+      "head for the city centre"
+     ],
+     "ex": "After work we headed for the night market.",
+     "exv": "Sau giờ làm chúng tôi đi về phía chợ đêm."
+    },
+    {
+     "w": "get lost",
+     "p": "v",
+     "ipa": "ɡet ˈlɒst",
+     "vi": "bị lạc",
+     "fam": "lost (adj)",
+     "f": [
+      "gets lost",
+      "getting lost",
+      "got lost",
+      "got lost"
+     ],
+     "o": "in the city centre",
+     "ov": "ở trung tâm thành phố",
+     "np": 1,
+     "col": [
+      "get lost in a new city",
+      "easy to get lost",
+      "I'm lost"
+     ],
+     "ex": "I always get lost in the old town.",
+     "exv": "Tôi lúc nào cũng bị lạc ở khu phố cổ."
+    },
+    {
+     "w": "post office",
+     "p": "n",
+     "ipa": "ˈpəʊst ˌɒfɪs",
+     "vi": "bưu điện",
+     "fam": "post (n, v)",
+     "col": [
+      "go to the post office",
+      "the main post office",
+      "near the post office"
+     ],
+     "ex": "Is there a post office near here?",
+     "exv": "Gần đây có bưu điện không?"
+    },
+    {
+     "w": "cash machine",
+     "p": "n",
+     "ipa": "ˈkæʃ məˌʃiːn",
+     "vi": "cây ATM",
+     "fam": "—",
+     "col": [
+      "use a cash machine",
+      "the nearest cash machine",
+      "the cash machine is out of order"
+     ],
+     "ex": "There's a cash machine next to the supermarket.",
+     "exv": "Có một cây ATM cạnh siêu thị."
+    },
+    {
+     "w": "car park",
+     "p": "n",
+     "ipa": "ˈkɑː pɑːk",
+     "vi": "bãi đỗ xe",
+     "fam": "—",
+     "col": [
+      "an underground car park",
+      "a full car park",
+      "park in the car park"
+     ],
+     "ex": "The car park is behind the shopping centre.",
+     "exv": "Bãi đỗ xe ở phía sau trung tâm mua sắm."
+    },
+    {
+     "w": "shopping centre",
+     "p": "n",
+     "ipa": "ˈʃɒpɪŋ ˌsentə",
+     "vi": "trung tâm mua sắm",
+     "fam": "—",
+     "col": [
+      "a big shopping centre",
+      "go to the shopping centre",
+      "inside the shopping centre"
+     ],
+     "ex": "We meet at the shopping centre on Sundays.",
+     "exv": "Chủ nhật chúng tôi gặp nhau ở trung tâm mua sắm."
+    },
+    {
+     "w": "crowded",
+     "p": "adj",
+     "ipa": "ˈkraʊdɪd",
+     "vi": "đông đúc",
+     "fam": "crowd (n)",
+     "col": [
+      "a crowded street",
+      "very crowded",
+      "crowded with tourists"
+     ],
+     "ex": "The market is very crowded at weekends.",
+     "exv": "Chợ rất đông vào cuối tuần."
+    },
+    {
+     "w": "opposite",
+     "p": "prep",
+     "ipa": "ˈɒpəzɪt",
+     "vi": "đối diện",
+     "fam": "opposite (adj, n)",
+     "col": [
+      "opposite the bank",
+      "directly opposite",
+      "on the opposite side"
+     ],
+     "ex": "The library is opposite the town hall.",
+     "exv": "Thư viện ở đối diện toà thị chính."
+    },
+    {
+     "w": "next to",
+     "p": "prep",
+     "ipa": "ˈnekst tuː",
+     "vi": "bên cạnh",
+     "fam": "—",
+     "col": [
+      "next to the bank",
+      "sit next to sb",
+      "right next to"
+     ],
+     "ex": "The café is next to the bus station.",
+     "exv": "Quán cà phê ở cạnh bến xe buýt."
+    },
+    {
+     "w": "corner",
+     "p": "n",
+     "ipa": "ˈkɔːnə",
+     "vi": "góc (đường)",
+     "fam": "—",
+     "col": [
+      "on the corner",
+      "turn the corner",
+      "at the corner of the street"
+     ],
+     "ex": "The pharmacy is on the corner.",
+     "exv": "Hiệu thuốc ở ngay góc đường."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Excuse me, I'm lost. Is there a post office near here?",
+     "Xin lỗi, tôi bị lạc. Gần đây có bưu điện không?"
+    ],
+    [
+     "B",
+     "Yes, there is. Go straight on to the end of this road.",
+     "Có. Bạn đi thẳng đến cuối con đường này."
+    ],
+    [
+     "A",
+     "OK. And then?",
+     "Vâng. Rồi sao nữa ạ?"
+    ],
+    [
+     "B",
+     "Turn left at the bank and cross the road.",
+     "Rẽ trái ở ngân hàng rồi sang đường."
+    ],
+    [
+     "A",
+     "Is it far? Can I walk there?",
+     "Có xa không? Tôi đi bộ được không?"
+    ],
+    [
+     "B",
+     "Yes, it's a five-minute walk. It's opposite the shopping centre, on the corner.",
+     "Được, đi bộ năm phút thôi. Nó ở đối diện trung tâm mua sắm, ngay góc đường."
+    ]
+   ],
+   "task": "Viết 5–6 câu chỉ đường từ công ty bạn đến một quán ăn hoặc cây ATM gần đó. Dùng câu mệnh lệnh (go straight on, turn left/right, cross) và giới từ (next to, opposite, on the corner)."
+  },
+  "24": {
+   "gnote": "Nối câu khi mô tả sự cố: and (thêm ý), but (trái ý), because (lý do), so (kết quả). Ví dụ: The Wi-Fi is on, but I can't connect. I can't print because the printer is offline, so I need help. Thường không đặt dấu phẩy trước because, nhưng có dấu phẩy trước so.",
+   "items": [
+    {
+     "w": "check",
+     "p": "v",
+     "ipa": "tʃek",
+     "vi": "kiểm tra",
+     "fam": "check (n) · checklist (n)",
+     "f": [
+      "checks",
+      "checking",
+      "checked",
+      "checked"
+     ],
+     "o": "the cable connection",
+     "ov": "kết nối dây cáp",
+     "col": [
+      "check the connection",
+      "check if it works",
+      "double-check"
+     ],
+     "ex": "Can you check if the cable is plugged in?",
+     "exv": "Bạn kiểm tra xem dây cáp đã cắm chưa được không?"
+    },
+    {
+     "w": "test",
+     "p": "v",
+     "ipa": "test",
+     "vi": "kiểm thử, thử",
+     "vv": "thử",
+     "fam": "test (n) · tester (n)",
+     "f": [
+      "tests",
+      "testing",
+      "tested",
+      "tested"
+     ],
+     "o": "the new mouse",
+     "ov": "con chuột mới",
+     "col": [
+      "test the connection",
+      "test a new app",
+      "test it again"
+     ],
+     "ex": "Let me test your microphone before the meeting.",
+     "exv": "Để tôi thử micro của bạn trước cuộc họp."
+    },
+    {
+     "w": "reboot",
+     "p": "v",
+     "ipa": "ˌriːˈbuːt",
+     "vi": "khởi động lại",
+     "fam": "reboot (n) · boot (v)",
+     "f": [
+      "reboots",
+      "rebooting",
+      "rebooted",
+      "rebooted"
+     ],
+     "o": "the computer",
+     "ov": "máy tính",
+     "col": [
+      "reboot the computer",
+      "reboot the server",
+      "need a reboot"
+     ],
+     "ex": "I rebooted the computer, but the error came back.",
+     "exv": "Tôi đã khởi động lại máy, nhưng lỗi vẫn quay lại."
+    },
+    {
+     "w": "disconnect",
+     "p": "v",
+     "ipa": "ˌdɪskəˈnekt",
+     "vi": "ngắt kết nối",
+     "vv": "ngắt kết nối",
+     "fam": "disconnection (n) · disconnected (adj)",
+     "f": [
+      "disconnects",
+      "disconnecting",
+      "disconnected",
+      "disconnected"
+     ],
+     "o": "the old monitor",
+     "ov": "màn hình cũ",
+     "col": [
+      "disconnect the cable",
+      "disconnect from the network",
+      "keep disconnecting"
+     ],
+     "ex": "The Wi-Fi keeps disconnecting because the signal is weak.",
+     "exv": "Wi-Fi cứ bị ngắt vì sóng yếu."
+    },
+    {
+     "w": "reconnect",
+     "p": "v",
+     "ipa": "ˌriːkəˈnekt",
+     "vi": "kết nối lại",
+     "fam": "connect (v) · reconnection (n)",
+     "f": [
+      "reconnects",
+      "reconnecting",
+      "reconnected",
+      "reconnected"
+     ],
+     "o": "the printer",
+     "ov": "máy in",
+     "col": [
+      "reconnect the printer",
+      "reconnect to the Wi-Fi",
+      "try to reconnect"
+     ],
+     "ex": "I reconnected the printer and it works now.",
+     "exv": "Tôi kết nối lại máy in và giờ nó chạy rồi."
+    },
+    {
+     "w": "forget",
+     "p": "v",
+     "ipa": "fəˈɡet",
+     "vi": "quên",
+     "fam": "forgetful (adj)",
+     "f": [
+      "forgets",
+      "forgetting",
+      "forgot",
+      "forgotten"
+     ],
+     "o": "my password",
+     "ov": "mật khẩu",
+     "col": [
+      "forget a password",
+      "forget to save",
+      "Don't forget!"
+     ],
+     "ex": "I forgot my password, so I can't log in.",
+     "exv": "Tôi quên mật khẩu nên không đăng nhập được."
+    },
+    {
+     "w": "connect",
+     "p": "v",
+     "ipa": "kəˈnekt",
+     "vi": "kết nối",
+     "fam": "connection (n) · connected (adj)",
+     "f": [
+      "connects",
+      "connecting",
+      "connected",
+      "connected"
+     ],
+     "o": "to the Wi-Fi",
+     "ov": "Wi-Fi",
+     "np": 1,
+     "col": [
+      "connect to the Internet",
+      "connect to the Wi-Fi",
+      "connect A to B"
+     ],
+     "ex": "My phone connects, but my laptop doesn't.",
+     "exv": "Điện thoại của tôi kết nối được, nhưng máy tính thì không."
+    },
+    {
+     "w": "because",
+     "p": "phr",
+     "ipa": "bɪˈkɒz",
+     "vi": "bởi vì",
+     "fam": "because of (prep)",
+     "col": [
+      "because it's broken",
+      "because of the update",
+      "just because"
+     ],
+     "ex": "I can't print because the printer is offline.",
+     "exv": "Tôi không in được vì máy in đang ngoại tuyến."
+    },
+    {
+     "w": "but",
+     "p": "phr",
+     "ipa": "bʌt",
+     "vi": "nhưng",
+     "fam": "—",
+     "col": [
+      "…, but it doesn't work",
+      "yes, but…",
+      "not only… but also…"
+     ],
+     "ex": "The light is on, but there's no Internet.",
+     "exv": "Đèn vẫn sáng nhưng không có Internet."
+    },
+    {
+     "w": "so",
+     "p": "phr",
+     "ipa": "səʊ",
+     "vi": "vì vậy, nên",
+     "fam": "—",
+     "col": [
+      "…, so I called IT",
+      "so that",
+      "and so on"
+     ],
+     "ex": "The app crashed, so I lost my work.",
+     "exv": "Ứng dụng bị sập nên tôi mất hết bài làm."
+    },
+    {
+     "w": "bug",
+     "p": "n",
+     "ipa": "bʌɡ",
+     "vi": "lỗi phần mềm",
+     "fam": "buggy (adj) · debug (v)",
+     "col": [
+      "find a bug",
+      "fix a bug",
+      "report a bug"
+     ],
+     "ex": "There is a bug in the app, but we can fix it.",
+     "exv": "Ứng dụng có một lỗi, nhưng chúng tôi sửa được."
+    },
+    {
+     "w": "cracked",
+     "p": "adj",
+     "ipa": "krækt",
+     "vi": "bị nứt, bị vỡ",
+     "fam": "crack (v) · crack (n)",
+     "col": [
+      "a cracked screen",
+      "a cracked case",
+      "badly cracked"
+     ],
+     "ex": "My phone fell, so now the screen is cracked.",
+     "exv": "Điện thoại tôi bị rơi nên giờ màn hình bị nứt."
+    },
+    {
+     "w": "connection",
+     "p": "n",
+     "ipa": "kəˈnekʃn",
+     "vi": "kết nối",
+     "fam": "connect (v)",
+     "col": [
+      "an Internet connection",
+      "a slow connection",
+      "lose the connection"
+     ],
+     "ex": "The Internet connection is very slow today.",
+     "exv": "Hôm nay kết nối Internet rất chậm."
+    },
+    {
+     "w": "sometimes",
+     "p": "adv",
+     "ipa": "ˈsʌmtaɪmz",
+     "vi": "thỉnh thoảng",
+     "fam": "—",
+     "col": [
+      "sometimes it works",
+      "only sometimes",
+      "it sometimes stops"
+     ],
+     "ex": "The screen sometimes goes black for a second.",
+     "exv": "Thỉnh thoảng màn hình tối đen một giây."
+    },
+    {
+     "w": "charger",
+     "p": "n",
+     "ipa": "ˈtʃɑːdʒə",
+     "vi": "bộ sạc",
+     "fam": "charge (v)",
+     "col": [
+      "a phone charger",
+      "a laptop charger",
+      "forget your charger"
+     ],
+     "ex": "I forgot my charger, and my laptop is almost dead.",
+     "exv": "Tôi quên bộ sạc, mà laptop gần hết pin."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Hi, I can't connect to the Wi-Fi. Can you help?",
+     "Chào anh, tôi không kết nối được Wi-Fi. Anh giúp tôi được không?"
+    ],
+    [
+     "B",
+     "Sure. Can you connect on your phone?",
+     "Được. Điện thoại của chị kết nối được không?"
+    ],
+    [
+     "A",
+     "Yes, my phone works, but my laptop doesn't.",
+     "Có, điện thoại thì được nhưng máy tính thì không."
+    ],
+    [
+     "B",
+     "OK. Is there an error message?",
+     "Vâng. Có thông báo lỗi không?"
+    ],
+    [
+     "A",
+     "Sometimes. It says the password is wrong, but I didn't change it.",
+     "Thỉnh thoảng. Nó báo sai mật khẩu, nhưng tôi không đổi mật khẩu."
+    ],
+    [
+     "B",
+     "Let me check your settings. The password changed today, so I'll update it.",
+     "Để tôi kiểm tra cài đặt. Hôm nay mật khẩu đã đổi, nên tôi sẽ cập nhật cho chị."
+    ]
+   ],
+   "task": "Viết 5–6 câu mô tả một sự cố máy tính bạn từng gặp: chuyện gì xảy ra, bạn đã kiểm tra gì (check, test), nguyên nhân là gì. Mỗi câu dùng ít nhất một từ nối and / but / because / so."
+  },
+  "25": {
+   "gnote": "Ôn A1: Present Simple để giới thiệu (I work in…, I'm responsible for…), can để nói khả năng. Lần đầu gặp: Nice to meet you; gặp lại: Nice to see you again. introduce A to B: giới thiệu A với B.",
+   "items": [
+    {
+     "w": "introduce",
+     "p": "v",
+     "ipa": "ˌɪntrəˈdjuːs",
+     "vi": "giới thiệu",
+     "fam": "introduction (n) · introductory (adj)",
+     "f": [
+      "introduces",
+      "introducing",
+      "introduced",
+      "introduced"
+     ],
+     "o": "the new colleague",
+     "ov": "đồng nghiệp mới",
+     "col": [
+      "introduce A to B",
+      "introduce a new system",
+      "Let me introduce…"
+     ],
+     "ex": "Let me introduce you to Minh, our team leader.",
+     "exv": "Để tôi giới thiệu bạn với Minh, trưởng nhóm của chúng ta."
+    },
+    {
+     "w": "greet",
+     "p": "v",
+     "ipa": "ɡriːt",
+     "vi": "chào, chào đón",
+     "vv": "chào",
+     "fam": "greeting (n)",
+     "f": [
+      "greets",
+      "greeting",
+      "greeted",
+      "greeted"
+     ],
+     "o": "the receptionist",
+     "ov": "lễ tân",
+     "col": [
+      "greet visitors",
+      "greet sb warmly",
+      "a friendly greeting"
+     ],
+     "ex": "She always greets visitors with a big smile.",
+     "exv": "Cô ấy luôn chào khách với nụ cười tươi."
+    },
+    {
+     "w": "thank",
+     "p": "v",
+     "ipa": "θæŋk",
+     "vi": "cảm ơn",
+     "fam": "thanks (n) · thankful (adj)",
+     "f": [
+      "thanks",
+      "thanking",
+      "thanked",
+      "thanked"
+     ],
+     "o": "my team",
+     "ov": "nhóm của mình",
+     "col": [
+      "thank sb for sth",
+      "Thank you very much",
+      "Thanks a lot"
+     ],
+     "ex": "Thank you for your help with the printer.",
+     "exv": "Cảm ơn bạn đã giúp với cái máy in."
+    },
+    {
+     "w": "congratulate",
+     "p": "v",
+     "ipa": "kənˈɡrætʃuleɪt",
+     "vi": "chúc mừng",
+     "fam": "congratulations (n)",
+     "f": [
+      "congratulates",
+      "congratulating",
+      "congratulated",
+      "congratulated"
+     ],
+     "o": "my colleague",
+     "ov": "đồng nghiệp",
+     "col": [
+      "congratulate sb on sth",
+      "Congratulations!",
+      "congratulate the winner"
+     ],
+     "ex": "We congratulated Lan on her new baby.",
+     "exv": "Chúng tôi chúc mừng Lan mới sinh em bé."
+    },
+    {
+     "w": "wish",
+     "p": "v",
+     "ipa": "wɪʃ",
+     "vi": "chúc",
+     "fam": "wish (n)",
+     "f": [
+      "wishes",
+      "wishing",
+      "wished",
+      "wished"
+     ],
+     "o": "everyone a happy new year",
+     "ov": "mọi người năm mới vui vẻ",
+     "np": 1,
+     "col": [
+      "wish sb luck",
+      "wish sb a happy birthday",
+      "best wishes"
+     ],
+     "ex": "We wish you a happy birthday!",
+     "exv": "Chúng tôi chúc bạn sinh nhật vui vẻ!"
+    },
+    {
+     "w": "shake hands",
+     "p": "v",
+     "ipa": "ˌʃeɪk ˈhændz",
+     "vi": "bắt tay",
+     "fam": "handshake (n)",
+     "f": [
+      "shakes hands",
+      "shaking hands",
+      "shook hands",
+      "shaken hands"
+     ],
+     "o": "with the visitor",
+     "ov": "với vị khách",
+     "np": 1,
+     "col": [
+      "shake hands with sb",
+      "a firm handshake",
+      "shake sb's hand"
+     ],
+     "ex": "In meetings, people usually shake hands first.",
+     "exv": "Trong cuộc họp, mọi người thường bắt tay trước."
+    },
+    {
+     "w": "remember",
+     "p": "v",
+     "ipa": "rɪˈmembə",
+     "vi": "nhớ",
+     "fam": "memory (n)",
+     "f": [
+      "remembers",
+      "remembering",
+      "remembered",
+      "remembered"
+     ],
+     "o": "the visitor's name",
+     "ov": "tên của vị khách",
+     "col": [
+      "remember a name",
+      "remember to do sth",
+      "I can't remember"
+     ],
+     "ex": "Sorry, I can't remember your name.",
+     "exv": "Xin lỗi, tôi không nhớ tên bạn."
+    },
+    {
+     "w": "nice to meet you",
+     "p": "phr",
+     "ipa": "ˌnaɪs tə ˈmiːt juː",
+     "vi": "rất vui được gặp bạn",
+     "fam": "—",
+     "col": [
+      "Nice to meet you too.",
+      "Nice to see you again.",
+      "Pleased to meet you."
+     ],
+     "ex": "Hi, I'm Hoa. Nice to meet you.",
+     "exv": "Chào, tôi là Hoa. Rất vui được gặp bạn."
+    },
+    {
+     "w": "see you later",
+     "p": "phr",
+     "ipa": "ˌsiː juː ˈleɪtə",
+     "vi": "hẹn gặp lại",
+     "fam": "—",
+     "col": [
+      "See you tomorrow.",
+      "See you soon.",
+      "See you on Monday."
+     ],
+     "ex": "I'm going home now. See you later!",
+     "exv": "Tôi về đây. Hẹn gặp lại nhé!"
+    },
+    {
+     "w": "good luck",
+     "p": "phr",
+     "ipa": "ˌɡʊd ˈlʌk",
+     "vi": "chúc may mắn",
+     "fam": "lucky (adj)",
+     "col": [
+      "Good luck with…!",
+      "wish sb good luck",
+      "Best of luck!"
+     ],
+     "ex": "Good luck with your presentation!",
+     "exv": "Chúc bạn thuyết trình thành công!"
+    },
+    {
+     "w": "well done",
+     "p": "phr",
+     "ipa": "ˌwel ˈdʌn",
+     "vi": "làm tốt lắm",
+     "fam": "—",
+     "col": [
+      "Well done, everyone!",
+      "Well done on…",
+      "Great job!"
+     ],
+     "ex": "Well done! You fixed it very quickly.",
+     "exv": "Giỏi lắm! Bạn sửa nhanh thật."
+    },
+    {
+     "w": "excuse me",
+     "p": "phr",
+     "ipa": "ɪkˈskjuːz miː",
+     "vi": "xin lỗi (để hỏi / gây chú ý)",
+     "fam": "excuse (n)",
+     "col": [
+      "Excuse me, can I…?",
+      "Excuse me, is this seat free?",
+      "Excuse me for a moment."
+     ],
+     "ex": "Excuse me, where is the meeting room?",
+     "exv": "Xin lỗi, phòng họp ở đâu ạ?"
+    },
+    {
+     "w": "first name",
+     "p": "n",
+     "ipa": "ˈfɜːst neɪm",
+     "vi": "tên (gọi)",
+     "fam": "—",
+     "col": [
+      "call sb by their first name",
+      "your first name",
+      "first name and surname"
+     ],
+     "ex": "What's your first name?",
+     "exv": "Tên của bạn là gì?"
+    },
+    {
+     "w": "surname",
+     "p": "n",
+     "ipa": "ˈsɜːneɪm",
+     "vi": "họ",
+     "fam": "—",
+     "col": [
+      "your surname",
+      "spell your surname",
+      "a common surname"
+     ],
+     "ex": "Could you spell your surname, please?",
+     "exv": "Bạn đánh vần họ của bạn được không?"
+    },
+    {
+     "w": "polite",
+     "p": "adj",
+     "ipa": "pəˈlaɪt",
+     "vi": "lịch sự",
+     "fam": "politely (adv) · impolite (adj)",
+     "col": [
+      "be polite to sb",
+      "a polite email",
+      "very polite"
+     ],
+     "ex": "Always be polite to users, even when they're angry.",
+     "exv": "Luôn lịch sự với người dùng, kể cả khi họ tức giận."
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "Good morning, everyone. Let me introduce our new colleague, Hoa.",
+     "Chào buổi sáng mọi người. Để tôi giới thiệu đồng nghiệp mới, Hoa."
+    ],
+    [
+     "B",
+     "Hi, I'm Hoa. Nice to meet you all.",
+     "Chào mọi người, tôi là Hoa. Rất vui được gặp mọi người."
+    ],
+    [
+     "A",
+     "Hoa works in IT support. She can speak English and Japanese.",
+     "Hoa làm hỗ trợ IT. Cô ấy nói được tiếng Anh và tiếng Nhật."
+    ],
+    [
+     "B",
+     "Excuse me, what's your first name again?",
+     "Xin lỗi, tên anh là gì nhỉ?"
+    ],
+    [
+     "A",
+     "It's Minh. I'm the team leader. Welcome to the team!",
+     "Minh. Tôi là trưởng nhóm. Chào mừng em đến với nhóm!"
+    ],
+    [
+     "B",
+     "Thank you. I'm happy to be here.",
+     "Cảm ơn anh. Em rất vui được ở đây."
+    ]
+   ],
+   "task": "Viết 6–8 câu tự giới thiệu với nhóm mới: tên (first name, surname), phòng ban, việc bạn làm hằng ngày (Present Simple), điều bạn làm được (can) và điều bạn thích (enjoy + V-ing). Kết thúc bằng một câu chào lịch sự."
+  }
+ }
+}
