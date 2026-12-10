@@ -317,6 +317,20 @@ export class DocsPageComponent implements OnInit, OnDestroy {
 
   // ---------- Navigation & UI actions ----------
 
+  /** Quay lại trang trước (vd. Study Hub); nếu mở trực tiếp thì về Study Hub · Docs. */
+  goBack(event: Event): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    let sameOrigin = false;
+    try {
+      sameOrigin = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+    } catch { /* ignore */ }
+    if (sameOrigin && window.history.length > 1) {
+      event.preventDefault();
+      window.history.back();
+    }
+    // ngược lại để link href mặc định đưa về Study Hub
+  }
+
   toggleOriginalViewer(): void {
     this.showOriginal = !this.showOriginal;
     this.stopSpeech();

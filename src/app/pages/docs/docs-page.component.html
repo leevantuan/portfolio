@@ -3,9 +3,9 @@
   <header class="sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)]">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 font-mono-tech text-xs">
       <div class="flex items-center gap-3 min-w-0">
-        <a routerLink="/" class="text-[var(--text-1)] hover:text-[var(--accent-text)] font-bold no-underline flex items-center gap-1.5 shrink-0">
+        <a href="/storage/command/index.html#/docs" (click)="goBack($event)" class="text-[var(--text-1)] hover:text-[var(--accent-text)] font-bold no-underline flex items-center gap-1.5 shrink-0" title="Quay lại trang trước">
           <span>←</span>
-          <span>Portfolio</span>
+          <span>Quay lại</span>
         </a>
         <span class="text-[var(--text-3)] hidden sm:inline">/</span>
         <a routerLink="/storage" class="text-[var(--text-2)] hover:text-[var(--accent-text)] no-underline hidden sm:inline shrink-0">
