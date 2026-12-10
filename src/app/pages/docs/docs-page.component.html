@@ -11,6 +11,15 @@
           [attr.aria-expanded]="mobileNavOpen"
           aria-label="Menu chọn Unit"
         >☰</button>
+        <button
+          *ngIf="!showOriginal"
+          type="button"
+          (click)="mobileNavOpen = true"
+          class="lg:hidden min-w-0 text-left cursor-pointer leading-tight"
+        >
+          <span class="block text-[10px] text-[var(--accent-text)] font-bold uppercase truncate">{{ book.short }} · U{{ activeUnit.n }}/{{ units.length }}</span>
+          <span class="block text-xs font-semibold text-[var(--text-1)] truncate">{{ activeUnit.t }}</span>
+        </button>
         <a href="/storage/command/index.html#/docs" (click)="goBack($event)" [ngClass]="showOriginal ? 'flex' : 'hidden lg:flex'" class="text-[var(--text-1)] hover:text-[var(--accent-text)] font-bold no-underline items-center gap-1.5 shrink-0" title="Quay lại trang trước">
           <span>←</span>
           <span>Quay lại</span>
@@ -153,20 +162,6 @@
           <span>📄 Show File Ban Đầu</span>
         </button>
       </div>
-    </div>
-
-    <!-- Mobile Unit Picker Bar (sticky) -->
-    <div class="lg:hidden sticky top-14 z-30 mb-3 flex items-center gap-1.5 p-2 rounded-md border border-[var(--border)] bg-[var(--surface-2)]/95 backdrop-blur-md font-mono-tech">
-      <button type="button" (click)="stepUnit(-1)" [disabled]="activeUnit.n <= 1"
-        class="h-9 w-9 shrink-0 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-1)] cursor-pointer disabled:opacity-30" aria-label="Unit trước">‹</button>
-      <button type="button" (click)="mobileNavOpen = !mobileNavOpen" class="flex-1 min-w-0 text-left px-1 cursor-pointer">
-        <div class="text-[10px] text-[var(--accent-text)] uppercase font-bold truncate">
-          {{ book.short }} · Unit {{ activeUnit.n }}/{{ units.length }} · {{ unitKnownCount(activeUnit) }}/{{ wordsOfUnit(activeUnit).length }} thuộc{{ isUnitLearned(activeUnit.n) ? ' · ✅' : '' }}
-        </div>
-        <div class="text-sm font-semibold text-[var(--text-1)] truncate">{{ activeUnit.t }} <span class="font-normal text-[var(--text-2)]">— {{ activeUnit.vi }}</span></div>
-      </button>
-      <button type="button" (click)="stepUnit(1)" [disabled]="activeUnit.n >= units.length"
-        class="h-9 w-9 shrink-0 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-1)] cursor-pointer disabled:opacity-30" aria-label="Unit sau">›</button>
     </div>
 
     <div class="flex flex-col lg:flex-row gap-6 items-start">
