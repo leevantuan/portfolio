@@ -160,7 +160,7 @@
       '<div class="hb"><a class="bp" href="#/docs/a1-a2"><span>Mở lộ trình</span><span>→</span></a><a class="bs" href="#/docs/a1-a2/notes"><span>Lưu ý học</span></a></div></article>' +
       '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">ViU</span><span><h2>Vocabulary In Use - 02</h2><p style="font-size:12px;color:var(--m-t3)">Pre-intermediate &amp; Intermediate · 100 Unit</p></span></div>' +
       '<p>Cùng format ViU 1: thẻ từ có IPA + nghĩa + ví dụ, timeline, luyện tập, lịch ôn. Ví dụ tự soạn theo ngữ cảnh công việc IT &amp; đời sống.</p>' +
-      '<div class="hb"><a class="bp" href="#/docs/viu2"><span>Mở ViU 2</span><span>→</span></a><a class="bs" href="/docs/ViU_2.html" target="_blank" rel="noopener"><span>Tab mới</span><span>↗</span></a></div></article>' +
+      '<div class="hb"><a class="bp" href="#/docs/viu2"><span>Xem file gốc</span><span>→</span></a><a class="bs" href="/docs?book=2"><span>Practice UI</span><span>↗</span></a></div></article>' +
       '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">100</span><span><h2>Từ vựng chuyên sâu · 100 ngày</h2><p style="font-size:12px;color:var(--m-t3)">15 từ/ngày · A1 → B2 · công việc &amp; đời sống</p></span></div>' +
       '<p>Mỗi từ học đủ họ từ, V-s/V-ing/V2/V3, collocation, 8 cấu trúc theo level và nhóm câu đối chiếu; kèm hội thoại + bài viết mỗi ngày.</p>' +
       '<div class="hb"><a class="bp" href="#/docs/vocab-100"><span>Mở lộ trình</span><span>→</span></a></div></article>' +
@@ -171,10 +171,10 @@
     var name = 'Vocabulary In Use - 0' + b, file = '/docs/ViU_' + b + '.html', src = file + (unit ? '#u' + unit : '');
     var desc = b === 1
       ? 'File gốc <span class="chip">' + file + '</span> hiển thị ngay bên dưới. Muốn làm quiz / flashcard thì mở Practice UI.'
-      : 'Pre-intermediate &amp; Intermediate · 100 Unit. File <span class="chip">' + file + '</span> cùng format ViU 1: thẻ từ, timeline, luyện tập, lịch ôn. Ví dụ tự soạn theo ngữ cảnh công việc & đời sống.';
+      : 'Pre-intermediate &amp; Intermediate · 100 Unit. File gốc <span class="chip">' + file + '</span> hiển thị ngay bên dưới. Muốn làm quiz / flashcard thì mở Practice UI.';
     return crumb([['Docs', '#/docs'], [name]]) +
       '<section class="card dv-hero"><h1>' + name + (unit ? ' · Unit ' + unit : '') + '</h1><p>' + desc + '</p>' +
-      '<div class="dv-stats" style="margin-top:16px"><div class="dv-acts" style="margin-left:0">' + (b === 1 ? '<a class="bp sm" href="/docs">Practice UI ↗</a>' : '<a class="bp sm" href="#/docs/vocab-100">Lộ trình 100 ngày →</a>') +
+      '<div class="dv-stats" style="margin-top:16px"><div class="dv-acts" style="margin-left:0">' + '<a class="bp sm" href="/docs' + (b === 2 ? '?book=2' : '') + '">Practice UI ↗</a>' +
       '<a class="bs sm" href="' + src + '" target="_blank" rel="noopener">Mở file ở tab mới ↗</a></div></div></section>' +
       '<div class="dv-frame"><iframe src="' + src + '" title="ViU_' + b + '" loading="lazy"></iframe></div>';
   }
