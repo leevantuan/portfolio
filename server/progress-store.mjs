@@ -97,15 +97,15 @@ export function getStore(fallbackFile) {
 
 /** Kiểm tra body PUT { data: {...} } và đóng gói tài liệu lưu. Ném lỗi có status nếu sai. */
 export function buildDoc(text, maxBytes) {
-  if (text.length > maxBytes) throw Object.assign(new Error('too large'), { status: 413 });
+  if (text.length > maxBytes) throw Object.assign(new Error('too large'), { status: 413, expose: true });
   let parsed;
   try {
     parsed = JSON.parse(text);
   } catch {
-    throw Object.assign(new Error('invalid JSON'), { status: 400 });
+    throw Object.assign(new Error('invalid JSON'), { status: 400, expose: true });
   }
   if (!parsed || typeof parsed.data !== 'object' || parsed.data === null || Array.isArray(parsed.data)) {
-    throw Object.assign(new Error('body must be { data: {...} }'), { status: 400 });
+    throw Object.assign(new Error('body must be { data: {...} }'), { status: 400, expose: true });
   }
   return { app: 'viu-practice', version: 1, updatedAt: new Date().toISOString(), data: parsed.data };
 }

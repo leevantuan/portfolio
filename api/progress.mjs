@@ -23,7 +23,9 @@ export async function GET() {
     const doc = await store().get();
     return doc == null ? json(404, { error: 'no progress yet' }) : json(200, doc);
   } catch (e) {
-    return json(e.status || 500, { error: String(e.message || e) });
+    if (e?.expose) return json(e.status, { error: String(e.message) });
+    console.error('[progress] error:', e?.name || 'Error');
+    return json(500, { error: 'server error' });
   }
 }
 
@@ -33,6 +35,8 @@ export async function PUT(request) {
     await store().set(doc);
     return json(200, { ok: true, updatedAt: doc.updatedAt });
   } catch (e) {
-    return json(e.status || 500, { error: String(e.message || e) });
+    if (e?.expose) return json(e.status, { error: String(e.message) });
+    console.error('[progress] error:', e?.name || 'Error');
+    return json(500, { error: 'server error' });
   }
 }

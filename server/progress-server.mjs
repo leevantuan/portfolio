@@ -64,7 +64,12 @@ async function handle(req, res, store) {
 export function startProgressServer(port = PROGRESS_PORT, host = '127.0.0.1') {
   const store = getStore(PROGRESS_FILE);
   const server = createServer((req, res) => {
-    handle(req, res, store).catch((e) => send(res, e.status || 500, { error: String(e?.message || e) }));
+    handle(req, res, store).catch((e) => {
+      // Lỗi 400/413 do input là an toàn để trả về; lỗi khác (DB, driver) có thể chứa connection string → chỉ log server.
+      if (e?.expose) return send(res, e.status, { error: String(e.message) });
+      console.error('[progress] error:', e?.name || 'Error');
+      send(res, 500, { error: 'server error' });
+    });
   });
   server.listen(port, host, () => {
     console.log(`[progress] http://${host}:${port}/api/progress -> ${store.name === 'file' ? PROGRESS_FILE : store.name}`);
