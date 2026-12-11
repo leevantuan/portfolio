@@ -31,7 +31,13 @@ interface ViuStorageState {
 const ENGHUB_DONE_KEY = 'enghub_docs_done';
 const BOOK_PREF_KEY = 'docs-practice-book';
 /** Lưu tiến độ trên server: local = data/viu-progress.json (server/progress-server.mjs), prod Vercel = Redis (api/progress.mjs). */
-const PROGRESS_API = '/api/progress';
+const LOCAL_PROGRESS_API = '/api/progress';
+/** URL API trên prod lấy từ <meta name="progress-api"> trong src/index.html (Render Web Service). Local luôn dùng proxy /api. */
+function progressApiUrl(): string {
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const meta = document.querySelector('meta[name="progress-api"]')?.getAttribute('content')?.trim();
+  return local || !meta ? LOCAL_PROGRESS_API : meta;
+}
 /** Đánh dấu trình duyệt này đã từng đồng bộ với file (từ lần sau file là dữ liệu chuẩn). */
 const SYNCED_FLAG_KEY = 'viu-progress-synced';
 
@@ -124,8 +130,11 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   private readonly pagehideHandler = () => this.flushPush();
 
   /** 'file' = đang lưu lên server (/api/progress); 'local' = chỉ lưu trong trình duyệt này. */
-  syncStatus: 'checking' | 'file' | 'saving' | 'local' | 'error' = 'checking';
+  syncStatus: 'checking' | 'waking' | 'file' | 'saving' | 'local' | 'error' = 'checking';
   private serverReady = false;
+  /** Có thay đổi trước khi kết nối được server (vd. server free đang thức dậy) → gộp thay vì ghi đè. */
+  private localDirty = false;
+  private progressApi = LOCAL_PROGRESS_API;
   private pushTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
@@ -371,9 +380,12 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   }
 
   /** Mở trang: file trên server là dữ liệu chuẩn → ghi đè localStorage. Chưa có file → đẩy dữ liệu trình duyệt lên. */
-  private async pullFromServer(): Promise<void> {
+  private async pullFromServer(retry = true): Promise<void> {
+    this.progressApi = progressApiUrl();
+    // Render free ngủ sau 15 phút: request đầu có thể mất 30–50 giây.
+    const wakeTimer = setTimeout(() => { if (this.syncStatus === 'checking') this.syncStatus = 'waking'; }, 3000);
     try {
-      const res = await fetch(PROGRESS_API, { cache: 'no-store' });
+      const res = await fetch(this.progressApi, { cache: 'no-store' });
       if (res.status === 404 && res.headers.get('content-type')?.includes('application/json')) {
         // Chưa có file: chỉ trình duyệt đang có dữ liệu mới tạo file,
         // tránh trình duyệt trống tạo file rỗng rồi xoá dữ liệu của trình duyệt khác.
@@ -388,9 +400,10 @@ export class DocsPageComponent implements OnInit, OnDestroy {
       const data = body?.data;
       if (!data || typeof data !== 'object') throw new Error('bad data');
       const firstSync = !localStorage.getItem(SYNCED_FLAG_KEY);
+      const merge = firstSync || this.localDirty;
       for (const key of this.backupKeys()) {
         const incoming = data[key] && typeof data[key] === 'object' ? data[key] : null;
-        if (firstSync) {
+        if (merge) {
           // Lần đầu trình duyệt này nối với file: gộp, không làm mất dữ liệu đang có ở đây.
           if (incoming) this.mergeIntoLocal(key, incoming);
         } else if (incoming) {
@@ -404,10 +417,15 @@ export class DocsPageComponent implements OnInit, OnDestroy {
       this.syncStatus = 'file';
       this.loadStorageState();
       this.rebuildSession();
-      if (firstSync) this.schedulePush(0);
+      if (merge) this.schedulePush(0);
+      this.localDirty = false;
     } catch {
       this.serverReady = false;
       this.syncStatus = 'local';
+      // Server vừa deploy / đang khởi động có thể trả lỗi tạm thời → thử lại một lần.
+      if (retry) setTimeout(() => void this.pullFromServer(false), 15000);
+    } finally {
+      clearTimeout(wakeTimer);
     }
   }
 
@@ -432,7 +450,8 @@ export class DocsPageComponent implements OnInit, OnDestroy {
 
   /** Ghi toàn bộ tiến độ (cả 2 sách) vào file, gom các thay đổi liên tiếp. */
   private schedulePush(delay = 400): void {
-    if (!this.serverReady || !isPlatformBrowser(this.platformId)) return;
+    if (!isPlatformBrowser(this.platformId)) return;
+    if (!this.serverReady) { this.localDirty = true; return; }
     if (this.pushTimer) clearTimeout(this.pushTimer);
     this.syncStatus = 'saving';
     this.pushTimer = setTimeout(() => void this.pushToServer(), delay);
@@ -441,7 +460,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   private async pushToServer(keepalive = false): Promise<void> {
     this.pushTimer = null;
     try {
-      const res = await fetch(PROGRESS_API, {
+      const res = await fetch(this.progressApi, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ data: this.collectBackupData() }),
