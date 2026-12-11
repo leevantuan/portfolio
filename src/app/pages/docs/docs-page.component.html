@@ -246,6 +246,33 @@
           </div>
         </div>
 
+        <!-- Backup JSON -->
+        <div class="mb-3">
+          <div class="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[var(--text-3)] mb-1.5">
+            Sao lưu tiến độ (JSON)
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 font-mono-tech text-[11px]">
+            <button
+              type="button"
+              (click)="exportProgressJson()"
+              class="py-1.5 px-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] hover:border-[var(--accent)] cursor-pointer"
+              title="Tải file JSON gồm từ đã thuộc, unit đã xong, từ cần ôn (cả 2 sách)"
+            >
+              ⬇ Xuất JSON
+            </button>
+            <button
+              type="button"
+              (click)="importFile.click()"
+              class="py-1.5 px-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--text-1)] hover:border-[var(--accent)] cursor-pointer"
+              title="Nhập file JSON đã xuất — gộp vào dữ liệu hiện có"
+            >
+              ⬆ Nhập JSON
+            </button>
+            <input #importFile type="file" accept="application/json,.json" class="hidden" (change)="importProgressJson($event)" />
+          </div>
+          <div *ngIf="backupMessage" class="mt-1.5 font-mono-tech text-[10px] text-[var(--text-3)]">{{ backupMessage }}</div>
+        </div>
+
         <!-- Search Box -->
         <div class="mb-3">
           <input
@@ -423,6 +450,37 @@
             >
               📖 Bảng Từ &amp; Mẹo ({{ wordsOfUnit(activeUnit).length }})
             </button>
+          </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- REVIEW WORD LIST                              -->
+        <!-- ============================================= -->
+        <div *ngIf="scope === 'review'" class="mb-4 rounded-md border border-amber-500/40 bg-[var(--surface-2)]">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 font-mono-tech text-[11px]">
+            <button type="button" (click)="showReviewList = !showReviewList" class="font-bold text-amber-700 dark:text-amber-300 cursor-pointer">
+              {{ showReviewList ? '▾' : '▸' }} 📋 Danh sách từ cần ôn ({{ reviewCount }})
+            </button>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" (click)="setMode('flashcard')" class="px-2.5 py-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-1)] hover:border-[var(--accent)] cursor-pointer">🃏 Học flashcard</button>
+              <button type="button" (click)="setMode('mixed')" class="px-2.5 py-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-1)] hover:border-[var(--accent)] cursor-pointer">✍ Làm quiz</button>
+              <button *ngIf="reviewCount > 0" type="button" (click)="clearReviewWords()" class="px-2.5 py-1 rounded-sm border border-red-500/40 bg-[var(--bg)] text-red-600 dark:text-red-400 cursor-pointer">🗑 Xoá hết</button>
+            </div>
+          </div>
+          <div *ngIf="showReviewList" class="border-t border-amber-500/30 max-h-80 overflow-y-auto divide-y divide-[var(--border)]">
+            <div *ngIf="reviewList.length === 0" class="p-3 text-xs text-[var(--text-3)]">Chưa có từ nào. Bấm "Ôn lại" hoặc trả lời sai để thêm từ vào đây.</div>
+            <div *ngFor="let item of reviewList" class="flex items-center gap-2 px-2.5 sm:px-3 py-2">
+              <button type="button" (click)="speak(item.word[0])" class="shrink-0 h-7 w-7 rounded-sm border border-[var(--border)] bg-[var(--bg)] cursor-pointer" title="Đọc">🔊</button>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm text-[var(--text-1)]">
+                  <span class="font-bold">{{ item.word[4] }} {{ item.word[0] }}</span>
+                  <span class="ml-1 font-mono-tech text-[11px] text-[var(--text-3)]">{{ item.word[1] }}</span>
+                </div>
+                <div class="text-xs text-[var(--text-2)] truncate">{{ item.word[2] }} <span class="font-mono-tech text-[10px] text-[var(--text-3)]">· U{{ item.unitNumber }}</span></div>
+              </div>
+              <button type="button" (click)="removeFromReview(item.unitNumber, item.word[0], true)" class="shrink-0 px-2 py-1 rounded-sm border border-emerald-500/50 text-emerald-700 dark:text-emerald-400 bg-[var(--bg)] font-mono-tech text-[11px] cursor-pointer" title="Đã thuộc — bỏ khỏi danh sách ôn">✓ Thuộc</button>
+              <button type="button" (click)="removeFromReview(item.unitNumber, item.word[0], false)" class="shrink-0 h-7 w-7 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-3)] cursor-pointer" title="Bỏ khỏi danh sách">✕</button>
+            </div>
           </div>
         </div>
 

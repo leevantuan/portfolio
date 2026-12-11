@@ -316,6 +316,103 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     this.rebuildSession();
   }
 
+  showReviewList = true;
+  backupMessage = '';
+
+  /** Danh sách từ cần ôn của sách hiện tại, mới thêm lên đầu. */
+  get reviewList(): { unitNumber: number; unitTitle: string; word: ViuWordItem; at: number }[] {
+    const list: { unitNumber: number; unitTitle: string; word: ViuWordItem; at: number }[] = [];
+    for (const u of this.units) {
+      for (const w of this.wordsOfUnit(u)) {
+        const at = this.reviewWords[this.wordKey(u.n, w[0])];
+        if (at) list.push({ unitNumber: u.n, unitTitle: u.t, word: w, at });
+      }
+    }
+    return list.sort((a, b) => b.at - a.at);
+  }
+
+  /** Bỏ 1 từ khỏi danh sách ôn; `known` = đánh dấu luôn là đã thuộc. */
+  removeFromReview(unitNumber: number, wordText: string, known: boolean): void {
+    const k = this.wordKey(unitNumber, wordText);
+    delete this.reviewWords[k];
+    this.saveReviewWords();
+    if (known) {
+      this.storage.known[k] = true;
+      this.saveStorageState();
+    }
+    if (this.scope === 'review') this.rebuildSession();
+  }
+
+  // ---------- Sao lưu tiến độ ra file JSON ----------
+
+  private backupKeys(): string[] {
+    const keys: string[] = [ENGHUB_DONE_KEY];
+    for (const b of this.books) keys.push(b.storageKey, b.storageKey + '-review');
+    return keys;
+  }
+
+  /** Tải file JSON chứa từ đã thuộc, unit đã xong và từ cần ôn của cả 2 sách. */
+  exportProgressJson(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const data: Record<string, unknown> = {};
+    for (const key of this.backupKeys()) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) data[key] = JSON.parse(raw);
+      } catch { /* bỏ qua key lỗi */ }
+    }
+    const payload = { app: 'viu-practice', version: 1, exportedAt: new Date().toISOString(), data };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `viu-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    this.backupMessage = '✓ Đã xuất file JSON';
+  }
+
+  /** Nhập file JSON: gộp vào dữ liệu hiện có (không xoá từ đang có). */
+  async importProgressJson(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || !isPlatformBrowser(this.platformId)) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const data = parsed?.data;
+      if (parsed?.app !== 'viu-practice' || !data || typeof data !== 'object') {
+        throw new Error('không đúng định dạng');
+      }
+      let count = 0;
+      for (const key of this.backupKeys()) {
+        const incoming = data[key];
+        if (!incoming || typeof incoming !== 'object') continue;
+        const raw = localStorage.getItem(key);
+        const current = raw ? JSON.parse(raw) : {};
+        let merged: Record<string, unknown>;
+        if (key.endsWith('-review') || key === ENGHUB_DONE_KEY) {
+          merged = { ...current, ...incoming };
+        } else {
+          merged = {
+            ...current,
+            ...incoming,
+            known: { ...(current.known ?? {}), ...(incoming.known ?? {}) },
+            learned: { ...(current.learned ?? {}), ...(incoming.learned ?? {}) },
+            rev: { ...(current.rev ?? {}), ...(incoming.rev ?? {}) },
+          };
+        }
+        localStorage.setItem(key, JSON.stringify(merged));
+        count++;
+      }
+      this.loadStorageState();
+      this.rebuildSession();
+      this.backupMessage = `✓ Đã nhập ${count} mục từ file`;
+    } catch (e) {
+      this.backupMessage = '✕ Lỗi nhập file: ' + (e instanceof Error ? e.message : String(e));
+    }
+  }
+
   get currentQuestion(): PracticeQuestion | null {
     return this.questions[this.currentIndex] ?? null;
   }
