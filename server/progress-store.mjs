@@ -109,3 +109,12 @@ export function buildDoc(text, maxBytes) {
   }
   return { app: 'viu-practice', version: 1, updatedAt: new Date().toISOString(), data: parsed.data };
 }
+
+/** Mô tả lỗi để ghi log server: giữ tên + mã lỗi Postgres, che mọi connection string / mật khẩu. */
+export function safeError(e) {
+  const msg = String(e?.message || e)
+    .replace(/postgres(ql)?:\/\/\S+/gi, '<conn-string>')
+    .replace(/npg_[A-Za-z0-9]+/g, '<secret>')
+    .replace(/\(connection string: [^)]*\)/gi, '(connection string: <hidden>)');
+  return `${e?.name || 'Error'}${e?.code ? ' ' + e.code : ''}: ${msg.slice(0, 200)}`;
+}

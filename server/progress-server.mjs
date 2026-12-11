@@ -9,7 +9,7 @@
 import { createServer } from 'node:http';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildDoc, getStore } from './progress-store.mjs';
+import { buildDoc, getStore, safeError } from './progress-store.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const PROGRESS_FILE = resolve(ROOT, 'data', 'viu-progress.json');
@@ -67,7 +67,7 @@ export function startProgressServer(port = PROGRESS_PORT, host = '127.0.0.1') {
     handle(req, res, store).catch((e) => {
       // Lỗi 400/413 do input là an toàn để trả về; lỗi khác (DB, driver) có thể chứa connection string → chỉ log server.
       if (e?.expose) return send(res, e.status, { error: String(e.message) });
-      console.error('[progress] error:', e?.name || 'Error');
+      console.error('[progress] error:', safeError(e));
       send(res, 500, { error: 'server error' });
     });
   });

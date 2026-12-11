@@ -2,7 +2,7 @@
 //   GET /api/progress -> { app, version, updatedAt, data } hoặc 404 nếu chưa có dữ liệu
 //   PUT /api/progress -> body { data }, ghi đè
 // Nơi lưu chọn theo env, xem server/progress-store.mjs (Neon DATABASE_URL hoặc Upstash Redis).
-import { buildDoc, getStore } from '../server/progress-store.mjs';
+import { buildDoc, getStore, safeError } from '../server/progress-store.mjs';
 
 const MAX_BODY = 900 * 1024;
 
@@ -24,7 +24,7 @@ export async function GET() {
     return doc == null ? json(404, { error: 'no progress yet' }) : json(200, doc);
   } catch (e) {
     if (e?.expose) return json(e.status, { error: String(e.message) });
-    console.error('[progress] error:', e?.name || 'Error');
+    console.error('[progress] error:', safeError(e));
     return json(500, { error: 'server error' });
   }
 }
@@ -36,7 +36,7 @@ export async function PUT(request) {
     return json(200, { ok: true, updatedAt: doc.updatedAt });
   } catch (e) {
     if (e?.expose) return json(e.status, { error: String(e.message) });
-    console.error('[progress] error:', e?.name || 'Error');
+    console.error('[progress] error:', safeError(e));
     return json(500, { error: 'server error' });
   }
 }
