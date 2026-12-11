@@ -277,7 +277,7 @@
             {{ syncStatus === 'file' ? '✓ Đã lưu lên server — mọi trình duyệt dùng chung'
               : syncStatus === 'saving' ? '… Đang lưu lên server'
               : syncStatus === 'checking' ? '… Đang tải từ server'
-              : syncStatus === 'waking' ? '… Đang đánh thức server (tối đa ~50 giây) — thay đổi vẫn được lưu tạm'
+              : syncStatus === 'waking' ? '… Đang kết nối server — thay đổi vẫn được lưu tạm'
               : syncStatus === 'error' ? '✕ Lỗi lưu lên server — thử tải lại trang'
               : '⚠ Không kết nối được server — chỉ lưu trong trình duyệt này' }}
           </div>

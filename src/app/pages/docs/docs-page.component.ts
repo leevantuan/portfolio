@@ -32,14 +32,22 @@ const ENGHUB_DONE_KEY = 'enghub_docs_done';
 const BOOK_PREF_KEY = 'docs-practice-book';
 /** Lưu tiến độ trên server: local = data/viu-progress.json (server/progress-server.mjs), prod Vercel = Redis (api/progress.mjs). */
 const LOCAL_PROGRESS_API = '/api/progress';
-/** URL API trên prod lấy từ <meta name="progress-api"> trong src/index.html (Render Web Service). Local luôn dùng proxy /api. */
-function progressApiUrl(): string {
+/**
+ * Prod: lưu thẳng vào 1 document Firestore (Firebase project lấy từ <meta name="progress-firestore"> trong src/index.html),
+ * qua REST, không cần server. Rules Firestore chỉ cho đọc/ghi progress/viu với 1 trường chuỗi `json`.
+ * Local (localhost): dùng server/progress-server.mjs qua proxy /api (data/viu-progress.json).
+ */
+function progressEndpoint(): { url: string; firestore: boolean } {
   const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const meta = document.querySelector('meta[name="progress-api"]')?.getAttribute('content')?.trim();
-  return local || !meta ? LOCAL_PROGRESS_API : meta;
+  const project = document.querySelector('meta[name="progress-firestore"]')?.getAttribute('content')?.trim();
+  if (local || !project) return { url: LOCAL_PROGRESS_API, firestore: false };
+  return {
+    url: `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(project)}/databases/(default)/documents/progress/viu`,
+    firestore: true,
+  };
 }
-/** Đánh dấu trình duyệt này đã từng đồng bộ với file (từ lần sau file là dữ liệu chuẩn). */
-const SYNCED_FLAG_KEY = 'viu-progress-synced';
+/** Đánh dấu trình duyệt này đã từng đồng bộ với kho chung (từ lần sau kho chung là dữ liệu chuẩn). Đổi tên khi đổi kho để lần đầu gộp, không ghi đè. */
+const SYNCED_FLAG_KEY = 'viu-progress-synced-fs';
 
 export type ViuBook = 1 | 2;
 export interface ViuBookMeta {
@@ -135,6 +143,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   /** Có thay đổi trước khi kết nối được server (vd. server free đang thức dậy) → gộp thay vì ghi đè. */
   private localDirty = false;
   private progressApi = LOCAL_PROGRESS_API;
+  private useFirestore = false;
   private pushTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
@@ -381,8 +390,10 @@ export class DocsPageComponent implements OnInit, OnDestroy {
 
   /** Mở trang: file trên server là dữ liệu chuẩn → ghi đè localStorage. Chưa có file → đẩy dữ liệu trình duyệt lên. */
   private async pullFromServer(retry = true): Promise<void> {
-    this.progressApi = progressApiUrl();
-    // Render free ngủ sau 15 phút: request đầu có thể mất 30–50 giây.
+    const endpoint = progressEndpoint();
+    this.progressApi = endpoint.url;
+    this.useFirestore = endpoint.firestore;
+    // Server local / host chậm: báo đang chờ nếu request đầu lâu.
     const wakeTimer = setTimeout(() => { if (this.syncStatus === 'checking') this.syncStatus = 'waking'; }, 3000);
     try {
       const res = await fetch(this.progressApi, { cache: 'no-store' });
@@ -396,7 +407,8 @@ export class DocsPageComponent implements OnInit, OnDestroy {
         return;
       }
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const body = await res.json(); // host tĩnh trả index.html → lỗi parse → chỉ lưu local
+      let body = await res.json(); // host tĩnh trả index.html → lỗi parse → chỉ lưu local
+      if (this.useFirestore) body = JSON.parse(body?.fields?.json?.stringValue ?? 'null');
       const data = body?.data;
       if (!data || typeof data !== 'object') throw new Error('bad data');
       const firstSync = !localStorage.getItem(SYNCED_FLAG_KEY);
@@ -460,10 +472,18 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   private async pushToServer(keepalive = false): Promise<void> {
     this.pushTimer = null;
     try {
+      const data = this.collectBackupData();
+      const body = this.useFirestore
+        ? JSON.stringify({
+            fields: {
+              json: { stringValue: JSON.stringify({ app: 'viu-practice', version: 1, updatedAt: new Date().toISOString(), data }) },
+            },
+          })
+        : JSON.stringify({ data });
       const res = await fetch(this.progressApi, {
-        method: 'PUT',
+        method: this.useFirestore ? 'PATCH' : 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: this.collectBackupData() }),
+        body,
         keepalive,
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
