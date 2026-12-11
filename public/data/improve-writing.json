@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "title": "Improve · Nâng cấp Writing A2+ → B1+",
-  "subtitle": "Chấm và nâng cấp bài viết giới thiệu bản thân qua 2 lần sửa: từng câu, cụm từ, ngữ pháp, từ nối và cách triển khai ý — mọi cụm từ và câu ví dụ đều kèm nghĩa tiếng Việt, có flashcard để học nhanh.",
+  "title": "Introduce Yourself · Writing giới thiệu bản thân",
+  "subtitle": "Bài viết giới thiệu bản thân được chấm và nâng cấp qua 2 lần sửa, chia thành 3 phần: Phần 1 (lần sửa 1, A2+ → B1), Phần 2 (lần sửa 2, B1 → B1+) và Phần 3 (flashcard cụm từ). Mọi cụm từ và câu ví dụ đều kèm nghĩa tiếng Việt.",
   "lessons": [
     {
       "id": "l1",
-      "short": "Bài 1 · A2+ → B1",
-      "title": "Bài 1 · Chấm bài đã chỉnh sửa và nâng cấp lên B1",
+      "short": "Phần 1 · Lần sửa 1 · A2+ → B1",
+      "title": "Phần 1 · Lần sửa 1 — Chấm bài và nâng cấp lên B1",
       "level": "A2+",
       "score": "7.7/10",
       "intro": "Chấm kỹ bài viết đã chỉnh sửa: không chỉ đúng/sai ngữ pháp mà còn liên kết câu, độ đa dạng từ vựng, cách diễn đạt tự nhiên và khoảng cách từ A2 lên B1. Điểm quan trọng: để lên B1 không cần từ vựng khó — cần biết mở rộng ý, kết hợp câu, giải thích lý do và hạn chế lặp cấu trúc.",
@@ -295,8 +295,8 @@
     },
     {
       "id": "l2",
-      "short": "Bài 2 · B1 → B1+",
-      "title": "Bài 2 · Phân tích bài viết B1 – B1+ và lộ trình lên B2",
+      "short": "Phần 2 · Lần sửa 2 · B1 → B1+",
+      "title": "Phần 2 · Lần sửa 2 — Phân tích bài B1 – B1+ và lộ trình lên B2",
       "level": "B1 – B1+",
       "score": "8.8/10",
       "intro": "Bài viết tiến bộ rõ rệt về diễn đạt, đa dạng ngữ pháp, kết hợp từ vựng và liên kết ý so với hai phiên bản trước. Không còn chỉ I want, I like, I learn, I work mà đã có nhiều cách diễn đạt tự nhiên hơn. Phiên bản này tập trung phân tích kiến thức cần làm chủ để tự viết được bài tương đương và tiến từ B1 lên B1+.",

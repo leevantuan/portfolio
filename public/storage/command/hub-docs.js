@@ -6,7 +6,7 @@
  *   #/docs/vocab-100[/d/N] → Từ vựng chuyên sâu 100 ngày (hub-vocab100.js)
  *   #/docs/a1-a2           → checklist A1 - A2 (lộ trình 14 ngày)
  *   #/docs/a1-a2/notes     → Lưu ý học (Writing Checklist, Word Family…)
- *   #/docs/improve[/l1|l2|cards] → Improve · Nâng cấp Writing + flashcard (hub-improve.js)
+ *   #/docs/improve[/l1|l2|cards] → Introduce Yourself · Writing giới thiệu bản thân + flashcard (hub-improve.js)
  * Dữ liệu checklist: /data/a1-a2-checklist.json
  * Tiến độ: localStorage 'a1a2-checklist-progress-v1' (dùng chung với trang Angular /a1-a2).
  */
@@ -171,7 +171,7 @@
       '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">100</span><span><h2>Từ vựng chuyên sâu · 100 ngày</h2><p style="font-size:12px;color:var(--m-t3)">15 từ/ngày · A1 → B2 · công việc &amp; đời sống</p></span></div>' +
       '<p>Mỗi từ học đủ họ từ, V-s/V-ing/V2/V3, collocation, 8 cấu trúc theo level và nhóm câu đối chiếu; kèm hội thoại + bài viết mỗi ngày.</p>' +
       '<div class="hb"><a class="bp" href="#/docs/vocab-100"><span>Mở lộ trình</span><span>→</span></a></div></article>' +
-      '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">B1</span><span><h2>Improve · Nâng cấp Writing</h2><p style="font-size:12px;color:var(--m-t3)">A2+ → B1 → B1+ · 2 bài chấm · flashcard</p></span></div>' +
+      '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">B1</span><span><h2>Introduce Yourself</h2><p style="font-size:12px;color:var(--m-t3)">Writing giới thiệu bản thân · Phần 1 · Phần 2 · Phần 3 Flashcard</p></span></div>' +
       '<p>Chấm và nâng cấp bài giới thiệu bản thân từng câu: cụm từ, ngữ pháp, từ nối, cách triển khai ý — kèm nghĩa tiếng Việt và flashcard học nhanh.</p>' +
       '<div class="hb"><a class="bp" href="#/docs/improve"><span>Mở bài</span><span>→</span></a><a class="bs" href="#/docs/improve/cards"><span>Flashcard</span></a></div></article>' +
       '</div>';

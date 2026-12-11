@@ -1,4 +1,4 @@
-/* ===== Study Hub · Improve · Nâng cấp Writing A2+ → B1+ =====
+/* ===== Study Hub · Introduce Yourself · Writing giới thiệu bản thân A2+ → B1+ =====
  * Hash routes (được hub-docs.js gọi tới):
  *   #/docs/improve         → tổng quan 2 bài + flashcard
  *   #/docs/improve/l1|l2   → bài đọc song ngữ (EN + nghĩa VI), che EN / che VI để tự kiểm tra
@@ -164,11 +164,11 @@
     return '<nav class="dv-tabs">' + data.lessons.map(function (l) {
       var cs = cards.filter(function (c) { return c.lesson === l.id; });
       return '<a href="#/docs/improve/' + l.id + '"' + (cur === l.id ? ' class="on"' : '') + '>' + esc(l.short) + ' <span class="n">' + knownOf(cs) + '/' + cs.length + '</span></a>';
-    }).join('') + '<a href="#/docs/improve/cards"' + (cur === 'cards' ? ' class="on"' : '') + '>🃏 Flashcard <span class="n">' + knownOf(cards) + '/' + cards.length + '</span></a></nav>';
+    }).join('') + '<a href="#/docs/improve/cards"' + (cur === 'cards' ? ' class="on"' : '') + '>🃏 Phần 3 · Flashcard <span class="n">' + knownOf(cards) + '/' + cards.length + '</span></a></nav>';
   }
   function hero(sub) {
     var kn = knownOf(cards), rv = Object.keys(P.review).length, pct = cards.length ? Math.round(kn / cards.length * 100) : 0;
-    return '<section class="card dv-hero m-grid-surface"><div class="pill"><i></i><span>Docs · Improve · data: /data/improve-writing.json</span></div>' +
+    return '<section class="card dv-hero m-grid-surface"><div class="pill"><i></i><span>Docs · Introduce Yourself · data: /data/improve-writing.json</span></div>' +
       '<h1>' + esc(data.title) + '</h1><p>' + esc(sub || data.subtitle) + '</p>' +
       '<div class="dv-stats"><div class="stat"><b>' + data.lessons.length + '</b><span>bài chấm</span></div>' +
       '<div class="stat"><b>' + kn + '/' + cards.length + '</b><span>cụm từ đã thuộc</span></div>' +
@@ -178,14 +178,21 @@
       '<div class="pbar" style="margin-top:16px"><i style="width:' + pct + '%"></i></div></section>';
   }
   function viewHome() {
-    var out = crumb([['Improve']]) + hero() + tabs('');
+    var out = crumb([['Introduce Yourself']]) + hero() + tabs('');
     out += '<div class="dv-grid">' + data.lessons.map(function (l) {
       var cs = cards.filter(function (c) { return c.lesson === l.id; });
       return '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">' + esc(l.level.split(' ')[0]) + '</span><span><h2>' + esc(l.title) + '</h2>' +
         '<p style="font-size:12px;color:var(--m-t3)">Điểm ' + esc(l.score) + ' · ' + esc(l.level) + ' · ' + l.sections.length + ' phần · ' + cs.length + ' cụm từ</p></span></div>' +
-        '<p>' + esc(l.intro) + '</p><div class="hb"><a class="bp" href="#/docs/improve/' + l.id + '"><span>Đọc bài</span><span>→</span></a>' +
-        '<button type="button" class="bs" data-iact="deck" data-v="' + l.id + '">Flashcard bài này</button></div></article>';
-    }).join('') + '</div>';
+        '<p>' + esc(l.intro) + '</p>' +
+        '<ol class="im-parts">' + l.sections.map(function (s) { return '<li><a href="#/docs/improve/' + l.id + '">' + esc(s.title) + '</a></li>'; }).join('') + '</ol>' +
+        '<div class="hb"><a class="bp" href="#/docs/improve/' + l.id + '"><span>Đọc bài</span><span>→</span></a>' +
+        '<button type="button" class="bs" data-iact="deck" data-v="' + l.id + '">Flashcard phần này</button></div></article>';
+    }).join('') +
+      '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">FC</span><span><h2>Phần 3 · Flashcard cụm từ</h2>' +
+      '<p style="font-size:12px;color:var(--m-t3)">' + cards.length + ' cụm từ lấy từ Phần 1 và Phần 2</p></span></div>' +
+      '<p>Học nhanh các cụm từ, cấu trúc và từ nối trong 2 lần sửa: lật thẻ, bấm ✓ khi đã thuộc, ↻ khi cần ôn lại.</p>' +
+      '<div class="hb"><a class="bp" href="#/docs/improve/cards"><span>Học flashcard</span><span>→</span></a></div></article>' +
+      '</div>';
     out += '<section class="card im-how"><h3 class="im-h" style="margin-top:0">Cách học</h3><ol class="vx-steps">' +
       '<li><b>1. Đọc bài</b>Mỗi câu có bản gốc, bản nâng cấp và nghĩa tiếng Việt; cụm từ quan trọng nằm trong bảng có nghĩa.</li>' +
       '<li><b>2. Tự kiểm tra</b>Bật “Che nghĩa VI” hoặc “Che EN” rồi rê chuột để xem lại.</li>' +
@@ -199,7 +206,7 @@
       '<span class="im-hint">Rê chuột vào dòng bị che để xem.</span></div>';
   }
   function viewLesson(l) {
-    var out = crumb([['Improve', '#/docs/improve'], [l.short]]) + tabs(l.id);
+    var out = crumb([['Introduce Yourself', '#/docs/improve'], [l.short]]) + tabs(l.id);
     out += '<section class="card dv-hero"><h1>' + esc(l.title) + '</h1><p>' + esc(l.intro) + '</p>' +
       '<div class="im-scores"><div class="im-total"><b>' + esc(l.score) + '</b><span>Trình độ ước tính: ' + esc(l.level) + '</span></div>' +
       l.scores.map(function (s) { return '<div class="im-sc"><span>' + esc(s[0]) + '</span><div class="pbar"><i style="width:' + s[1] * 10 + '%"></i></div><b>' + s[1] + '</b></div>'; }).join('') + '</div></section>';
@@ -214,7 +221,7 @@
   }
 
   // ---------- flashcards ----------
-  var DECKS = [['all', 'Tất cả'], ['l1', 'Bài 1'], ['l2', 'Bài 2'], ['unknown', 'Chưa thuộc'], ['review', '↻ Cần ôn']];
+  var DECKS = [['all', 'Tất cả'], ['l1', 'Phần 1'], ['l2', 'Phần 2'], ['unknown', 'Chưa thuộc'], ['review', '↻ Cần ôn']];
   function deckCards() {
     var list = cards.filter(function (c) {
       if (fc.deck === 'l1' || fc.deck === 'l2') return c.lesson === fc.deck;
@@ -232,7 +239,7 @@
     var list = deckCards();
     if (fc.idx >= list.length) fc.idx = Math.max(0, list.length - 1);
     var c = list[fc.idx];
-    var out = crumb([['Improve', '#/docs/improve'], ['Flashcard']]) + tabs('cards');
+    var out = crumb([['Introduce Yourself', '#/docs/improve'], ['Flashcard']]) + tabs('cards');
     out += '<section class="card im-fc-wrap"><div class="dv-filter" style="margin:0 0 14px">' + DECKS.map(function (d) {
       var n = d[0] === 'review' ? Object.keys(P.review).length : d[0] === 'unknown' ? cards.length - knownOf(cards) : d[0] === 'all' ? cards.length : cards.filter(function (x) { return x.lesson === d[0]; }).length;
       return '<button type="button" data-iact="deck" data-v="' + d[0] + '"' + (fc.deck === d[0] ? ' class="on"' : '') + '>' + d[1] + ' (' + n + ')</button>';
@@ -242,7 +249,7 @@
       return out;
     }
     var front = fc.frontVi ? c.vi : c.en, back = fc.frontVi ? c.en : c.vi;
-    out += '<div class="im-fc-meta"><span>' + (fc.idx + 1) + ' / ' + list.length + '</span><span>' + esc(c.lesson === 'l1' ? 'Bài 1' : 'Bài 2') + ' · ' + esc(c.sec) + '</span>' +
+    out += '<div class="im-fc-meta"><span>' + (fc.idx + 1) + ' / ' + list.length + '</span><span>' + esc(c.lesson === 'l1' ? 'Phần 1' : 'Phần 2') + ' · ' + esc(c.sec) + '</span>' +
       (P.known[c.id] ? '<span class="im-tag ok">✓ Đã thuộc</span>' : '') + (P.review[c.id] ? '<span class="im-tag rv">↻ Cần ôn</span>' : '') + '</div>' +
       '<button type="button" class="im-fc' + (fc.flipped ? ' flip' : '') + '" data-iact="flip" title="Bấm hoặc Space để lật">' +
       '<span class="im-fc-side">' + (fc.flipped ? 'Mặt sau' : 'Mặt trước') + ' · ' + (fc.flipped !== fc.frontVi ? 'Nghĩa tiếng Việt' : 'English') + '</span>' +
@@ -268,10 +275,10 @@
 
   function tocFor(sub) {
     var kn = knownOf(cards), pct = cards.length ? Math.round(kn / cards.length * 100) : 0;
-    var box = '<div class="tbox"><b>Improve · Flashcard</b><br>' + kn + '/' + cards.length + ' cụm đã thuộc · ' + Object.keys(P.review).length + ' cần ôn<div class="pbar" style="margin-top:8px"><i style="width:' + pct + '%"></i></div></div>';
+    var box = '<div class="tbox"><b>Phần 3 · Flashcard</b><br>' + kn + '/' + cards.length + ' cụm đã thuộc · ' + Object.keys(P.review).length + ' cần ôn<div class="pbar" style="margin-top:8px"><i style="width:' + pct + '%"></i></div></div>';
     var l = sub === 'l1' || sub === 'l2' ? lesson(sub) : null;
     if (l) return '<div class="toc-hd">' + esc(l.short) + '</div><div class="toc">' + l.sections.map(function (s) { return '<a data-igo="' + s.id + '">' + esc(s.title) + '</a>'; }).join('') + '</div>' + box;
-    return '<div class="toc-hd">Improve</div><div class="toc">' + data.lessons.map(function (x) { return '<a href="#/docs/improve/' + x.id + '">' + esc(x.short) + '</a>'; }).join('') +
+    return '<div class="toc-hd">Introduce Yourself</div><div class="toc">' + data.lessons.map(function (x) { return '<a href="#/docs/improve/' + x.id + '">' + esc(x.short) + '</a>'; }).join('') +
       '<a href="#/docs/improve/cards">🃏 Flashcard</a></div>' + box;
   }
 
@@ -281,7 +288,7 @@
     host = { vDocs: vDocs, tocDocs: tocDocs, rerender: rerender };
     var sub = parse(path), y = window.scrollY;
     if (!data && !loadErr) {
-      vDocs.innerHTML = '<div class="card dv-hero"><p>Đang tải bài Improve…</p></div>';
+      vDocs.innerHTML = '<div class="card dv-hero"><p>Đang tải bài Introduce Yourself…</p></div>';
       ensureData().then(function () { rerender(false); });
       return;
     }
@@ -292,7 +299,7 @@
   }
   function title(path) {
     var s = parse(path);
-    return s === 'cards' ? 'Flashcard · Improve' : s ? (s === 'l1' ? 'Bài 1' : 'Bài 2') + ' · Improve' : 'Improve · Nâng cấp Writing';
+    return s === 'cards' ? 'Phần 3 · Flashcard · Introduce Yourself' : s ? (s === 'l1' ? 'Phần 1' : 'Phần 2') + ' · Introduce Yourself' : 'Introduce Yourself';
   }
   function rr(keep) { if (host) host.rerender(keep); }
   function onCards() { return parse((location.hash || '').slice(2).replace(/\/+$/, '')) === 'cards'; }

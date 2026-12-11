@@ -281,3 +281,8 @@
 .im-small{font-size:12px;color:var(--m-t3);font-weight:400;font-style:italic;margin-top:2px}
 .nt-table tr.im-cur td{background:#FFFBEB}
 @media(max-width:767px){.im-step{grid-template-columns:1fr}.im-lv{justify-self:start}.im-scores{grid-template-columns:1fr}.im-fc-main{font-size:20px}.im-sec,.im-fc-wrap{padding:16px}.im-bar{top:56px}}
+
+/* Introduce Yourself · danh sách mục trong từng phần */
+.im-parts{margin:10px 0 12px;padding-left:20px;font-size:13px;line-height:1.7;color:var(--m-t2)}
+.im-parts a{color:inherit;text-decoration:none}
+.im-parts a:hover{text-decoration:underline}
