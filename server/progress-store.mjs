@@ -87,6 +87,8 @@ function fileStore(file) {
 /** Trả về kho lưu theo env; null nếu chưa cấu hình và không có fallbackFile. */
 export function getStore(fallbackFile) {
   const env = process.env;
+  // PROGRESS_STORE=file: luôn lưu file JSON (bỏ qua DATABASE_URL/Redis dù có đặt).
+  if (env.PROGRESS_STORE === 'file' && fallbackFile) return fileStore(fallbackFile);
   const pg = env.DATABASE_URL || env.POSTGRES_URL;
   if (pg) return neonStore(pg);
   const rUrl = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
