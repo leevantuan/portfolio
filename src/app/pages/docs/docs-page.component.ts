@@ -30,7 +30,7 @@ interface ViuStorageState {
 
 const ENGHUB_DONE_KEY = 'enghub_docs_done';
 const BOOK_PREF_KEY = 'docs-practice-book';
-/** Server lưu tiến độ vào file data/viu-progress.json (xem server/progress-server.mjs). */
+/** Lưu tiến độ trên server: local = data/viu-progress.json (server/progress-server.mjs), prod Vercel = Redis (api/progress.mjs). */
 const PROGRESS_API = '/api/progress';
 /** Đánh dấu trình duyệt này đã từng đồng bộ với file (từ lần sau file là dữ liệu chuẩn). */
 const SYNCED_FLAG_KEY = 'viu-progress-synced';
@@ -123,7 +123,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   private readonly keydownHandler = (e: KeyboardEvent) => this.handleKeydown(e);
   private readonly pagehideHandler = () => this.flushPush();
 
-  /** 'file' = đang lưu vào data/viu-progress.json; 'local' = chỉ lưu trong trình duyệt này. */
+  /** 'file' = đang lưu lên server (/api/progress); 'local' = chỉ lưu trong trình duyệt này. */
   syncStatus: 'checking' | 'file' | 'saving' | 'local' | 'error' = 'checking';
   private serverReady = false;
   private pushTimer: ReturnType<typeof setTimeout> | null = null;
@@ -357,7 +357,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     if (this.scope === 'review') this.rebuildSession();
   }
 
-  // ---------- Đồng bộ với file data/viu-progress.json qua server ----------
+  // ---------- Đồng bộ tiến độ với server (/api/progress) ----------
 
   private collectBackupData(): Record<string, unknown> {
     const data: Record<string, unknown> = {};
