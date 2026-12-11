@@ -6,6 +6,7 @@
  *   #/docs/vocab-100[/d/N] → Từ vựng chuyên sâu 100 ngày (hub-vocab100.js)
  *   #/docs/a1-a2           → checklist A1 - A2 (lộ trình 14 ngày)
  *   #/docs/a1-a2/notes     → Lưu ý học (Writing Checklist, Word Family…)
+ *   #/docs/improve[/l1|l2|cards] → Improve · Nâng cấp Writing + flashcard (hub-improve.js)
  * Dữ liệu checklist: /data/a1-a2-checklist.json
  * Tiến độ: localStorage 'a1a2-checklist-progress-v1' (dùng chung với trang Angular /a1-a2).
  */
@@ -88,6 +89,7 @@
     var mv = /^docs\/viu([12])(?:\/u(\d+))?$/.exec(p);
     if (mv) return { name: 'viu' + mv[1], path: '/docs/viu' + mv[1], unit: mv[2] ? +mv[2] : null };
     if (/^docs\/vocab-100(\/d\/\d+)?$/.test(p)) return { name: 'v100', path: '/docs/vocab-100', sub: p };
+    if (/^docs\/improve(\/(l1|l2|cards))?$/.test(p)) return { name: 'improve', path: '/docs/improve', sub: p };
     if (p === 'docs/a1-a2/notes') return { name: 'notes', path: '/docs/a1-a2/notes' };
     if (p === 'docs/a1-a2') return { name: 'plan', path: '/docs/a1-a2' };
     return { name: 'docs', path: '/docs' };
@@ -107,7 +109,7 @@
       var k = a.getAttribute('data-r');
       a.classList.toggle('cur', docs ? k === r.path : k === 'home');
     });
-    var tt = r.name === 'v100' && window.HubVocab100 ? window.HubVocab100.title(r.sub) : { docs: 'Docs', viu1: 'Vocabulary In Use - 01', viu2: 'Vocabulary In Use - 02', plan: 'A1 - A2', notes: 'A1 - A2 · Lưu ý học' }[r.name];
+    var tt = r.name === 'improve' && window.HubImprove ? window.HubImprove.title(r.sub) : r.name === 'v100' && window.HubVocab100 ? window.HubVocab100.title(r.sub) : { docs: 'Docs', viu1: 'Vocabulary In Use - 01', viu2: 'Vocabulary In Use - 02', plan: 'A1 - A2', notes: 'A1 - A2 · Lưu ý học' }[r.name];
     document.title = docs ? (tt + ' · Study Hub') : 'Study Hub · English & Cisco';
   }
 
@@ -124,6 +126,11 @@
     if (r.name === 'v100') {
       if (window.HubVocab100) window.HubVocab100.render(r.sub, vDocs, tocDocs, keepScroll, render);
       else vDocs.innerHTML = '<div class="card dv-hero"><p>Thiếu hub-vocab100.js.</p></div>';
+      return;
+    }
+    if (r.name === 'improve') {
+      if (window.HubImprove) window.HubImprove.render(r.sub, vDocs, tocDocs, keepScroll, render);
+      else vDocs.innerHTML = '<div class="card dv-hero"><p>Thiếu hub-improve.js.</p></div>';
       return;
     }
     var y = window.scrollY;
@@ -164,6 +171,9 @@
       '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">100</span><span><h2>Từ vựng chuyên sâu · 100 ngày</h2><p style="font-size:12px;color:var(--m-t3)">15 từ/ngày · A1 → B2 · công việc &amp; đời sống</p></span></div>' +
       '<p>Mỗi từ học đủ họ từ, V-s/V-ing/V2/V3, collocation, 8 cấu trúc theo level và nhóm câu đối chiếu; kèm hội thoại + bài viết mỗi ngày.</p>' +
       '<div class="hb"><a class="bp" href="#/docs/vocab-100"><span>Mở lộ trình</span><span>→</span></a></div></article>' +
+      '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">B1</span><span><h2>Improve · Nâng cấp Writing</h2><p style="font-size:12px;color:var(--m-t3)">A2+ → B1 → B1+ · 2 bài chấm · flashcard</p></span></div>' +
+      '<p>Chấm và nâng cấp bài giới thiệu bản thân từng câu: cụm từ, ngữ pháp, từ nối, cách triển khai ý — kèm nghĩa tiếng Việt và flashcard học nhanh.</p>' +
+      '<div class="hb"><a class="bp" href="#/docs/improve"><span>Mở bài</span><span>→</span></a><a class="bs" href="#/docs/improve/cards"><span>Flashcard</span></a></div></article>' +
       '</div>';
   }
 

@@ -1,0 +1,831 @@
+{
+  "version": 1,
+  "title": "Improve · Nâng cấp Writing A2+ → B1+",
+  "subtitle": "Chấm và nâng cấp bài viết giới thiệu bản thân qua 2 lần sửa: từng câu, cụm từ, ngữ pháp, từ nối và cách triển khai ý — mọi cụm từ và câu ví dụ đều kèm nghĩa tiếng Việt, có flashcard để học nhanh.",
+  "lessons": [
+    {
+      "id": "l1",
+      "short": "Bài 1 · A2+ → B1",
+      "title": "Bài 1 · Chấm bài đã chỉnh sửa và nâng cấp lên B1",
+      "level": "A2+",
+      "score": "7.7/10",
+      "intro": "Chấm kỹ bài viết đã chỉnh sửa: không chỉ đúng/sai ngữ pháp mà còn liên kết câu, độ đa dạng từ vựng, cách diễn đạt tự nhiên và khoảng cách từ A2 lên B1. Điểm quan trọng: để lên B1 không cần từ vựng khó — cần biết mở rộng ý, kết hợp câu, giải thích lý do và hạn chế lặp cấu trúc.",
+      "scores": [
+        ["Nội dung và triển khai ý tưởng", 8.5],
+        ["Độ chính xác ngữ pháp", 8.5],
+        ["Vốn từ vựng", 7.5],
+        ["Đa dạng cấu trúc câu", 7],
+        ["Liên kết câu và đoạn văn", 7.5],
+        ["Cách diễn đạt tự nhiên", 7]
+      ],
+      "sections": [
+        {
+          "id": "l1-s1",
+          "title": "1. Đánh giá tổng quan",
+          "blocks": [
+            { "t": "tip", "text": "Thang điểm tham khảo, không phải thang CEFR chính thức. Vì bài đã được hỗ trợ sửa ngữ pháp nên kết quả phản ánh chất lượng văn bản hiện tại, chưa khẳng định trình độ viết độc lập." },
+            { "t": "table", "cols": ["Tiêu chí", "Hiện tại", "Mục tiêu B1"], "rows": [
+              ["Ngữ pháp", "Khá chính xác", "Chính xác và đa dạng hơn"],
+              ["Từ vựng", "Đủ diễn đạt ý", "Biết thay thế từ và dùng cụm từ"],
+              ["Cấu trúc câu", "Chủ yếu câu đơn", "Kết hợp câu đơn, câu ghép và câu phức"],
+              ["Từ nối", "Có nhưng chưa đa dạng", "Liên kết nguyên nhân, kết quả, mục đích, tương phản"],
+              ["Triển khai ý", "Kể và mô tả", "Giải thích, đưa lý do và mở rộng ý"],
+              ["Văn phong", "Dễ hiểu nhưng còn hơi cứng", "Tự nhiên và mạch lạc hơn"]
+            ] },
+            { "t": "p", "text": "Theo CEFR, người học B1 cần viết được văn bản đơn giản nhưng có liên kết về chủ đề quen thuộc (bản thân, công việc, sở thích, trải nghiệm). Không cần cố dùng từ vựng B2–C1 để đạt B1." }
+          ]
+        },
+        {
+          "id": "l1-s2",
+          "title": "2. Chấm từng câu và nâng cấp lên B1",
+          "blocks": [
+            { "t": "sent", "n": "Câu 1–2 · Giới thiệu bản thân",
+              "orig": "Hi, my name is Lee. Currently, I'm 24 years old.", "origVi": "Chào, tôi tên Lee. Hiện tại, tôi 24 tuổi.",
+              "better": "Hi, my name is Lee, and I'm 24 years old.", "betterVi": "Chào, tôi tên Lee và tôi 24 tuổi.",
+              "notes": ["Không sai ngữ pháp, nhưng Currently không cần khi nói về tuổi.", "Kết hợp hai câu để tránh ngắt ý."] },
+            { "t": "sent", "n": "Câu 3–4 · Quê quán và công việc",
+              "orig": "I was born in Thanh Hoa, and I am living in Dong Nai now. I work as an IT staff member at Elite.", "origVi": "Tôi sinh ra ở Thanh Hóa và bây giờ đang sống ở Đồng Nai. Tôi làm nhân viên IT tại Elite.",
+              "better": "I was born in Thanh Hoa, but I now live in Dong Nai, where I work as an IT staff member at Elite.", "betterVi": "Tôi sinh ra ở Thanh Hóa nhưng hiện sống ở Đồng Nai, nơi tôi làm nhân viên IT tại Elite.",
+              "notes": ["But: thể hiện sự khác biệt giữa nơi sinh và nơi sống.", "Where: mệnh đề quan hệ chỉ nơi chốn.", "I live tự nhiên hơn I am living khi nói về nơi sống tương đối ổn định."],
+              "phrases": [["I now live in…", "Hiện tôi sống ở…"], ["where I work as…", "nơi tôi làm (vị trí)…"]] },
+            { "t": "sent", "n": "Câu 5 · Sở thích cá nhân",
+              "orig": "My hobbies are playing badminton, learning languages, and grabbing coffee with friends.", "origVi": "Sở thích của tôi là chơi cầu lông, học ngôn ngữ và đi cà phê với bạn bè.",
+              "better": "In my free time, I enjoy playing badminton, learning languages, and grabbing coffee with friends.", "betterVi": "Lúc rảnh, tôi thích chơi cầu lông, học ngôn ngữ và đi cà phê với bạn bè.",
+              "notes": ["Câu gốc đúng. Cách mới đa dạng cấu trúc và dẫn dắt tự nhiên hơn."],
+              "phrases": [["In my free time", "Trong thời gian rảnh"], ["Grab coffee with friends", "Đi cà phê với bạn bè"]] },
+            { "t": "sent", "n": "Câu 6 · Quan tâm đến công nghệ",
+              "orig": "I am interested in tech news.", "origVi": "Tôi quan tâm đến tin công nghệ.",
+              "better": "Besides these hobbies, I also enjoy keeping up with technology news.", "betterVi": "Ngoài những sở thích này, tôi cũng thích cập nhật tin tức công nghệ.",
+              "notes": ["Tech news vẫn đúng và tự nhiên."],
+              "phrases": [["Besides", "Ngoài ra, bên cạnh"], ["Keep up with", "Theo dõi, cập nhật để không bị tụt lại"], ["Technology news", "Tin tức công nghệ"]] },
+            { "t": "sent", "n": "Câu 7 · Cảm xúc và khối lượng công việc",
+              "orig": "Today, I am feeling tired because I am working on multiple tasks.", "origVi": "Hôm nay tôi thấy mệt vì đang làm nhiều việc.",
+              "better": "I'm feeling tired today because I have several tasks to deal with.", "betterVi": "Hôm nay tôi thấy mệt vì có vài việc cần xử lý.",
+              "notes": ["Câu gốc không sai, cách mới giúp tăng vốn cụm từ."],
+              "phrases": [["Several", "Một số, vài"], ["Deal with", "Xử lý, giải quyết"], ["Have tasks to deal with", "Có những nhiệm vụ cần xử lý"]] },
+            { "t": "sent", "n": "Câu 8 · Công việc hằng ngày",
+              "orig": "In the morning, I must check CCTV cameras, check emails, and then I start supporting the company's end users.", "origVi": "Buổi sáng tôi phải kiểm tra camera, kiểm tra email rồi bắt đầu hỗ trợ người dùng của công ty.",
+              "better": "On a typical morning, I check the CCTV cameras and my emails before providing technical support to the company's end users.", "betterVi": "Một buổi sáng thường ngày, tôi kiểm tra camera và email trước khi hỗ trợ kỹ thuật cho người dùng cuối của công ty.",
+              "notes": ["Không cần lặp check hai lần.", "Nếu nói riêng về hôm nay, dùng thì phù hợp với việc đã/chưa làm."],
+              "phrases": [["On a typical morning", "Vào một buổi sáng thường ngày"], ["Before + V-ing", "Trước khi làm gì"], ["Provide technical support to somebody", "Cung cấp hỗ trợ kỹ thuật cho ai"]] },
+            { "t": "sent", "n": "Câu 9 · Viết báo cáo",
+              "orig": "After that, I write reports about today's tasks.", "origVi": "Sau đó, tôi viết báo cáo về công việc hôm nay.",
+              "better": "After that, I write reports on the tasks I complete each day.", "betterVi": "Sau đó, tôi viết báo cáo về những việc tôi hoàn thành mỗi ngày.",
+              "notes": ["The tasks I complete = the tasks that I complete: mệnh đề quan hệ lược bỏ that."],
+              "phrases": [["Write reports on something", "Viết báo cáo về việc gì"], ["The tasks I complete", "Những nhiệm vụ tôi hoàn thành"]] },
+            { "t": "sent", "n": "Câu 10 · Công việc đang làm",
+              "orig": "Right now, I am fixing a user's computer in the shipping department.", "origVi": "Ngay lúc này, tôi đang sửa máy tính của một người dùng ở bộ phận giao hàng.",
+              "better": "At the moment, I'm fixing a computer for an employee in the shipping department.", "betterVi": "Lúc này, tôi đang sửa máy tính cho một nhân viên ở bộ phận giao hàng.",
+              "notes": ["At the moment và Right now tương đương trong ngữ cảnh này; câu gốc đúng ngữ pháp."],
+              "phrases": [["At the moment", "Vào lúc này"], ["Shipping department", "Bộ phận giao hàng / vận chuyển"]] },
+            { "t": "sent", "n": "Câu 11–12 · Kế hoạch học tập",
+              "orig": "I am going to learn English tomorrow. I will consider learning a few technical skills.", "origVi": "Ngày mai tôi sẽ học tiếng Anh. Tôi sẽ cân nhắc học vài kỹ năng kỹ thuật.",
+              "better": "Tomorrow, I plan to study English, and I will also consider developing a few new technical skills.", "betterVi": "Ngày mai tôi dự định học tiếng Anh và cũng sẽ cân nhắc phát triển vài kỹ năng kỹ thuật mới.",
+              "notes": ["Study English hợp với một buổi học cụ thể; learn English hợp với quá trình học nói chung."],
+              "phrases": [["Plan + to V", "Lên kế hoạch làm gì"], ["Consider + V-ing", "Cân nhắc làm gì"], ["Develop technical skills", "Phát triển kỹ năng kỹ thuật"]] },
+            { "t": "sent", "n": "Câu 13 · Mục tiêu tương lai",
+              "orig": "I want to improve myself to earn a high salary in the future.", "origVi": "Tôi muốn cải thiện bản thân để kiếm lương cao trong tương lai.",
+              "better": "My long-term goal is to improve my abilities so that I can earn a high salary in the future.", "betterVi": "Mục tiêu dài hạn của tôi là nâng cao năng lực để có thể kiếm mức lương cao trong tương lai.",
+              "notes": ["So that + S + V diễn đạt mục đích bằng một mệnh đề đầy đủ."],
+              "phrases": [["Long-term goal", "Mục tiêu dài hạn"], ["Improve my abilities", "Cải thiện năng lực bản thân"], ["So that + S + V", "Để, nhằm mục đích"]] },
+            { "t": "sent", "n": "Câu 14 · Phương pháp học tập",
+              "orig": "I am using my PC to learn technical skills.", "origVi": "Tôi đang dùng máy tính để học kỹ năng kỹ thuật.",
+              "better": "To work towards this goal, I am currently using my PC to study IT.", "betterVi": "Để hướng tới mục tiêu này, hiện tôi đang dùng máy tính để học IT.",
+              "notes": ["This goal thay cho mục tiêu vừa nói, giúp hai câu liên kết thay vì đứng riêng lẻ."],
+              "phrases": [["Work towards a goal", "Nỗ lực hướng tới một mục tiêu"], ["This goal", "Mục tiêu này (tham chiếu ý trước)"]] },
+            { "t": "sent", "n": "Câu 15 · Đồng nghiệp và môi trường làm việc",
+              "orig": "Currently, my colleagues are friendly, and they teach me a lot of new things about IT.", "origVi": "Hiện tại, đồng nghiệp của tôi thân thiện và dạy tôi nhiều điều mới về IT.",
+              "better": "Another thing I appreciate about my job is that my colleagues are friendly and teach me a lot about IT.", "betterVi": "Một điều nữa tôi trân trọng ở công việc là đồng nghiệp thân thiện và dạy tôi rất nhiều về IT.",
+              "notes": ["Thể hiện cảm nhận cá nhân về công việc thay vì chỉ mô tả đồng nghiệp."],
+              "phrases": [["Appreciate", "Trân trọng, đánh giá cao"], ["Another thing I appreciate about my job is that…", "Một điều nữa tôi trân trọng ở công việc là…"]] },
+            { "t": "sent", "n": "Câu 16 · Kết luận",
+              "orig": "Overall, I enjoy working, and I also improve myself by practicing English more.", "origVi": "Nhìn chung, tôi thích làm việc và cũng cải thiện bản thân bằng cách luyện tiếng Anh nhiều hơn.",
+              "better": "Overall, although today has been tiring, I enjoy what I do and want to spend more time practicing English.", "betterVi": "Nhìn chung, dù hôm nay khá mệt, tôi vẫn thích công việc mình làm và muốn dành nhiều thời gian luyện tiếng Anh hơn.",
+              "phrases": [["Although + S + V", "Mặc dù"], ["Enjoy what I do", "Yêu thích công việc mình làm"], ["Spend time + V-ing", "Dành thời gian làm gì"]] }
+          ]
+        },
+        {
+          "id": "l1-s3",
+          "title": "3. Bài Writing hoàn chỉnh nâng cấp lên B1",
+          "blocks": [
+            { "t": "p", "text": "Giữ nguyên thông tin chính, bổ sung cách dẫn dắt và cảm nhận cá nhân để đoạn văn liên kết tốt hơn. Phần buổi sáng được hiểu là công việc thường ngày." },
+            { "t": "essay", "paras": [
+              ["Hi, my name is Lee, and I'm 24 years old. I was born in Thanh Hoa, but I now live in Dong Nai, where I work as an IT staff member at Elite.", "Chào, tôi tên Lee và tôi 24 tuổi. Tôi sinh ra ở Thanh Hóa nhưng hiện sống ở Đồng Nai, nơi tôi làm nhân viên IT tại Elite."],
+              ["In my free time, I enjoy playing badminton, learning languages, and grabbing coffee with friends. Besides these hobbies, I also enjoy keeping up with technology news.", "Lúc rảnh, tôi thích chơi cầu lông, học ngôn ngữ và đi cà phê với bạn bè. Ngoài những sở thích này, tôi cũng thích cập nhật tin tức công nghệ."],
+              ["I'm feeling tired today because I have several tasks to deal with. On a typical morning, I check the CCTV cameras and my emails before providing technical support to the company's end users. After that, I write reports on the tasks I complete each day. At the moment, I'm fixing a computer for an employee in the shipping department.", "Hôm nay tôi thấy mệt vì có vài việc cần xử lý. Một buổi sáng thường ngày, tôi kiểm tra camera và email trước khi hỗ trợ kỹ thuật cho người dùng cuối của công ty. Sau đó, tôi viết báo cáo về những việc hoàn thành mỗi ngày. Lúc này, tôi đang sửa máy tính cho một nhân viên ở bộ phận giao hàng."],
+              ["Tomorrow, I plan to study English, and I will also consider developing a few new technical skills. My long-term goal is to improve my abilities so that I can earn a high salary in the future. To work towards this goal, I am currently using my PC to study IT.", "Ngày mai tôi dự định học tiếng Anh và cũng sẽ cân nhắc phát triển vài kỹ năng kỹ thuật mới. Mục tiêu dài hạn của tôi là nâng cao năng lực để có thể kiếm lương cao trong tương lai. Để hướng tới mục tiêu này, hiện tôi đang dùng máy tính để học IT."],
+              ["Another thing I appreciate about my job is that my colleagues are friendly and teach me a lot about IT.", "Một điều nữa tôi trân trọng ở công việc là đồng nghiệp thân thiện và dạy tôi rất nhiều về IT."],
+              ["Overall, although today has been tiring, I enjoy what I do and want to spend more time practicing English.", "Nhìn chung, dù hôm nay khá mệt, tôi vẫn thích công việc mình làm và muốn dành nhiều thời gian luyện tiếng Anh hơn."]
+            ] }
+          ]
+        },
+        {
+          "id": "l1-s4",
+          "title": "4. Từ nối cần học để lên B1",
+          "blocks": [
+            { "t": "p", "text": "Đừng chỉ dùng And, But, Because, Then, After that. Học từ nối theo chức năng để dùng đúng ngữ cảnh." },
+            { "t": "table", "cols": ["Chức năng", "Từ nối", "Nghĩa"], "card": [1, 2], "rows": [
+              ["Bổ sung", "In addition", "Ngoài ra"],
+              ["Bổ sung", "Besides", "Bên cạnh đó"],
+              ["Bổ sung", "Moreover", "Hơn nữa"],
+              ["Tương phản", "However", "Tuy nhiên"],
+              ["Nhượng bộ", "Although", "Mặc dù (+ S + V)"],
+              ["Nhượng bộ", "Even though", "Mặc dù (nhấn mạnh hơn)"],
+              ["Nguyên nhân", "Since", "Bởi vì"],
+              ["Nguyên nhân", "Because of", "Bởi vì (+ N / V-ing)"],
+              ["Kết quả", "Therefore", "Vì vậy"],
+              ["Kết quả", "As a result", "Kết quả là"],
+              ["Mục đích", "So that", "Để (+ S + V)"],
+              ["Mục đích", "In order to", "Nhằm mục đích (+ V)"],
+              ["Ví dụ", "For example", "Ví dụ"],
+              ["Ví dụ", "Such as", "Chẳng hạn như"],
+              ["Trình tự", "First of all", "Trước hết"],
+              ["Trình tự", "Afterwards", "Sau đó"],
+              ["Thời gian", "Meanwhile", "Trong lúc đó"],
+              ["Thời gian", "At the moment", "Vào lúc này"],
+              ["Tương lai", "In the long run", "Về lâu dài"],
+              ["Kết luận", "Overall", "Nhìn chung"],
+              ["Kết luận", "In conclusion", "Tóm lại"]
+            ] },
+            { "t": "h", "text": "Phân biệt cấu trúc các từ nối quan trọng" },
+            { "t": "table", "cols": ["Cấu trúc", "Ví dụ", "Nghĩa"], "rows": [
+              ["Because + S + V", "I'm tired because I have many tasks.", "Tôi mệt vì có nhiều việc."],
+              ["Because of + N/V-ing", "I'm tired because of my heavy workload.", "Tôi mệt vì khối lượng công việc lớn."],
+              ["Although + S + V", "Although I'm tired, I enjoy my job.", "Dù mệt, tôi vẫn thích công việc."],
+              ["Despite + N/V-ing", "Despite feeling tired, I enjoy my job.", "Dù cảm thấy mệt, tôi vẫn thích công việc."],
+              ["So that + S + V", "I study English so that I can communicate better.", "Tôi học tiếng Anh để có thể giao tiếp tốt hơn."],
+              ["In order to + V", "I study English in order to communicate better.", "Tôi học tiếng Anh nhằm giao tiếp tốt hơn."],
+              ["Before + V-ing", "I check emails before supporting users.", "Tôi kiểm tra email trước khi hỗ trợ người dùng."],
+              ["After + V-ing", "I write reports after completing my tasks.", "Tôi viết báo cáo sau khi hoàn thành công việc."]
+            ] },
+            { "t": "tip", "text": "Không dùng Although và But cùng lúc để nối hai mệnh đề tương phản; không dùng Because và So cùng lúc cho một cặp nguyên nhân – kết quả." }
+          ]
+        },
+        {
+          "id": "l1-s5",
+          "title": "5. Từ vựng thay thế để tránh lặp từ",
+          "blocks": [
+            { "t": "p", "text": "Bài hiện tại hay lặp Learn, Improve, Currently, Work, Tasks và I want. Các cụm dưới đây không phải lúc nào cũng thay trực tiếp — chọn theo nghĩa và cấu trúc câu (vd. troubleshoot nhấn mạnh tìm nguyên nhân và xử lý; fix nhấn mạnh việc sửa)." },
+            { "t": "table", "cols": ["Từ quen thuộc", "Cách đa dạng hơn", "Nghĩa"], "card": [1, 2], "rows": [
+              ["Learn", "Study", "Học, nghiên cứu"],
+              ["Learn", "Gain knowledge", "Tiếp thu kiến thức"],
+              ["Learn skills", "Develop skills", "Phát triển kỹ năng"],
+              ["Learn skills", "Acquire new skills", "Tiếp thu kỹ năng mới"],
+              ["Improve", "Get better at", "Trở nên giỏi hơn"],
+              ["Improve myself", "Develop my abilities", "Phát triển năng lực"],
+              ["Improve myself", "Grow professionally", "Phát triển về chuyên môn"],
+              ["Work", "Carry out tasks", "Thực hiện nhiệm vụ"],
+              ["Work on tasks", "Deal with tasks", "Xử lý nhiệm vụ"],
+              ["Tasks", "Duties", "Nhiệm vụ"],
+              ["Tasks", "Responsibilities", "Trách nhiệm"],
+              ["Fix a problem", "Solve a problem", "Giải quyết vấn đề"],
+              ["Fix a computer", "Troubleshoot a computer", "Chẩn đoán, xử lý sự cố máy tính"],
+              ["Help users", "Assist users", "Hỗ trợ người dùng"],
+              ["Support users", "Provide technical support", "Cung cấp hỗ trợ kỹ thuật"],
+              ["Currently", "At present", "Hiện tại"],
+              ["Right now", "At the moment", "Ngay lúc này"],
+              ["I want to", "I would like to", "Tôi muốn (lịch sự hơn)"],
+              ["I want to", "My goal is to", "Mục tiêu của tôi là"],
+              ["I am going to", "I plan to", "Tôi dự định"],
+              ["I like", "I enjoy", "Tôi thích"],
+              ["I am interested in", "I have an interest in", "Tôi có sự quan tâm đến"],
+              ["A lot of tasks", "A heavy workload", "Khối lượng công việc lớn"],
+              ["High salary", "A well-paid job", "Một công việc lương tốt"],
+              ["New knowledge", "Practical knowledge", "Kiến thức thực tiễn"],
+              ["In the future", "In the long term", "Về lâu dài"]
+            ] }
+          ]
+        },
+        {
+          "id": "l1-s6",
+          "title": "6. Triển khai ý từ A1 → A2 → B1",
+          "blocks": [
+            { "t": "p", "text": "Khác biệt giữa các trình độ nằm ở cách mở rộng ý, không chỉ ở việc thay từ đơn giản bằng từ khó. Các ví dụ là tình huống luyện tập, không phải thông tin mặc định về bạn." },
+            { "t": "ladder", "title": "Ví dụ 1 · Học tiếng Anh", "rows": [
+              ["A1", "I learn English.", "Tôi học tiếng Anh."],
+              ["A2", "I learn English because I want to improve my communication skills.", "Tôi học tiếng Anh vì muốn cải thiện kỹ năng giao tiếp."],
+              ["B1", "I am currently learning English to improve my communication skills. Since English is important in the IT industry, I try to practice it every day so that I can communicate more confidently at work.", "Hiện tôi đang học tiếng Anh để cải thiện kỹ năng giao tiếp. Vì tiếng Anh quan trọng trong ngành IT, tôi cố gắng luyện mỗi ngày để có thể giao tiếp tự tin hơn ở nơi làm việc."]
+            ] },
+            { "t": "ladder", "title": "Ví dụ 2 · Mô tả công việc", "rows": [
+              ["A1", "I work in IT. I fix computers.", "Tôi làm IT. Tôi sửa máy tính."],
+              ["A2", "I work as an IT technician, and I usually help employees solve technical problems.", "Tôi là kỹ thuật viên IT và thường giúp nhân viên giải quyết sự cố kỹ thuật."],
+              ["B1", "As an IT technician, I am responsible for providing technical support to employees. My daily duties include troubleshooting computers, checking network systems, and dealing with technical issues.", "Là kỹ thuật viên IT, tôi chịu trách nhiệm hỗ trợ kỹ thuật cho nhân viên. Công việc hằng ngày gồm xử lý sự cố máy tính, kiểm tra hệ thống mạng và giải quyết các vấn đề kỹ thuật."]
+            ] },
+            { "t": "ladder", "title": "Ví dụ 3 · Diễn đạt cảm xúc", "rows": [
+              ["A1", "I am tired today.", "Hôm nay tôi mệt."],
+              ["A2", "I am tired today because I have a lot of work.", "Hôm nay tôi mệt vì có nhiều việc."],
+              ["B1", "Although I have a heavy workload today, I still enjoy my job because it gives me opportunities to develop my technical skills.", "Dù hôm nay khối lượng công việc lớn, tôi vẫn thích công việc vì nó cho tôi cơ hội phát triển kỹ năng kỹ thuật."]
+            ] },
+            { "t": "ladder", "title": "Ví dụ 4 · Mục tiêu tương lai", "rows": [
+              ["A1", "I want to earn more money.", "Tôi muốn kiếm nhiều tiền hơn."],
+              ["A2", "I want to improve my technical skills to earn a higher salary.", "Tôi muốn cải thiện kỹ năng kỹ thuật để có lương cao hơn."],
+              ["B1", "My long-term goal is to develop my professional skills so that I can earn a higher salary. To achieve this goal, I plan to spend more time learning English and gaining practical knowledge in IT.", "Mục tiêu dài hạn của tôi là phát triển kỹ năng chuyên môn để có lương cao hơn. Để đạt mục tiêu này, tôi dự định dành nhiều thời gian hơn học tiếng Anh và tích lũy kiến thức thực tế về IT."]
+            ] }
+          ]
+        },
+        {
+          "id": "l1-s7",
+          "title": "7. Cấu trúc ngữ pháp cần bổ sung để tiến tới B1",
+          "blocks": [
+            { "t": "table", "cols": ["Cấu trúc", "Ví dụ", "Nghĩa"], "card": [0, 2, 1], "rows": [
+              ["Be responsible for + V-ing", "I am responsible for supporting users.", "Tôi chịu trách nhiệm hỗ trợ người dùng."],
+              ["Be interested in + V-ing", "I am interested in learning English.", "Tôi quan tâm đến việc học tiếng Anh."],
+              ["Be good at + V-ing", "I am good at solving problems.", "Tôi giỏi giải quyết vấn đề."],
+              ["Spend time + V-ing", "I spend time practicing English.", "Tôi dành thời gian luyện tiếng Anh."],
+              ["Consider + V-ing", "I consider learning new skills.", "Tôi cân nhắc học kỹ năng mới."],
+              ["Plan + to V", "I plan to study English.", "Tôi dự định học tiếng Anh."],
+              ["Decide + to V", "I decided to learn programming.", "Tôi đã quyết định học lập trình."],
+              ["Try + to V", "I try to improve my skills.", "Tôi cố gắng cải thiện kỹ năng."],
+              ["Manage + to V", "I managed to fix the computer.", "Tôi đã sửa được máy tính."],
+              ["Hope + to V", "I hope to get a better job.", "Tôi hy vọng có công việc tốt hơn."],
+              ["Allow + O + to V", "This tool allows me to work faster.", "Công cụ này giúp tôi làm việc nhanh hơn."],
+              ["Help + O + (to) V", "I help employees solve problems.", "Tôi giúp nhân viên giải quyết vấn đề."],
+              ["Give + O + an opportunity to V", "My job gives me an opportunity to learn.", "Công việc cho tôi cơ hội học hỏi."],
+              ["Although + S + V", "Although I'm busy, I keep learning.", "Dù bận, tôi vẫn tiếp tục học."],
+              ["So that + S + V", "I study so that I can improve.", "Tôi học để có thể tiến bộ."],
+              ["By + V-ing", "I learn English by reading books.", "Tôi học tiếng Anh bằng cách đọc sách."],
+              ["Relative clause · Who", "My colleagues who work in IT are friendly.", "Đồng nghiệp làm IT của tôi rất thân thiện."],
+              ["Relative clause · Which", "This is a tool which helps me work faster.", "Đây là công cụ giúp tôi làm việc nhanh hơn."],
+              ["Relative clause · Where", "This is the office where I work.", "Đây là văn phòng nơi tôi làm việc."],
+              ["If – điều kiện loại 1", "If I study hard, I will improve my skills.", "Nếu học chăm, tôi sẽ cải thiện kỹ năng."]
+            ] }
+          ]
+        },
+        {
+          "id": "l1-s8",
+          "title": "8. Thứ tự ưu tiên học tập",
+          "blocks": [
+            { "t": "prio", "rows": [
+              ["Verb Patterns", "To V, V-ing, V nguyên mẫu, giới từ + V-ing.", 5],
+              ["Sentence Expansion – Mở rộng câu", "Thêm lý do, mục đích, kết quả và cảm nhận cá nhân.", 5],
+              ["Linking Words – Từ nối", "Although, however, besides, so that, therefore.", 5],
+              ["Collocations – Cụm từ tự nhiên", "Develop skills (phát triển kỹ năng), gain knowledge (tiếp thu kiến thức), provide support (cung cấp hỗ trợ), earn a salary (kiếm lương).", 4],
+              ["Relative Clauses – Mệnh đề quan hệ", "Who, which, that, where.", 4],
+              ["Vocabulary Range – Đa dạng từ vựng", "Hạn chế lặp từ, dùng nhiều cách diễn đạt.", 4],
+              ["Tenses – Các thì", "Củng cố thì cơ bản, bổ sung hiện tại hoàn thành, quá khứ tiếp diễn.", 3]
+            ] }
+          ]
+        },
+        {
+          "id": "l1-s9",
+          "title": "9. Công thức luyện Writing B1 hằng ngày",
+          "blocks": [
+            { "t": "formula", "rows": [
+              ["Main idea – Ý chính", "I want to improve my English.", "Tôi muốn cải thiện tiếng Anh."],
+              ["Reason – Lý do", "Because English is important in my job.", "Vì tiếng Anh quan trọng trong công việc."],
+              ["Action – Hành động", "I spend time learning new vocabulary every day.", "Tôi dành thời gian học từ mới mỗi ngày."],
+              ["Purpose – Mục đích", "So that I can communicate more confidently.", "Để có thể giao tiếp tự tin hơn."]
+            ], "result": ["I want to improve my English because it is important in my job. To achieve this goal, I spend time learning new vocabulary every day so that I can communicate more confidently.", "Tôi muốn cải thiện tiếng Anh vì nó quan trọng trong công việc. Để đạt mục tiêu này, tôi dành thời gian học từ mới mỗi ngày để có thể giao tiếp tự tin hơn."] },
+            { "t": "check", "title": "B1 Writing Checklist (mục tiêu tự đặt, không phải yêu cầu thi B1)", "items": [
+              "Viết một đoạn văn khoảng 150–200 từ.",
+              "Dùng ít nhất 5 từ nối khác nhau.",
+              "Dùng 5 cụm từ vựng mới.",
+              "Dùng ít nhất 3 Verb Patterns.",
+              "Dùng 1–2 mệnh đề quan hệ.",
+              "Dùng Although hoặc However.",
+              "Dùng So that hoặc In order to.",
+              "Kiểm tra thì, mạo từ, to be và dạng động từ.",
+              "Kiểm tra những từ và cấu trúc bị lặp.",
+              "Đọc lại và tự sửa trước khi nhờ AI chấm bài."
+            ] },
+            { "t": "tip", "text": "Kết luận: củng cố ngữ pháp A1–A2 song song với luyện cách diễn đạt B1. Dùng linh hoạt từ đã biết, học thêm cụm từ chuyên ngành IT, mở rộng câu bằng lý do và mục đích. Mục tiêu: Writing đúng ngữ pháp → Writing có liên kết → Writing tự nhiên và có chiều sâu." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "short": "Bài 2 · B1 → B1+",
+      "title": "Bài 2 · Phân tích bài viết B1 – B1+ và lộ trình lên B2",
+      "level": "B1 – B1+",
+      "score": "8.8/10",
+      "intro": "Bài viết tiến bộ rõ rệt về diễn đạt, đa dạng ngữ pháp, kết hợp từ vựng và liên kết ý so với hai phiên bản trước. Không còn chỉ I want, I like, I learn, I work mà đã có nhiều cách diễn đạt tự nhiên hơn. Phiên bản này tập trung phân tích kiến thức cần làm chủ để tự viết được bài tương đương và tiến từ B1 lên B1+.",
+      "scores": [
+        ["Độ chính xác ngữ pháp", 9.5],
+        ["Đa dạng cấu trúc câu", 9],
+        ["Vốn từ vựng", 9],
+        ["Cách diễn đạt tự nhiên", 9],
+        ["Liên kết ý tưởng", 8.5],
+        ["Chiều sâu nội dung", 8]
+      ],
+      "sections": [
+        {
+          "id": "l2-s0",
+          "title": "Cách diễn đạt mới đã dùng được",
+          "blocks": [
+            { "t": "table", "cols": ["Cụm từ", "Nghĩa"], "card": [0, 1], "rows": [
+              ["Be into + V-ing", "Thích, hứng thú với việc gì"],
+              ["Pick up new skills", "Tiếp thu kỹ năng mới"],
+              ["Build my expertise", "Phát triển chuyên môn"],
+              ["Land a well-paid role", "Có được vị trí công việc lương tốt"],
+              ["Which is why", "Đó là lý do tại sao"],
+              ["What I like most about my job is that…", "Điều tôi thích nhất về công việc là…"]
+            ] }
+          ]
+        },
+        {
+          "id": "l2-s1",
+          "title": "1. Đánh giá tổng quan",
+          "blocks": [
+            { "t": "p", "text": "Theo CEFR, B1 viết được văn bản liên kết về chủ đề quen thuộc, mô tả trải nghiệm, mục tiêu và giải thích ngắn gọn lý do. B2 yêu cầu diễn đạt rõ ràng, chi tiết trên nhiều chủ đề hơn, phát triển quan điểm và lập luận. Bài này đáp ứng khá tốt B1 và có vài cách diễn đạt hướng tới B2." },
+            { "t": "tip", "text": "Điểm số là đánh giá tham khảo về văn bản. Vì bài đã qua nhiều lần chỉnh sửa, chưa thể kết luận khả năng Writing độc lập đã đạt B1+." },
+            { "t": "table", "cols": ["Tiêu chí", "A2", "B1", "B2", "Bài hiện tại"], "rows": [
+              ["Ngữ pháp cơ bản", "Có", "Tốt", "Linh hoạt", "Rất tốt"],
+              ["Câu phức", "Hạn chế", "Có", "Đa dạng", "Khá tốt"],
+              ["Từ vựng", "Cơ bản", "Đa dạng", "Chính xác, linh hoạt", "Khá tốt"],
+              ["Collocations", "Ít", "Khá", "Phong phú", "Tốt"],
+              ["Giải thích lý do", "Đơn giản", "Rõ ràng", "Chi tiết", "Khá"],
+              ["Phát triển quan điểm", "Hạn chế", "Có", "Sâu hơn", "Cần bổ sung"],
+              ["Văn phong", "Đơn giản", "Tự nhiên", "Linh hoạt", "Tốt"]
+            ] }
+          ]
+        },
+        {
+          "id": "l2-s2",
+          "title": "2. Phân tích chi tiết từng câu",
+          "blocks": [
+            { "t": "sent", "n": "Câu 1",
+              "orig": "Hi, my name is Lee and I'm 24 years old.", "origVi": "Chào, tôi tên Lee và tôi 24 tuổi.",
+              "notes": ["Đúng ngữ pháp, tự nhiên. Có thể thêm dấu phẩy trước and nhưng với hai mệnh đề ngắn thì không bắt buộc.", "Không cần nâng cấp — người B2 hay C1 vẫn giới thiệu bản thân đơn giản như vậy."] },
+            { "t": "sent", "n": "Câu 2",
+              "orig": "I was born in Thanh Hoa, but I now live in Dong Nai, where I work in IT support at Elite.", "origVi": "Tôi sinh ra ở Thanh Hóa nhưng hiện sống ở Đồng Nai, nơi tôi làm hỗ trợ IT tại Elite.",
+              "notes": ["I was born in Thanh Hoa → mệnh đề chính, quá khứ đơn dạng bị động.", "but I now live in Dong Nai → hiện tại đơn + liên từ tương phản.", "where I work in IT support at Elite → mệnh đề quan hệ bổ sung thông tin nơi chốn.", "Luyện tự kết hợp các câu đơn thành câu phức như thế này."],
+              "table": { "cols": ["Cấu trúc", "Nghĩa", "Ví dụ"], "card": [0, 1, 2], "rows": [
+                ["Be born in", "Sinh ra tại", "I was born in Thanh Hoa."],
+                ["Live in", "Sinh sống tại", "I now live in Dong Nai."],
+                ["Work in + lĩnh vực", "Làm việc trong lĩnh vực", "I work in IT support."],
+                ["Work as + chức danh", "Làm việc với vai trò", "I work as an IT technician."],
+                ["Work at + công ty", "Làm việc tại công ty", "I work at Elite."],
+                ["Where + S + V", "Mệnh đề quan hệ chỉ nơi chốn", "Elite is the company where I work."]
+              ] } },
+            { "t": "sent", "n": "Câu 3",
+              "orig": "On a typical morning, I check the CCTV cameras and my emails before providing technical support to end users across the company.", "origVi": "Một buổi sáng thường ngày, tôi kiểm tra camera và email trước khi hỗ trợ kỹ thuật cho người dùng cuối trong toàn công ty.",
+              "notes": ["Rất tốt: từ vựng đúng môi trường IT, diễn đạt trình tự mà không lặp then I, after that I.", "Before + V-ing: I check my emails before providing technical support = …before I provide technical support. Dùng V-ing khi hai hành động cùng chủ ngữ I."],
+              "table": { "cols": ["Collocation", "Nghĩa"], "card": [0, 1], "rows": [
+                ["On a typical morning", "Vào một buổi sáng thường ngày"],
+                ["Provide technical support", "Cung cấp hỗ trợ kỹ thuật"],
+                ["End users", "Người dùng cuối"],
+                ["Across the company", "Trong toàn công ty"],
+                ["Daily responsibilities", "Trách nhiệm hằng ngày"],
+                ["Carry out routine checks", "Thực hiện kiểm tra định kỳ"],
+                ["Monitor network performance", "Giám sát hiệu suất mạng"],
+                ["My daily responsibilities include + V-ing", "Trách nhiệm hằng ngày của tôi gồm…"]
+              ] },
+              "example": ["My daily responsibilities include monitoring CCTV cameras, checking emails and providing technical support.", "Trách nhiệm hằng ngày của tôi gồm giám sát camera, kiểm tra email và hỗ trợ kỹ thuật. (Rất hữu ích khi viết CV, phỏng vấn.)"] },
+            { "t": "sent", "n": "Câu 4",
+              "orig": "At the end of the day, I write a report on the tasks I've completed.", "origVi": "Cuối ngày, tôi viết báo cáo về những việc đã hoàn thành.",
+              "notes": ["I write a report → hiện tại đơn: việc thường xuyên.", "I've completed → hiện tại hoàn thành: việc đã xong tính đến lúc viết báo cáo.", "The tasks I've completed = The tasks that I've completed. Chỉ lược bỏ đại từ quan hệ khi nó là tân ngữ trong mệnh đề quan hệ."],
+              "table": { "cols": ["Câu đầy đủ", "Câu lược bỏ", "Nghĩa"], "rows": [
+                ["The computer that I fixed", "The computer I fixed", "Chiếc máy tính tôi đã sửa"],
+                ["The software that I installed", "The software I installed", "Phần mềm tôi đã cài"],
+                ["The issues that I've resolved", "The issues I've resolved", "Các sự cố tôi đã giải quyết"],
+                ["The report that I submitted", "The report I submitted", "Bản báo cáo tôi đã nộp"]
+              ] },
+              "table2": { "cols": ["Cụm từ mở rộng", "Nghĩa"], "card": [0, 1], "rows": [
+                ["Write a report", "Viết báo cáo"],
+                ["Prepare a daily report", "Chuẩn bị báo cáo hằng ngày"],
+                ["Submit a report", "Nộp báo cáo"],
+                ["Document technical issues", "Ghi chép các vấn đề kỹ thuật"],
+                ["Keep track of tasks", "Theo dõi các nhiệm vụ"],
+                ["Summarise completed tasks", "Tóm tắt các nhiệm vụ đã hoàn thành"]
+              ] } },
+            { "t": "sent", "n": "Câu 5",
+              "orig": "Right now, I'm fixing a computer for someone in the shipping department.", "origVi": "Ngay lúc này, tôi đang sửa máy tính cho một người ở bộ phận giao hàng.",
+              "notes": ["Hoàn toàn đúng. Bước tiếp theo: mô tả quá trình xử lý — vấn đề, nguyên nhân, hành động, kết quả."],
+              "table": { "cols": ["Cách diễn đạt", "Sắc thái"], "card": [0, 1], "rows": [
+                ["I'm fixing a computer.", "Tôi đang sửa máy tính."],
+                ["I'm repairing a computer.", "Tôi đang sửa chữa máy tính."],
+                ["I'm troubleshooting a computer.", "Tôi đang kiểm tra và xử lý sự cố."],
+                ["I'm investigating a technical issue.", "Tôi đang tìm hiểu nguyên nhân sự cố."],
+                ["I'm working on a technical issue.", "Tôi đang xử lý một vấn đề kỹ thuật."],
+                ["I'm trying to identify the cause of the problem.", "Tôi đang cố xác định nguyên nhân vấn đề."]
+              ] },
+              "example": ["At the moment, I'm troubleshooting a computer in the shipping department. The user is having trouble connecting to the network, so I'm trying to identify the cause of the problem.", "Lúc này, tôi đang xử lý sự cố một máy tính ở bộ phận giao hàng. Người dùng gặp khó khăn khi kết nối mạng, nên tôi đang cố xác định nguyên nhân. (Ví dụ giả định — có chiều sâu hơn vì người đọc biết sự cố và cách bạn xử lý.)"] },
+            { "t": "sent", "n": "Câu 6",
+              "orig": "What I like most about my job is that my colleagues are friendly and have taught me a lot about IT.", "origVi": "Điều tôi thích nhất ở công việc là đồng nghiệp thân thiện và đã dạy tôi rất nhiều về IT.",
+              "notes": ["What-clause: What I like most about my job (chủ ngữ) + is (động từ chính) + that my colleagues are friendly (phần giải thích).", "Công thức: What + S + V + be + phần giải thích.", "teach (thường xuyên dạy) · taught (đã dạy trong quá khứ) · have taught (tính đến hiện tại đã dạy nhiều điều — phù hợp vì nói về kiến thức tích lũy đến bây giờ)."],
+              "table": { "cols": ["Ví dụ", "Nghĩa"], "card": [0, 1], "rows": [
+                ["What I need is more practice.", "Điều tôi cần là luyện tập nhiều hơn."],
+                ["What I enjoy most is solving problems.", "Điều tôi thích nhất là giải quyết vấn đề."],
+                ["What I find difficult is speaking English.", "Điều tôi thấy khó là nói tiếng Anh."],
+                ["What I want to improve is my communication skills.", "Điều tôi muốn cải thiện là kỹ năng giao tiếp."],
+                ["What motivates me is the opportunity to learn.", "Điều thúc đẩy tôi là cơ hội học hỏi."],
+                ["What matters most is that I keep improving.", "Điều quan trọng nhất là tôi tiếp tục tiến bộ."]
+              ] } },
+            { "t": "sent", "n": "Câu 7",
+              "orig": "In my free time, I like playing badminton, learning languages, and grabbing coffee with friends.", "origVi": "Lúc rảnh, tôi thích chơi cầu lông, học ngôn ngữ và đi cà phê với bạn bè.",
+              "notes": ["Parallel Structure – cấu trúc song song: cả ba hoạt động đều dạng V-ing.", "Bài đầu tiên từng sai: My favorites are play badminton, learn languages and grab coffee."],
+              "table": { "cols": ["Dạng", "Ví dụ", "Nghĩa"], "rows": [
+                ["V-ing", "I enjoy reading, learning and travelling.", "Tôi thích đọc sách, học hỏi và du lịch."],
+                ["To V", "I want to learn English, develop my skills and improve my career prospects.", "Tôi muốn học tiếng Anh, phát triển kỹ năng và cải thiện triển vọng nghề nghiệp."],
+                ["V nguyên mẫu", "I can install software, configure routers and troubleshoot computers.", "Tôi có thể cài phần mềm, cấu hình router và xử lý sự cố máy tính."],
+                ["Tính từ", "My colleagues are friendly, helpful and supportive.", "Đồng nghiệp tôi thân thiện, hay giúp đỡ và hỗ trợ."],
+                ["Danh từ", "My interests include technology, sports and languages.", "Sở thích của tôi gồm công nghệ, thể thao và ngôn ngữ."]
+              ] } },
+            { "t": "sent", "n": "Câu 8",
+              "orig": "I'm also into keeping up with the latest tech news.", "origVi": "Tôi cũng thích cập nhật tin công nghệ mới nhất.",
+              "notes": ["Đúng nhưng thiên văn phong giao tiếp và dùng hai cụm động từ nối nhau.", "Be into something = rất thích, hứng thú. Keep up with something = theo dõi, cập nhật thường xuyên.", "Trong bài giới thiệu bản thân, I also follow the latest tech news là đủ tự nhiên và dễ dùng."],
+              "table": { "cols": ["Cách viết", "Nghĩa · văn phong"], "card": [0, 1], "rows": [
+                ["I'm into tech news.", "Tôi mê tin công nghệ · thân mật"],
+                ["I also follow the latest tech news.", "Tôi cũng theo dõi tin công nghệ mới nhất · tự nhiên, trung tính"],
+                ["I'm interested in the latest developments in technology.", "Tôi quan tâm đến những phát triển mới của công nghệ · chuyên nghiệp"],
+                ["I try to stay up to date with technological developments.", "Tôi cố gắng cập nhật các phát triển công nghệ · chuyên nghiệp hơn"],
+                ["I enjoy keeping up with emerging technologies.", "Tôi thích theo dõi các công nghệ mới nổi"]
+              ] } },
+            { "t": "sent", "n": "Câu 9",
+              "orig": "I'm feeling a bit tired today because I've had quite a few tasks to handle.", "origVi": "Hôm nay tôi hơi mệt vì đã có khá nhiều việc phải xử lý.",
+              "notes": ["I've had: hiện tại hoàn thành — khối lượng công việc tính đến lúc này trong ngày.", "Have + something + to V giúp tránh lặp I must / I need to."],
+              "table": { "cols": ["Cụm từ", "Nghĩa"], "card": [0, 1], "rows": [
+                ["A bit tired", "Hơi mệt"],
+                ["Tasks to handle", "Những nhiệm vụ cần xử lý"],
+                ["Few tasks", "Rất ít nhiệm vụ (nhấn mạnh sự ít ỏi)"],
+                ["A few tasks", "Một vài nhiệm vụ (trung tính)"],
+                ["Quite a few tasks", "Khá nhiều nhiệm vụ (nhiều hơn tưởng)"],
+                ["Several tasks", "Một số nhiệm vụ"],
+                ["Numerous tasks", "Nhiều nhiệm vụ (trang trọng)"]
+              ] },
+              "table2": { "cols": ["Have + N + to V", "Nghĩa"], "rows": [
+                ["I have several tasks to handle.", "Tôi có vài việc cần xử lý."],
+                ["I have a report to write.", "Tôi có một bản báo cáo phải viết."],
+                ["I have three computers to fix.", "Tôi có ba máy tính cần sửa."],
+                ["I have some emails to reply to.", "Tôi có vài email cần trả lời."],
+                ["I have a lot of things to learn.", "Tôi có nhiều thứ cần học."]
+              ] } },
+            { "t": "sent", "n": "Câu 10",
+              "orig": "Tomorrow, I plan to study English and pick up some new technical skills.", "origVi": "Ngày mai tôi dự định học tiếng Anh và tiếp thu vài kỹ năng kỹ thuật mới.",
+              "better": "Tomorrow, I plan to study English and spend some time developing my technical skills.", "betterVi": "Ngày mai tôi dự định học tiếng Anh và dành thời gian phát triển kỹ năng kỹ thuật.",
+              "notes": ["Pick up a skill = tiếp thu kỹ năng qua thực hành, trải nghiệm một cách tự nhiên. Câu nâng cấp thể hiện việc tiếp tục quá trình học — khác sắc thái, không phải lỗi."],
+              "table": { "cols": ["Cụm từ", "Nghĩa"], "card": [0, 1], "rows": [
+                ["Learn a skill", "Học một kỹ năng"],
+                ["Pick up a skill", "Tiếp thu một kỹ năng"],
+                ["Develop a skill", "Phát triển kỹ năng"],
+                ["Improve a skill", "Cải thiện kỹ năng đã có"],
+                ["Acquire a skill", "Tiếp thu, đạt được kỹ năng"],
+                ["Master a skill", "Thành thạo kỹ năng"],
+                ["Put a skill into practice", "Áp dụng kỹ năng vào thực tế"]
+              ] } },
+            { "t": "sent", "n": "Câu 11",
+              "orig": "My long-term goal is to build my expertise so I can land a well-paid role in the future, which is why I'm currently studying networking in my spare time.", "origVi": "Mục tiêu dài hạn của tôi là phát triển chuyên môn để có được vị trí lương tốt trong tương lai, đó là lý do hiện tôi đang học networking lúc rảnh.",
+              "better": "My long-term goal is to build my expertise so that I can secure a well-paid position. To achieve this goal, I'm currently studying networking in my spare time.", "betterVi": "Mục tiêu dài hạn của tôi là phát triển chuyên môn để có được một vị trí lương tốt. Để đạt mục tiêu này, hiện tôi đang học networking lúc rảnh.",
+              "notes": ["Cấu trúc: mục tiêu (Main idea) → so I can… (Purpose) → which is why… (Explanation).", "Long-term goal và in the future hơi trùng ý; câu dài vì chứa cả mục tiêu, mục đích và hành động → nên tách hai câu.", "Land a role thiên giao tiếp; secure a position chuyên nghiệp hơn; To achieve this goal liên kết với câu trước.", "Which is why: which chỉ nội dung cả mệnh đề phía trước, không chỉ một danh từ."],
+              "table": { "cols": ["Cụm từ", "Nghĩa"], "card": [0, 1], "rows": [
+                ["Long-term goal", "Mục tiêu dài hạn"],
+                ["Build expertise", "Phát triển chuyên môn"],
+                ["Land a role", "Có được một vị trí công việc"],
+                ["Well-paid role", "Vị trí có mức lương tốt"],
+                ["Secure a position", "Giành được một vị trí (trang trọng)"],
+                ["Career prospects", "Triển vọng nghề nghiệp"],
+                ["Career opportunities", "Cơ hội nghề nghiệp"],
+                ["Professional development", "Phát triển chuyên môn"],
+                ["In my spare time", "Trong thời gian rảnh"],
+                ["Advance my career", "Phát triển sự nghiệp"]
+              ] },
+              "table2": { "cols": ["Which is why", "Nghĩa"], "rows": [
+                ["I want to advance my career, which is why I'm learning English.", "Tôi muốn phát triển sự nghiệp, đó là lý do tôi đang học tiếng Anh."],
+                ["My job involves dealing with network issues, which is why I'm studying networking.", "Công việc của tôi liên quan đến sự cố mạng, đó là lý do tôi đang học networking."],
+                ["I want to communicate more confidently, which is why I practise speaking every day.", "Tôi muốn giao tiếp tự tin hơn, đó là lý do tôi luyện nói mỗi ngày."]
+              ] } },
+            { "t": "sent", "n": "Câu 12",
+              "orig": "Overall, although today has been tiring, I really enjoy what I do and want to spend more time practising English.", "origVi": "Nhìn chung, dù hôm nay khá mệt, tôi thật sự thích công việc mình làm và muốn dành nhiều thời gian luyện tiếng Anh hơn.",
+              "better": "Overall, although my job can be tiring, I enjoy what I do and hope to continue developing both my technical and English communication skills.", "betterVi": "Nhìn chung, dù công việc đôi khi mệt mỏi, tôi thích việc mình làm và hy vọng tiếp tục phát triển cả kỹ năng kỹ thuật lẫn giao tiếp tiếng Anh.",
+              "notes": ["Ngữ pháp rất tốt. Về nội dung: đã nói mệt ở đoạn trước, phần kết nên nhấn mạnh mục tiêu phát triển bản thân.", "Practising (Anh–Anh) / practicing (Anh–Mỹ) đều đúng — dùng nhất quán một hệ chính tả."],
+              "table": { "cols": ["Cấu trúc", "Chức năng"], "rows": [
+                ["Overall", "Tổng kết"],
+                ["Although + S + V", "Diễn đạt sự nhượng bộ"],
+                ["Today has been tiring", "Hiện tại hoàn thành"],
+                ["Enjoy what I do", "Mệnh đề danh từ"],
+                ["Want to spend", "Verb + to V"],
+                ["Spend time practising", "Spend time + V-ing"]
+              ] } }
+          ]
+        },
+        {
+          "id": "l2-s3",
+          "title": "3. Tổng hợp ngữ pháp xuất hiện trong bài",
+          "blocks": [
+            { "t": "p", "text": "Dùng bảng này để kiểm tra khả năng tự vận dụng: với mỗi cấu trúc, tự đặt 3–5 câu mới thay vì học thuộc nguyên đoạn." },
+            { "t": "table", "cols": ["#", "Kiến thức", "Ví dụ trong bài", "Nghĩa"], "rows": [
+              ["1", "Present Simple", "I work in IT support.", "Tôi làm hỗ trợ IT."],
+              ["2", "Past Simple", "I was born in Thanh Hoa.", "Tôi sinh ra ở Thanh Hóa."],
+              ["3", "Present Continuous", "I'm fixing a computer.", "Tôi đang sửa máy tính."],
+              ["4", "Present Perfect", "I've had quite a few tasks.", "Tôi đã có khá nhiều việc."],
+              ["5", "Passive Voice", "I was born in…", "Tôi được sinh ra ở…"],
+              ["6", "Relative Clause – Where", "…where I work in IT support.", "…nơi tôi làm hỗ trợ IT."],
+              ["7", "Relative Clause – Which", "…which is why I'm studying networking.", "…đó là lý do tôi đang học networking."],
+              ["8", "Relative Pronoun Omission", "The tasks I've completed.", "Những việc tôi đã hoàn thành."],
+              ["9", "Noun Clause – What", "What I like most about my job…", "Điều tôi thích nhất ở công việc…"],
+              ["10", "Noun Clause – That", "…is that my colleagues are friendly.", "…là đồng nghiệp thân thiện."],
+              ["11", "Before + V-ing", "Before providing technical support.", "Trước khi hỗ trợ kỹ thuật."],
+              ["12", "Like + V-ing", "I like playing badminton.", "Tôi thích chơi cầu lông."],
+              ["13", "Preposition + V-ing", "I'm into keeping up with…", "Tôi thích cập nhật…"],
+              ["14", "Plan + to V", "I plan to study English.", "Tôi dự định học tiếng Anh."],
+              ["15", "Spend time + V-ing", "Spend more time practising English.", "Dành thêm thời gian luyện tiếng Anh."],
+              ["16", "Although + S + V", "Although today has been tiring…", "Dù hôm nay khá mệt…"],
+              ["17", "So (that) + S + V", "So I can land a well-paid role.", "Để tôi có được vị trí lương tốt."],
+              ["18", "Noun + to V", "Tasks to handle.", "Việc cần xử lý."],
+              ["19", "Parallel Structure", "Playing, learning and grabbing.", "Chơi, học và đi (cà phê)."],
+              ["20", "Coordinating Conjunctions", "And, but.", "Và, nhưng."],
+              ["21", "Quantifiers", "Quite a few tasks.", "Khá nhiều việc."],
+              ["22", "Modal Verb", "I can land a well-paid role.", "Tôi có thể có vị trí lương tốt."],
+              ["23", "Possessive Adjectives", "My job, my emails.", "Công việc của tôi, email của tôi."],
+              ["24", "Phrasal Verbs", "Pick up, keep up with.", "Tiếp thu, theo kịp/cập nhật."]
+            ] }
+          ]
+        },
+        {
+          "id": "l2-s4",
+          "title": "4. Kiến thức cần bổ sung để vững B1 và tiến tới B2",
+          "blocks": [
+            { "t": "h", "text": "Priority 1 · Tenses and Tense Contrasts – Phân biệt các thì" },
+            { "t": "table", "cols": ["Thì", "Ví dụ", "Nghĩa"], "rows": [
+              ["Present Simple", "I study networking every day.", "Tôi học networking mỗi ngày."],
+              ["Present Continuous", "I'm studying networking right now.", "Tôi đang học networking ngay lúc này."],
+              ["Past Simple", "I studied networking yesterday.", "Hôm qua tôi đã học networking."],
+              ["Present Perfect", "I've learned a lot about networking.", "Tôi đã học được nhiều về networking."],
+              ["Present Perfect Continuous", "I've been studying networking for three months.", "Tôi đã học networking được ba tháng (và vẫn đang học)."],
+              ["Past Continuous", "I was studying when my colleague called me.", "Tôi đang học thì đồng nghiệp gọi."],
+              ["Past Perfect", "I had finished my work before the manager arrived.", "Tôi đã xong việc trước khi quản lý đến."],
+              ["Future Simple", "I think I'll learn more about networking.", "Tôi nghĩ tôi sẽ học thêm về networking."],
+              ["Be going to", "I'm going to study networking tomorrow.", "Ngày mai tôi sẽ học networking (đã dự định)."]
+            ] },
+            { "t": "tip", "text": "Ưu tiên phân biệt: Past Simple vs Present Perfect · Present Simple vs Present Continuous · Present Perfect vs Present Perfect Continuous — giúp kể lại trải nghiệm công việc và quá trình học chính xác hơn." },
+            { "t": "h", "text": "Priority 2 · Advanced Verb Patterns – Dạng động từ (phần bạn hay nhầm V-ing / to V / V nguyên mẫu)" },
+            { "t": "table", "cols": ["Cấu trúc", "Ví dụ", "Nghĩa"], "card": [0, 2, 1], "rows": [
+              ["Manage to V", "I managed to resolve the issue.", "Tôi đã giải quyết được sự cố."],
+              ["Tend to V", "I tend to study English in the evening.", "Tôi thường có xu hướng học tiếng Anh buổi tối."],
+              ["Decide to V", "I decided to develop my IT skills.", "Tôi quyết định phát triển kỹ năng IT."],
+              ["Consider V-ing", "I'm considering taking an IT course.", "Tôi đang cân nhắc tham gia một khóa IT."],
+              ["Avoid V-ing", "I avoid sharing sensitive information.", "Tôi tránh chia sẻ thông tin nhạy cảm."],
+              ["Keep V-ing", "I keep practising English.", "Tôi tiếp tục luyện tiếng Anh."],
+              ["Have difficulty V-ing", "I have difficulty speaking English.", "Tôi gặp khó khăn khi nói tiếng Anh."],
+              ["Look forward to V-ing", "I look forward to learning more.", "Tôi mong được học thêm."],
+              ["Be used to V-ing", "I'm used to dealing with technical issues.", "Tôi đã quen xử lý sự cố kỹ thuật."],
+              ["Used to V", "I used to study English less often.", "Trước đây tôi từng ít học tiếng Anh hơn."],
+              ["Be capable of V-ing", "I'm capable of solving basic network problems.", "Tôi có khả năng xử lý sự cố mạng cơ bản."],
+              ["Be responsible for V-ing", "I'm responsible for supporting end users.", "Tôi chịu trách nhiệm hỗ trợ người dùng cuối."],
+              ["Allow someone to V", "This tool allows me to work more efficiently.", "Công cụ này giúp tôi làm việc hiệu quả hơn."],
+              ["Enable someone to V", "English enables me to access more IT resources.", "Tiếng Anh giúp tôi tiếp cận nhiều tài liệu IT hơn."],
+              ["Make someone V", "This problem made me restart the computer.", "Sự cố này buộc tôi khởi động lại máy."],
+              ["Have something done", "I had my laptop repaired.", "Tôi đã cho người sửa laptop."]
+            ] },
+            { "t": "h", "text": "Priority 3 · Clauses – Các loại mệnh đề" },
+            { "t": "table", "cols": ["Loại mệnh đề", "Ví dụ", "Nghĩa"], "rows": [
+              ["Relative – Who", "I work with colleagues who have more experience.", "Tôi làm việc với những đồng nghiệp có nhiều kinh nghiệm hơn."],
+              ["Relative – Which", "I use a tool which monitors network performance.", "Tôi dùng một công cụ giám sát hiệu suất mạng."],
+              ["Relative – Where", "This is the department where I work.", "Đây là bộ phận nơi tôi làm việc."],
+              ["Noun – What", "What I need is more experience.", "Điều tôi cần là thêm kinh nghiệm."],
+              ["Noun – That", "I believe that English is important.", "Tôi tin rằng tiếng Anh quan trọng."],
+              ["Noun – Whether", "I'm not sure whether the server is online.", "Tôi không chắc máy chủ có đang hoạt động không."],
+              ["Reason", "I study English because it is useful.", "Tôi học tiếng Anh vì nó hữu ích."],
+              ["Concession", "Although I'm busy, I still study English.", "Dù bận, tôi vẫn học tiếng Anh."],
+              ["Purpose", "I practise so that I can communicate better.", "Tôi luyện tập để giao tiếp tốt hơn."],
+              ["Conditional", "If I improve my skills, I'll have more opportunities.", "Nếu cải thiện kỹ năng, tôi sẽ có nhiều cơ hội hơn."],
+              ["Time", "When I finish my work, I usually study English.", "Khi xong việc, tôi thường học tiếng Anh."]
+            ] },
+            { "t": "h", "text": "Priority 4 · Conditional Sentences – Câu điều kiện (ưu tiên loại 0, 1, 2)" },
+            { "t": "table", "cols": ["Loại", "Ví dụ", "Nghĩa"], "rows": [
+              ["Zero", "If a computer overheats, it may shut down.", "Nếu máy tính quá nóng, nó có thể tắt."],
+              ["First", "If I improve my English, I'll have more career opportunities.", "Nếu cải thiện tiếng Anh, tôi sẽ có thêm cơ hội nghề nghiệp."],
+              ["Second", "If I had more free time, I would study programming.", "Nếu có nhiều thời gian rảnh hơn, tôi sẽ học lập trình."],
+              ["Third", "If I had checked the settings earlier, I would have found the problem sooner.", "Nếu tôi kiểm tra cấu hình sớm hơn, tôi đã tìm ra sự cố sớm hơn."]
+            ] },
+            { "t": "h", "text": "Priority 5 · Passive Voice – Câu bị động (rất hữu ích trong báo cáo IT)" },
+            { "t": "table", "cols": ["Chủ động", "Bị động", "Nghĩa"], "rows": [
+              ["I installed the software.", "The software was installed.", "Phần mềm đã được cài đặt."],
+              ["We check the server every day.", "The server is checked every day.", "Máy chủ được kiểm tra mỗi ngày."],
+              ["They have fixed the problem.", "The problem has been fixed.", "Sự cố đã được khắc phục."],
+              ["We will replace the router.", "The router will be replaced.", "Router sẽ được thay."],
+              ["You must back up the data.", "The data must be backed up.", "Dữ liệu phải được sao lưu."]
+            ] }
+          ]
+        },
+        {
+          "id": "l2-s5",
+          "title": "5. Từ vựng theo nhóm ý tưởng (Lexical Chunks)",
+          "blocks": [
+            { "t": "p", "text": "Chuyển từ học từ đơn sang học cụm từ dùng được ngay trong câu." },
+            { "t": "h", "text": "Nhóm 1 · Công việc IT" },
+            { "t": "table", "cols": ["Cụm từ", "Nghĩa"], "card": [0, 1], "rows": [
+              ["Provide technical assistance", "Cung cấp hỗ trợ kỹ thuật"],
+              ["Troubleshoot hardware issues", "Xử lý sự cố phần cứng"],
+              ["Resolve network issues", "Giải quyết sự cố mạng"],
+              ["Identify the root cause", "Xác định nguyên nhân gốc rễ"],
+              ["Monitor system performance", "Giám sát hiệu suất hệ thống"],
+              ["Maintain IT infrastructure", "Duy trì cơ sở hạ tầng IT"],
+              ["Ensure system stability", "Đảm bảo sự ổn định hệ thống"],
+              ["Install and configure software", "Cài đặt và cấu hình phần mềm"],
+              ["Carry out routine maintenance", "Thực hiện bảo trì định kỳ"],
+              ["Respond to support requests", "Phản hồi yêu cầu hỗ trợ"],
+              ["Escalate technical issues", "Chuyển sự cố lên cấp hỗ trợ cao hơn"],
+              ["Meet deadlines", "Hoàn thành đúng thời hạn"]
+            ] },
+            { "t": "h", "text": "Nhóm 2 · Học tập và phát triển bản thân" },
+            { "t": "table", "cols": ["Cụm từ", "Nghĩa"], "card": [0, 1], "rows": [
+              ["Gain practical experience", "Tích lũy kinh nghiệm thực tế"],
+              ["Expand my knowledge", "Mở rộng kiến thức"],
+              ["Develop my abilities", "Phát triển năng lực"],
+              ["Strengthen my technical skills", "Củng cố kỹ năng kỹ thuật"],
+              ["Broaden my understanding", "Mở rộng sự hiểu biết"],
+              ["Improve my communication skills", "Cải thiện kỹ năng giao tiếp"],
+              ["Build confidence", "Xây dựng sự tự tin"],
+              ["Overcome difficulties", "Vượt qua khó khăn"],
+              ["Make steady progress", "Tiến bộ đều đặn"],
+              ["Apply what I've learned", "Áp dụng những gì đã học"],
+              ["Put knowledge into practice", "Đưa kiến thức vào thực tế"],
+              ["Develop effective learning habits", "Xây dựng thói quen học hiệu quả"]
+            ] },
+            { "t": "h", "text": "Nhóm 3 · Sự nghiệp và mục tiêu" },
+            { "t": "table", "cols": ["Cụm từ", "Nghĩa"], "card": [0, 1], "rows": [
+              ["Pursue a career in IT", "Theo đuổi sự nghiệp IT"],
+              ["Advance my career", "Phát triển sự nghiệp"],
+              ["Improve my career prospects", "Cải thiện triển vọng nghề nghiệp"],
+              ["Gain professional experience", "Tích lũy kinh nghiệm chuyên môn"],
+              ["Take on more responsibilities", "Đảm nhận nhiều trách nhiệm hơn"],
+              ["Achieve my career goals", "Đạt mục tiêu nghề nghiệp"],
+              ["Secure a better position", "Có được vị trí tốt hơn"],
+              ["Earn a higher salary", "Kiếm được mức lương cao hơn"],
+              ["Create more opportunities", "Tạo thêm cơ hội"],
+              ["Become more competitive", "Nâng cao khả năng cạnh tranh"]
+            ] },
+            { "t": "h", "text": "Nhóm 4 · Cảm xúc và trải nghiệm" },
+            { "t": "table", "cols": ["Cụm từ", "Nghĩa"], "card": [0, 1], "rows": [
+              ["Feel overwhelmed", "Cảm thấy quá tải"],
+              ["Have a heavy workload", "Có khối lượng công việc lớn"],
+              ["Work under pressure", "Làm việc dưới áp lực"],
+              ["Stay motivated", "Duy trì động lực"],
+              ["Feel a sense of achievement", "Cảm thấy mình đạt được thành tựu"],
+              ["Face a challenge", "Đối mặt với thử thách"],
+              ["Deal with difficulties", "Xử lý khó khăn"],
+              ["Learn from mistakes", "Học hỏi từ sai lầm"],
+              ["Find something challenging", "Cảm thấy điều gì đó khó khăn"],
+              ["Maintain a work-life balance", "Duy trì cân bằng công việc và cuộc sống"]
+            ] }
+          ]
+        },
+        {
+          "id": "l2-s6",
+          "title": "6. Liên kết câu không phụ thuộc vào từ nối",
+          "blocks": [
+            { "t": "p", "text": "Bước tiếp theo không phải thêm thật nhiều Moreover, Furthermore, Therefore mà là học nhiều cách liên kết khác nhau. Từ nối phải đúng quan hệ giữa hai ý và văn phong — đừng thay máy móc and bằng moreover hay because bằng since." },
+            { "t": "h", "text": "Cách 1 · Từ nối theo chức năng" },
+            { "t": "table", "cols": ["Chức năng", "Từ nối", "Nghĩa"], "card": [1, 2], "rows": [
+              ["Bổ sung", "In addition, besides, also", "Ngoài ra, bên cạnh đó, cũng"],
+              ["Tương phản", "However, on the other hand", "Tuy nhiên, mặt khác"],
+              ["Nhượng bộ", "Although, even though, despite", "Mặc dù, dù cho, bất chấp"],
+              ["Nguyên nhân", "Because, since, as", "Bởi vì, vì, do"],
+              ["Kết quả", "Therefore, as a result, consequently", "Vì vậy, kết quả là, do đó"],
+              ["Mục đích", "So that, in order to", "Để, nhằm"],
+              ["Đưa ví dụ", "For example, for instance, such as", "Ví dụ, chẳng hạn, như là"],
+              ["Nhấn mạnh", "In particular, especially", "Đặc biệt là"],
+              ["Trình tự", "Afterwards, meanwhile, eventually", "Sau đó, trong khi đó, cuối cùng"],
+              ["Tổng kết", "Overall, in short, in conclusion", "Nhìn chung, tóm lại, kết luận"]
+            ] },
+            { "t": "h", "text": "Cách 2 · Referencing – Tham chiếu lại ý trước" },
+            { "t": "compare", "bad": ["I want to improve my technical skills. I study networking to improve my technical skills.", "Tôi muốn cải thiện kỹ năng kỹ thuật. Tôi học networking để cải thiện kỹ năng kỹ thuật. (lặp)"], "good": ["I want to improve my technical skills. To achieve this goal, I study networking in my spare time.", "Tôi muốn cải thiện kỹ năng kỹ thuật. Để đạt mục tiêu này, tôi học networking lúc rảnh."] },
+            { "t": "table", "cols": ["Cụm tham chiếu", "Nghĩa"], "card": [0, 1], "rows": [
+              ["This goal", "Mục tiêu này"],
+              ["This experience", "Trải nghiệm này"],
+              ["This opportunity", "Cơ hội này"],
+              ["This approach", "Phương pháp này"],
+              ["This challenge", "Thử thách này"],
+              ["These responsibilities", "Những trách nhiệm này"],
+              ["These skills", "Những kỹ năng này"],
+              ["For this reason", "Vì lý do này"],
+              ["In this way", "Bằng cách này"],
+              ["By doing so", "Bằng việc làm như vậy"]
+            ] },
+            { "t": "table", "cols": ["Ví dụ", "Nghĩa"], "rows": [
+              ["I often deal with technical problems at work. These experiences help me develop my problem-solving skills.", "Tôi thường xử lý sự cố kỹ thuật ở công ty. Những trải nghiệm này giúp tôi phát triển kỹ năng giải quyết vấn đề."],
+              ["I practise English every day. By doing so, I hope to communicate more confidently.", "Tôi luyện tiếng Anh mỗi ngày. Bằng cách đó, tôi hy vọng giao tiếp tự tin hơn."]
+            ] },
+            { "t": "h", "text": "Cách 3 · Đa dạng cách mở đầu câu (bớt I + Verb liên tục)" },
+            { "t": "table", "cols": ["Mở đầu câu", "Ví dụ", "Nghĩa"], "card": [0, 2, 1], "rows": [
+              ["As an IT technician,…", "As an IT technician, I deal with various technical issues.", "Là kỹ thuật viên IT, tôi xử lý nhiều sự cố kỹ thuật khác nhau."],
+              ["In addition to my daily duties,…", "In addition to my daily duties, I prepare reports.", "Ngoài công việc hằng ngày, tôi chuẩn bị báo cáo."],
+              ["One of my main goals is…", "One of my main goals is to improve my English.", "Một trong những mục tiêu chính của tôi là cải thiện tiếng Anh."],
+              ["Another important aspect is…", "Another important aspect of my job is teamwork.", "Một khía cạnh quan trọng khác của công việc là làm việc nhóm."],
+              ["What motivates me is…", "What motivates me is the opportunity to learn.", "Điều thúc đẩy tôi là cơ hội học hỏi."],
+              ["To achieve this goal,…", "To achieve this goal, I study networking.", "Để đạt mục tiêu này, tôi học networking."],
+              ["Despite my busy schedule,…", "Despite my busy schedule, I make time for English.", "Dù lịch bận rộn, tôi vẫn dành thời gian cho tiếng Anh."],
+              ["From my experience,…", "From my experience, communication is important.", "Theo kinh nghiệm của tôi, giao tiếp rất quan trọng."],
+              ["Over time,…", "Over time, I've become more confident.", "Theo thời gian, tôi đã tự tin hơn."],
+              ["In the long run,…", "In the long run, I hope to advance my career.", "Về lâu dài, tôi hy vọng phát triển sự nghiệp."]
+            ] }
+          ]
+        },
+        {
+          "id": "l2-s7",
+          "title": "7. Điểm thiếu lớn nhất: chiều sâu triển khai ý",
+          "blocks": [
+            { "t": "p", "text": "Bài đã đủ thông tin (bản thân, công việc, sở thích, kế hoạch, mục tiêu) nhưng phần lớn vẫn dừng ở mô tả. Để lên B1+ / B2, tập trả lời thêm các câu hỏi:" },
+            { "t": "table", "cols": ["Câu hỏi", "Mục đích"], "rows": [
+              ["What?", "Bạn làm gì?"],
+              ["Why?", "Tại sao bạn làm điều đó?"],
+              ["How?", "Bạn thực hiện như thế nào?"],
+              ["For example?", "Có ví dụ thực tế nào không?"],
+              ["What difficulty?", "Bạn gặp khó khăn gì?"],
+              ["What result?", "Kết quả mang lại là gì?"],
+              ["What have you learned?", "Bạn học được điều gì?"],
+              ["What is your opinion?", "Quan điểm của bạn là gì?"]
+            ] },
+            { "t": "ladder", "title": "Nâng cấp chủ đề học Networking", "rows": [
+              ["A1", "I study networking.", "Tôi học networking."],
+              ["A2", "I study networking because I want to improve my technical skills.", "Tôi học networking vì muốn cải thiện kỹ năng kỹ thuật."],
+              ["B1", "I'm currently studying networking because I want to improve my technical skills. Since network problems are common in IT support, I try to gain practical knowledge that I can apply at work.", "Hiện tôi đang học networking vì muốn cải thiện kỹ năng kỹ thuật. Vì sự cố mạng thường gặp trong hỗ trợ IT, tôi cố gắng tích lũy kiến thức thực tế có thể áp dụng vào công việc."],
+              ["B1+ → B2", "One of my main professional goals is to develop a stronger understanding of computer networking. Since network-related issues are a common part of IT support, I believe that improving my knowledge in this area will help me troubleshoot problems more efficiently. Although some networking concepts can be challenging, I try to overcome these difficulties through regular practice and hands-on experience. In the long run, I hope these skills will create more career opportunities.", "Một trong những mục tiêu nghề nghiệp chính của tôi là hiểu sâu hơn về mạng máy tính. Vì sự cố mạng là phần thường gặp trong hỗ trợ IT, tôi tin rằng nâng cao kiến thức ở mảng này sẽ giúp tôi xử lý sự cố hiệu quả hơn. Dù một số khái niệm mạng khá khó, tôi cố vượt qua bằng việc luyện tập đều đặn và thực hành. Về lâu dài, tôi hy vọng những kỹ năng này sẽ tạo thêm cơ hội nghề nghiệp."]
+            ] },
+            { "t": "p", "text": "Khác biệt nằm ở cách triển khai tư duy bằng tiếng Anh, không chỉ ở độ khó của từ vựng." },
+            { "t": "formula", "title": "Công thức đoạn văn PEEL", "rows": [
+              ["P · Point – Ý chính", "I believe English is important for my career.", "Tôi tin tiếng Anh quan trọng cho sự nghiệp."],
+              ["E · Explanation – Giải thích", "Many technical resources are written in English.", "Nhiều tài liệu kỹ thuật được viết bằng tiếng Anh."],
+              ["E · Example – Ví dụ", "For example, understanding English helps me read technical documentation and follow troubleshooting guides.", "Ví dụ, hiểu tiếng Anh giúp tôi đọc tài liệu kỹ thuật và làm theo hướng dẫn xử lý sự cố."],
+              ["L · Link – Liên kết, kết luận", "For this reason, improving my English is an important part of my professional development.", "Vì lý do này, cải thiện tiếng Anh là phần quan trọng trong phát triển chuyên môn của tôi."]
+            ] }
+          ]
+        },
+        {
+          "id": "l2-s8",
+          "title": "8. Sắp xếp lại bố cục bài viết",
+          "blocks": [
+            { "t": "table", "cols": ["Bố cục hiện tại", "Bố cục đề xuất"], "rows": [
+              ["1. Giới thiệu bản thân · 2. Công việc hằng ngày · 3. Công việc đang làm", "Đoạn 1: Giới thiệu bản thân và sở thích"],
+              ["4. Đồng nghiệp · 5. Sở thích", "Đoạn 2: Công việc hằng ngày và môi trường làm việc"],
+              ["6. Cảm xúc hôm nay", "Đoạn 3: Công việc hôm nay, khó khăn và cảm xúc"],
+              ["7. Kế hoạch học tập · 8. Mục tiêu tương lai", "Đoạn 4: Kế hoạch học tập và mục tiêu nghề nghiệp"],
+              ["9. Kết luận", "Đoạn 5: Kết luận và định hướng phát triển"]
+            ] },
+            { "t": "tip", "text": "Ví dụ: Right now, I'm fixing a computer… nên đặt gần I'm feeling a bit tired today… vì cả hai mô tả công việc hôm nay. Nhóm ý liên quan vào cùng đoạn giúp mạch lạc hơn mà không cần thêm nhiều từ nối." }
+          ]
+        },
+        {
+          "id": "l2-s9",
+          "title": "9. Lộ trình kiến thức cần phát triển",
+          "blocks": [
+            { "t": "prio", "rows": [
+              ["Verb Patterns", "Làm chủ V-ing, to V, V nguyên mẫu và giới từ + V-ing.", 5],
+              ["Sentence Building", "Tự xây dựng câu ghép, câu phức và cấu trúc song song.", 5],
+              ["Present Perfect & Tense Contrasts", "Phân biệt các thì theo thời điểm và mục đích diễn đạt.", 5],
+              ["Collocations & Lexical Chunks", "Học cụm từ theo công việc, cuộc sống và học tập.", 5],
+              ["Idea Development", "Mở rộng ý bằng lý do, ví dụ, khó khăn và kết quả.", 5],
+              ["Relative & Noun Clauses", "Who, which, that, where, what, whether.", 4],
+              ["Cohesion & Referencing", "This goal (mục tiêu này), these experiences (những trải nghiệm này), by doing so (bằng cách đó), which is why (đó là lý do).", 4],
+              ["Conditional Sentences", "Ưu tiên câu điều kiện loại 0, 1, 2.", 4],
+              ["Passive Voice", "Ứng dụng vào báo cáo và mô tả sự cố IT.", 4],
+              ["Register & Writing Style", "Phân biệt cách viết giao tiếp và cách viết chuyên nghiệp.", 3]
+            ] }
+          ]
+        },
+        {
+          "id": "l2-s10",
+          "title": "10. Kế hoạch luyện tập hằng ngày (70 phút)",
+          "blocks": [
+            { "t": "table", "cols": ["Thời gian", "Nội dung", "Yêu cầu"], "rows": [
+              ["15 phút", "Grammar", "Ôn một cấu trúc, tự đặt 10 câu"],
+              ["15 phút", "Vocabulary", "Học 10 cụm từ theo chủ đề"],
+              ["10 phút", "Sentence Transformation", "Chuyển 5 câu đơn thành câu phức"],
+              ["20 phút", "Writing", "Viết một đoạn 150–200 từ"],
+              ["10 phút", "Error Correction", "Tự tìm lỗi và viết lại"]
+            ] },
+            { "t": "h", "text": "Chủ đề luyện tập 7 ngày" },
+            { "t": "table", "cols": ["Ngày", "Chủ đề", "Nghĩa", "Kiến thức trọng tâm"], "rows": [
+              ["1", "My daily responsibilities", "Trách nhiệm hằng ngày của tôi", "Present Simple, Verb Patterns"],
+              ["2", "A technical problem I solved", "Một sự cố kỹ thuật tôi đã giải quyết", "Past Simple, Past Continuous"],
+              ["3", "What I have learned from my job", "Những gì tôi học được từ công việc", "Present Perfect"],
+              ["4", "Why English is important in IT", "Vì sao tiếng Anh quan trọng trong IT", "Reason, Purpose, PEEL"],
+              ["5", "My biggest challenges at work", "Thử thách lớn nhất ở công việc", "Although, However, Despite"],
+              ["6", "My future career plans", "Kế hoạch nghề nghiệp tương lai", "Future Forms, Conditionals"],
+              ["7", "How technology affects our lives", "Công nghệ ảnh hưởng đến cuộc sống thế nào", "Opinions, Examples, Linking"]
+            ] },
+            { "t": "check", "title": "B1 Writing Self-assessment", "items": [
+              "Tôi đã viết đúng thì và dạng động từ.",
+              "Tôi không bỏ sót to be, mạo từ hoặc giới từ.",
+              "Tôi sử dụng được các collocations phù hợp.",
+              "Tôi có sử dụng câu ghép và câu phức.",
+              "Tôi liên kết các câu theo trình tự logic.",
+              "Tôi giải thích lý do thay vì chỉ nêu thông tin.",
+              "Tôi đưa ra ví dụ cụ thể khi phù hợp.",
+              "Tôi sử dụng từ vựng đa dạng nhưng đúng ngữ cảnh.",
+              "Tôi kiểm tra chính tả và dấu câu.",
+              "Tôi có thể tự viết lại bài mà không nhìn bài mẫu hoặc dùng AI."
+            ] }
+          ]
+        },
+        {
+          "id": "l2-s11",
+          "title": "11. Kết luận về hướng học",
+          "blocks": [
+            { "t": "levels", "rows": [
+              ["A1", "Viết được câu cơ bản, đúng chủ ngữ và động từ.", ""],
+              ["A2", "Mô tả công việc, bản thân, sở thích và kế hoạch.", ""],
+              ["B1", "Liên kết câu, giải thích lý do, dùng cụm từ tự nhiên.", "Chất lượng bài hiện tại"],
+              ["B1+", "Linh hoạt cấu trúc, triển khai ý tưởng và ví dụ cụ thể.", "Mục tiêu tiếp theo"],
+              ["B2", "Phát triển quan điểm, lập luận, điều chỉnh văn phong theo ngữ cảnh.", ""]
+            ] },
+            { "t": "p", "text": "Quan trọng nhất: chuyển kiến thức đã hiểu thành Active Grammar và Active Vocabulary — ngữ pháp và từ vựng chủ động dùng được khi viết hoặc nói. Nếu hiểu toàn bộ bài này nhưng chưa tự viết được bài tương đương về chủ đề khác, kiến thức tiếp nhận đang tốt hơn khả năng vận dụng." },
+            { "t": "tip", "text": "Đề xuất: 70% thời gian tự đặt câu, biến đổi câu, viết đoạn và sửa lỗi; 30% học kiến thức mới. Mục tiêu tiếp theo không phải viết bài giới thiệu với nhiều từ khó hơn, mà là tự viết được bài hoàn toàn mới (công việc IT, một sự cố kỹ thuật, trải nghiệm, mục tiêu nghề nghiệp) với chất lượng tương đương." }
+          ]
+        }
+      ]
+    }
+  ]
+}
