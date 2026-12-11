@@ -136,6 +136,9 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   private stopSpeakQueue = false;
   private readonly keydownHandler = (e: KeyboardEvent) => this.handleKeydown(e);
   private readonly pagehideHandler = () => this.flushPush();
+  /** Toàn màn hình (Fullscreen API) để có thêm chỗ làm bài. */
+  isFullscreen = false;
+  private readonly fullscreenHandler = () => { this.isFullscreen = !!document.fullscreenElement; };
 
   /** 'file' = đang lưu lên server (/api/progress); 'local' = chỉ lưu trong trình duyệt này. */
   syncStatus: 'checking' | 'waking' | 'file' | 'saving' | 'local' | 'error' = 'checking';
@@ -162,6 +165,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     if (isPlatformBrowser(this.platformId)) {
       window.addEventListener('keydown', this.keydownHandler);
       window.addEventListener('pagehide', this.pagehideHandler);
+      document.addEventListener('fullscreenchange', this.fullscreenHandler);
       void this.pullFromServer();
     }
     this.rebuildSession();
@@ -234,11 +238,18 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     if (u) this.selectUnit(u);
   }
 
+  toggleFullscreen(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    if (document.fullscreenElement) void document.exitFullscreen?.();
+    else void document.documentElement.requestFullscreen?.().catch(() => undefined);
+  }
+
   ngOnDestroy(): void {
     this.stopSpeech();
     if (isPlatformBrowser(this.platformId)) {
       window.removeEventListener('keydown', this.keydownHandler);
       window.removeEventListener('pagehide', this.pagehideHandler);
+      document.removeEventListener('fullscreenchange', this.fullscreenHandler);
       this.flushPush();
     }
   }

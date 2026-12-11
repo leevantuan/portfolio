@@ -1,7 +1,7 @@
 <div class="min-h-screen bg-[var(--bg)] text-[var(--text-1)] flex flex-col">
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)]">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 font-mono-tech text-xs">
+    <div class="max-w-none 2xl:px-10 mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 font-mono-tech text-xs">
       <div class="flex items-center gap-3 min-w-0">
         <button
           *ngIf="!showOriginal"
@@ -61,6 +61,16 @@
 
         <button
           type="button"
+          (click)="toggleFullscreen()"
+          class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer inline-flex items-center gap-1"
+          [title]="isFullscreen ? 'Thoát toàn màn hình (Esc)' : 'Toàn màn hình'"
+        >
+          <span>{{ isFullscreen ? '🗗' : '⛶' }}</span>
+          <span class="hidden md:inline">{{ isFullscreen ? 'Thoát' : 'Toàn màn hình' }}</span>
+        </button>
+
+        <button
+          type="button"
           (click)="sessionService.toggleTheme()"
           class="h-8 px-2.5 rounded-sm border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text-1)] cursor-pointer"
         >
@@ -71,7 +81,7 @@
   </header>
 
   <!-- ORIGINAL FILE VIEWER MODE -->
-  <section *ngIf="showOriginal" class="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-3">
+  <section *ngIf="showOriginal" class="flex-1 max-w-none 2xl:px-10 w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-3">
     <div class="p-3 sm:p-4 rounded-md border border-[var(--border)] bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-3">
       <div class="min-w-0">
         <div class="font-mono-tech text-[11px] font-bold text-[var(--accent-text)] uppercase">
@@ -111,7 +121,7 @@
   </section>
 
   <!-- INTERACTIVE PRACTICE WORKSPACE -->
-  <main *ngIf="!showOriginal" class="flex-1 max-w-[1360px] w-full mx-auto px-3 sm:px-6 py-3 sm:py-8">
+  <main *ngIf="!showOriginal" class="flex-1 max-w-none 2xl:px-10 w-full mx-auto px-3 sm:px-6 py-3 sm:py-8">
     <!-- Hero / Quick Summary + chọn sách -->
     <div class="p-3 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] mb-3 lg:mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-4">
       <div class="min-w-0">
