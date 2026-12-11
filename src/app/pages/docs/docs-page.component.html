@@ -270,7 +270,17 @@
             </button>
             <input #importFile type="file" accept="application/json,.json" class="hidden" (change)="importProgressJson($event)" />
           </div>
-          <div *ngIf="backupMessage" class="mt-1.5 font-mono-tech text-[10px] text-[var(--text-3)]">{{ backupMessage }}</div>
+          <div class="mt-1.5 font-mono-tech text-[10px]"
+            [class]="syncStatus === 'file' ? 'text-emerald-700 dark:text-emerald-400'
+              : syncStatus === 'error' || syncStatus === 'local' ? 'text-amber-700 dark:text-amber-300'
+              : 'text-[var(--text-3)]'">
+            {{ syncStatus === 'file' ? '✓ Đã lưu vào data/viu-progress.json'
+              : syncStatus === 'saving' ? '… Đang lưu vào file'
+              : syncStatus === 'checking' ? '… Đang tải từ file'
+              : syncStatus === 'error' ? '✕ Lỗi ghi file — kiểm tra server (npm start)'
+              : '⚠ Không có server lưu file — chỉ lưu trong trình duyệt này' }}
+          </div>
+          <div *ngIf="backupMessage" class="mt-1 font-mono-tech text-[10px] text-[var(--text-3)]">{{ backupMessage }}</div>
         </div>
 
         <!-- Search Box -->

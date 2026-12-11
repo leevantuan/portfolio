@@ -30,6 +30,10 @@ interface ViuStorageState {
 
 const ENGHUB_DONE_KEY = 'enghub_docs_done';
 const BOOK_PREF_KEY = 'docs-practice-book';
+/** Server lưu tiến độ vào file data/viu-progress.json (xem server/progress-server.mjs). */
+const PROGRESS_API = '/api/progress';
+/** Đánh dấu trình duyệt này đã từng đồng bộ với file (từ lần sau file là dữ liệu chuẩn). */
+const SYNCED_FLAG_KEY = 'viu-progress-synced';
 
 export type ViuBook = 1 | 2;
 export interface ViuBookMeta {
@@ -117,6 +121,12 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   private isSpeakingAll = false;
   private stopSpeakQueue = false;
   private readonly keydownHandler = (e: KeyboardEvent) => this.handleKeydown(e);
+  private readonly pagehideHandler = () => this.flushPush();
+
+  /** 'file' = đang lưu vào data/viu-progress.json; 'local' = chỉ lưu trong trình duyệt này. */
+  syncStatus: 'checking' | 'file' | 'saving' | 'local' | 'error' = 'checking';
+  private serverReady = false;
+  private pushTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
     public sessionService: SessionService,
@@ -133,6 +143,8 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     this.initVoices();
     if (isPlatformBrowser(this.platformId)) {
       window.addEventListener('keydown', this.keydownHandler);
+      window.addEventListener('pagehide', this.pagehideHandler);
+      void this.pullFromServer();
     }
     this.rebuildSession();
     // Chọn sách: ?book=2 trên URL > lựa chọn lần trước > ViU 1
@@ -208,6 +220,8 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     this.stopSpeech();
     if (isPlatformBrowser(this.platformId)) {
       window.removeEventListener('keydown', this.keydownHandler);
+      window.removeEventListener('pagehide', this.pagehideHandler);
+      this.flushPush();
     }
   }
 
@@ -343,6 +357,109 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     if (this.scope === 'review') this.rebuildSession();
   }
 
+  // ---------- Đồng bộ với file data/viu-progress.json qua server ----------
+
+  private collectBackupData(): Record<string, unknown> {
+    const data: Record<string, unknown> = {};
+    for (const key of this.backupKeys()) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) data[key] = JSON.parse(raw);
+      } catch { /* bỏ qua key lỗi */ }
+    }
+    return data;
+  }
+
+  /** Mở trang: file trên server là dữ liệu chuẩn → ghi đè localStorage. Chưa có file → đẩy dữ liệu trình duyệt lên. */
+  private async pullFromServer(): Promise<void> {
+    try {
+      const res = await fetch(PROGRESS_API, { cache: 'no-store' });
+      if (res.status === 404 && res.headers.get('content-type')?.includes('application/json')) {
+        // Chưa có file: chỉ trình duyệt đang có dữ liệu mới tạo file,
+        // tránh trình duyệt trống tạo file rỗng rồi xoá dữ liệu của trình duyệt khác.
+        this.serverReady = true;
+        localStorage.setItem(SYNCED_FLAG_KEY, '1');
+        if (Object.keys(this.collectBackupData()).length) this.schedulePush(0);
+        else this.syncStatus = 'file';
+        return;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const body = await res.json(); // host tĩnh trả index.html → lỗi parse → chỉ lưu local
+      const data = body?.data;
+      if (!data || typeof data !== 'object') throw new Error('bad data');
+      const firstSync = !localStorage.getItem(SYNCED_FLAG_KEY);
+      for (const key of this.backupKeys()) {
+        const incoming = data[key] && typeof data[key] === 'object' ? data[key] : null;
+        if (firstSync) {
+          // Lần đầu trình duyệt này nối với file: gộp, không làm mất dữ liệu đang có ở đây.
+          if (incoming) this.mergeIntoLocal(key, incoming);
+        } else if (incoming) {
+          localStorage.setItem(key, JSON.stringify(incoming));
+        } else {
+          localStorage.removeItem(key);
+        }
+      }
+      localStorage.setItem(SYNCED_FLAG_KEY, '1');
+      this.serverReady = true;
+      this.syncStatus = 'file';
+      this.loadStorageState();
+      this.rebuildSession();
+      if (firstSync) this.schedulePush(0);
+    } catch {
+      this.serverReady = false;
+      this.syncStatus = 'local';
+    }
+  }
+
+  /** Gộp dữ liệu vào localStorage: giữ từ đã thuộc / cần ôn / unit đã xong của cả hai bên. */
+  private mergeIntoLocal(key: string, incoming: Record<string, any>): void {
+    const raw = localStorage.getItem(key);
+    const current = raw ? JSON.parse(raw) : {};
+    let merged: Record<string, unknown>;
+    if (key.endsWith('-review') || key === ENGHUB_DONE_KEY) {
+      merged = { ...current, ...incoming };
+    } else {
+      merged = {
+        ...current,
+        ...incoming,
+        known: { ...(current.known ?? {}), ...(incoming['known'] ?? {}) },
+        learned: { ...(current.learned ?? {}), ...(incoming['learned'] ?? {}) },
+        rev: { ...(current.rev ?? {}), ...(incoming['rev'] ?? {}) },
+      };
+    }
+    localStorage.setItem(key, JSON.stringify(merged));
+  }
+
+  /** Ghi toàn bộ tiến độ (cả 2 sách) vào file, gom các thay đổi liên tiếp. */
+  private schedulePush(delay = 400): void {
+    if (!this.serverReady || !isPlatformBrowser(this.platformId)) return;
+    if (this.pushTimer) clearTimeout(this.pushTimer);
+    this.syncStatus = 'saving';
+    this.pushTimer = setTimeout(() => void this.pushToServer(), delay);
+  }
+
+  private async pushToServer(keepalive = false): Promise<void> {
+    this.pushTimer = null;
+    try {
+      const res = await fetch(PROGRESS_API, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: this.collectBackupData() }),
+        keepalive,
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!this.pushTimer) this.syncStatus = 'file';
+    } catch {
+      this.syncStatus = 'error';
+    }
+  }
+
+  private flushPush(): void {
+    if (!this.pushTimer) return;
+    clearTimeout(this.pushTimer);
+    void this.pushToServer(true);
+  }
+
   // ---------- Sao lưu tiến độ ra file JSON ----------
 
   private backupKeys(): string[] {
@@ -354,13 +471,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
   /** Tải file JSON chứa từ đã thuộc, unit đã xong và từ cần ôn của cả 2 sách. */
   exportProgressJson(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    const data: Record<string, unknown> = {};
-    for (const key of this.backupKeys()) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw) data[key] = JSON.parse(raw);
-      } catch { /* bỏ qua key lỗi */ }
-    }
+    const data = this.collectBackupData();
     const payload = { app: 'viu-practice', version: 1, exportedAt: new Date().toISOString(), data };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -388,25 +499,12 @@ export class DocsPageComponent implements OnInit, OnDestroy {
       for (const key of this.backupKeys()) {
         const incoming = data[key];
         if (!incoming || typeof incoming !== 'object') continue;
-        const raw = localStorage.getItem(key);
-        const current = raw ? JSON.parse(raw) : {};
-        let merged: Record<string, unknown>;
-        if (key.endsWith('-review') || key === ENGHUB_DONE_KEY) {
-          merged = { ...current, ...incoming };
-        } else {
-          merged = {
-            ...current,
-            ...incoming,
-            known: { ...(current.known ?? {}), ...(incoming.known ?? {}) },
-            learned: { ...(current.learned ?? {}), ...(incoming.learned ?? {}) },
-            rev: { ...(current.rev ?? {}), ...(incoming.rev ?? {}) },
-          };
-        }
-        localStorage.setItem(key, JSON.stringify(merged));
+        this.mergeIntoLocal(key, incoming);
         count++;
       }
       this.loadStorageState();
       this.rebuildSession();
+      this.schedulePush();
       this.backupMessage = `✓ Đã nhập ${count} mục từ file`;
     } catch (e) {
       this.backupMessage = '✕ Lỗi nhập file: ' + (e instanceof Error ? e.message : String(e));
@@ -464,6 +562,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     if (!this.showOriginal) {
       // Refresh localStorage in case the user marked units/words inside the original ViU_1.html iframe
       this.loadStorageState();
+      this.schedulePush();
     }
   }
 
@@ -1110,6 +1209,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) return;
     try {
       localStorage.setItem(this.book.storageKey + '-review', JSON.stringify(this.reviewWords));
+      this.schedulePush();
     } catch {
       // Ignore storage quota errors
     }
@@ -1119,6 +1219,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) return;
     try {
       localStorage.setItem(this.book.storageKey, JSON.stringify(this.storage));
+      this.schedulePush();
     } catch {
       // Ignore storage quota errors
     }
@@ -1136,6 +1237,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
         delete done[key];
       }
       localStorage.setItem(ENGHUB_DONE_KEY, JSON.stringify(done));
+      this.schedulePush();
     } catch {
       // Ignore
     }
