@@ -23,7 +23,7 @@ body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
 @media(max-width:560px){.tabs{flex-wrap:wrap;overflow:visible}.tab{flex-shrink:1}.controls .shuffle{width:auto;padding:9px 12px;white-space:nowrap}.intro{padding-top:23px}.card-action-row .grade-buttons{min-width:140px}}
 
 :root{--green:#c0442e;--navy:#24483b;--red:#c0442e;--red-soft:#fce5dc} .flashcard{background:#24483b;color:#fff} .flashcard.flipped{background:#fff;color:var(--ink)} .topic.active,.topic.active .topic-index{color:#a83122} .grade-known,.grade-known:hover{background:#23694e;color:white;border-color:#23694e}.progress-fill,.bar div{background:#23694e}.stat.emphasis strong,.practice-metric.ok strong{color:#23694e}.practice-metric.review strong{color:#c0442e}.button.primary,.flip-button{background:#c0442e;color:#fff;border-color:#c0442e}.button.primary:hover,.flip-button:hover{background:#a83122}.feedback:not(.warn):not(.bad){border-color:#23694e}.grammar-card .formula{background:#fbe8dd;color:#8c2f20}.pill.b1p{background:#f8e2ca;color:#815323}.pill.a2{background:#e8f0e8;color:#315c45}.pill.b1{background:#fce5dc;color:#9a321f}
-</style></head><body><svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg"><defs>
+</style><link rel="stylesheet" href="talk-focus.css"></head><body><svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-pizza" viewBox="0 0 24 24"><path d="m5 3 15 6-11 12L5 3Z M5 3c5-1 12 1 15 6l-2 2C14 7 9 5 6 6"/><circle cx="10" cy="10" r="1.2"/><circle cx="11" cy="15" r="1"/><circle cx="14.5" cy="11.5" r=".8"/></symbol>
 <symbol id="i-volume" viewbox="0 0 24 24"><path d="m11 5-6 4H2v6h3l6 4V5Z"></path><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path></symbol>
 <symbol id="i-search" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></symbol>
@@ -84,4 +84,4 @@ $('main').addEventListener('click',e=>{const card=e.target.closest('#flashcard')
 $('main').addEventListener('keydown',e=>{if(e.target.id==='flashcard'&&e.key==='Enter'){e.preventDefault();action('flip')}});
 render();
 
-</script></body></html>
+</script><script src="talk-focus.js"></script></body></html>

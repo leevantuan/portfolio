@@ -25,7 +25,7 @@ body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
 :root{--green:#26715a;--navy:#17473a;--red:#26715a;--red-soft:#dff0e3} .flashcard{background:#17473a;color:#fff} .flashcard.flipped{background:#fff;color:var(--ink)} .topic.active,.topic.active .topic-index{color:#1d5845} .grade-known,.grade-known:hover{background:#23694e;color:white;border-color:#23694e}.progress-fill,.bar div{background:#23694e}.stat.emphasis strong,.practice-metric.ok strong{color:#23694e}.practice-metric.review strong{color:#26715a}.button.primary,.flip-button{background:#26715a;color:#fff;border-color:#26715a}.button.primary:hover,.flip-button:hover{background:#1d5845}.feedback:not(.warn):not(.bad){border-color:#23694e}.grammar-card .formula{background:#dff0e3;color:#1d5845}.pill.b1p{background:#f8e2ca;color:#815323}.pill.a2{background:#e8f0e8;color:#315c45}.pill.b1{background:#dff0e3;color:#1d5845}
 
 :root{--bg:#f0f6ef;--paper:#fff;--ink:#263139;--muted:#657079;--green:#26715a;--red:#26715a;--navy:#17473a;--red-soft:#dff0e3;--soft:#dff0e3;--line:#bfdfcd}.flashcard{background:#17473a}.hero{background:#17473a}.topic.active .topic-count{background:#bfdfcd;color:#1d5845}.topic.active,.topic.active .topic-index{color:#1d5845}.pill.b1{background:#dff0e3;color:#1d5845}.grammar-card .formula,.lesson-part b{color:#1d5845}.brand-icon{background:#26715a;transform:none}.header-actions{flex-shrink:0}.brand-title{overflow-wrap:anywhere}.original{border-color:#26715a}.card-meta .card-type,.flashcard:not(.flipped) .card-hint{color:#e0e8ed}.tab.active{color:#1d5845}
-@media(max-width:560px){.brand-title{font-size:19px}.stats{flex-wrap:wrap}.tab{white-space:normal}.card-main{font-size:25px}}</style></head><body><svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg"><defs>
+@media(max-width:560px){.brand-title{font-size:19px}.stats{flex-wrap:wrap}.tab{white-space:normal}.card-main{font-size:25px}}</style><link rel="stylesheet" href="talk-focus.css"></head><body><svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-topic" viewBox="0 0 24 24"><path d="M5 8h14v13H5zM9 8V5h6v3M8 12h8M8 16h5"/></symbol>
 <symbol id="i-volume" viewbox="0 0 24 24"><path d="m11 5-6 4H2v6h3l6 4V5Z"></path><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path></symbol>
 <symbol id="i-search" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></symbol>
@@ -88,4 +88,4 @@ $('main').addEventListener('keydown',e=>{if(e.target.id==='flashcard'&&e.key==='
 render();
 
 
-</script></body></html>
+</script><script src="talk-focus.js"></script></body></html>

@@ -1,0 +1,59 @@
+/* ===== Talk · Focus layout (dùng chung cho các bài flashcard: cafe, pizza, barber, florist, library, gym-*) =====
+ * Màn hình cố định: thanh chọn Chủ đề / Chế độ ở trên, chỉ phần nội dung bên dưới được cuộn.
+ * Chỉ áp dụng khi talk-focus.js gắn class "tf" lên <html>. Mobile first.
+ */
+html.tf{--tf-px:max(12px,calc((100% - 960px)/2))}
+html.tf,html.tf body{height:100%;overflow:hidden}
+html.tf body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+
+/* header gọn; khi nhúng trong Study Hub thì ẩn (Hub đã có thanh tiêu đề + nút quay lại) */
+html.tf .header{flex:none}
+html.tf .header-inner{min-height:52px;gap:8px}
+html.tf .brand{gap:9px}
+html.tf .brand-icon{width:32px;height:32px;border-radius:9px}
+html.tf .brand-icon svg{width:20px;height:20px}
+html.tf .brand-title{font-size:18px}
+html.tf .brand-caption{display:none}
+html.tf .header-actions .button{min-height:36px;padding:7px 10px}
+html.tf.tf-embed .header{display:none}
+
+/* bỏ phần giới thiệu, sidebar chủ đề, tip, footer — chỉ giữ chỗ học */
+html.tf .intro,html.tf .sidebar,html.tf .study-tip,html.tf .footnote,html.tf #nav,html.tf #extraNav{display:none!important}
+html.tf main.wrap{flex:1;min-height:0;display:flex;flex-direction:column;max-width:none;width:100%;margin:0;padding:0}
+html.tf .app-layout{flex:1;min-height:0;display:flex;align-items:stretch;padding:0;gap:0;grid-template-columns:none;overflow:hidden}
+html.tf .study-area{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+
+/* thanh chọn cố định */
+html.tf .tf-bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px var(--tf-px);background:var(--paper,#fff);border-bottom:1px solid var(--line,#e5e5e5)}
+html.tf .tf-sel{position:relative;flex:1 1 0;min-width:0}
+html.tf .tf-sel select{appearance:none;-webkit-appearance:none;width:100%;height:40px;margin:0;padding:15px 28px 2px 11px;border:1px solid var(--line,#e5e5e5);border-radius:10px;background:#fff;color:var(--ink,#111);font-size:14px;font-weight:650;line-height:1.2;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;cursor:pointer}
+html.tf .tf-sel::before{content:attr(data-cap);position:absolute;left:12px;top:4px;font-size:9.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#777);pointer-events:none}
+html.tf .tf-sel::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid var(--muted,#777);border-bottom:2px solid var(--muted,#777);transform:rotate(45deg);pointer-events:none}
+html.tf .tf-sel select:focus-visible{outline:2px solid var(--red,#111);outline-offset:1px}
+html.tf .tf-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--line,#e5e5e5);border-radius:10px;background:#fff;color:var(--ink,#111);font-weight:750}
+html.tf .tf-ic svg{width:18px;height:18px}
+html.tf .tf-ic.on{background:var(--red-soft,#f4f4f5);border-color:transparent;color:var(--red,#111)}
+
+/* ô tìm kiếm: chỉ hiện khi bấm nút kính lúp (hoặc đang có từ khoá) */
+html.tf .toolbar{flex:none;margin:0;padding:8px var(--tf-px) 0}
+html.tf .toolbar.tf-hide{display:none}
+html.tf .toolbar .search{max-width:none;width:100%;min-width:0;flex:1}
+
+/* chỉ vùng này cuộn */
+html.tf #main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px var(--tf-px) calc(28px + env(safe-area-inset-bottom))}
+
+/* bộ lọc trong nội dung: gọn 1 hàng */
+html.tf #main .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px;align-items:end;margin:0 0 12px}
+html.tf #main .controls .control-spacer{display:none}
+html.tf #main .controls .field{min-width:0}
+html.tf #main .controls .field label{font-size:10.5px}
+html.tf #main .controls select,html.tf #main .controls input{width:100%;min-width:0;height:38px;font-size:13px;padding-top:0;padding-bottom:0}
+html.tf #main .controls .button{min-height:38px;padding:7px 10px}
+
+@media(min-width:768px){
+ html.tf .tf-bar{gap:10px;padding-top:10px;padding-bottom:10px}
+ html.tf .tf-sel{flex:0 1 300px}
+ html.tf .tf-bar .tf-gap{flex:1}
+ html.tf #main{padding-top:16px}
+ html.tf #main .controls{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
