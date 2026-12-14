@@ -7,7 +7,7 @@
  *   #/docs/a1-a2           → checklist A1 - A2 (lộ trình 14 ngày)
  *   #/docs/a1-a2/notes     → Lưu ý học (Writing Checklist, Word Family…)
  *   #/docs/improve[/l1|l2|cards] → Introduce Yourself · Writing giới thiệu bản thân + flashcard (hub-improve.js)
- *   #/conversation[/<file>] → Conversation: trang bìa + mở bài full màn hình (hub-conversation.js)
+ *   #/talk[/<file>]        → Talk · Conversation: trang bìa + mở bài full màn hình (hub-conversation.js)
  * Dữ liệu checklist: /data/a1-a2-checklist.json
  * Tiến độ: localStorage 'a1a2-checklist-progress-v1' (dùng chung với trang Angular /a1-a2).
  */
@@ -86,7 +86,8 @@
   function route() {
     var h = location.hash || '';
     var p = h.slice(2).replace(/\/+$/, '');
-    if (/^conversation(\/[\w-]+)?$/.test(p)) return { name: 'conv', path: '/' + p, sub: p };
+    if (/^conversation(\/|$)/.test(p)) { location.replace('#/talk' + p.slice(12)); return { name: 'conv', path: '/talk', sub: 'talk' }; } // link cũ
+    if (/^talk(\/[\w-]+)?$/.test(p)) return { name: 'conv', path: '/' + p, sub: p };
     if (h.indexOf('#/docs') !== 0) return { name: 'home' };
     var mv = /^docs\/viu([12])(?:\/u(\d+))?$/.exec(p);
     if (mv) return { name: 'viu' + mv[1], path: '/docs/viu' + mv[1], unit: mv[2] ? +mv[2] : null };
@@ -103,7 +104,7 @@
     vHome.hidden = docs; vDocs.hidden = !docs;
     tocHome.hidden = docs; tocDocs.hidden = !docs;
     $$('[data-nav]').forEach(function (a) {
-      var on = a.getAttribute('data-nav') === (r.name === 'conv' ? 'conversation' : docs ? 'docs' : 'home');
+      var on = a.getAttribute('data-nav') === (r.name === 'conv' ? 'talk' : docs ? 'docs' : 'home');
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });

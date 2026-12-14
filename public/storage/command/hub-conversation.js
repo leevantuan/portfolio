@@ -1,7 +1,7 @@
 /* ===== Study Hub · Conversation =====
  * Hash routes (được hub-docs.js gọi tới):
- *   #/conversation          → trang bìa: danh sách các bài hội thoại dạng bìa sách
- *   #/conversation/<file>   → mở bài full màn hình (iframe /conversation/<file>.html), nút ← quay lại trang bìa
+ *   #/talk                  → trang bìa: danh sách các bài hội thoại dạng bìa sách
+ *   #/talk/<file>           → mở bài full màn hình (iframe /conversation/<file>.html), nút ← quay lại trang bìa
  * Danh sách bài: /conversation/conversations.json
  */
 (function () {
@@ -19,7 +19,7 @@
 
   function items() { return data && Array.isArray(data.items) ? data.items.filter(function (x) { return x && /^[\w-]+$/.test(x.file || ''); }) : []; }
   function find(file) { return items().filter(function (x) { return x.file === file; })[0] || null; }
-  function fileOf(sub) { var m = /^conversation\/([\w-]+)$/.exec(sub || ''); return m ? m[1] : null; }
+  function fileOf(sub) { var m = /^talk\/([\w-]+)$/.exec(sub || ''); return m ? m[1] : null; }
 
   function ensureData() {
     if (data || loadErr) return Promise.resolve();
@@ -36,7 +36,7 @@
   function fillNav() {
     var box = document.getElementById('cvNav'); if (!box) return;
     box.innerHTML = items().map(function (x) {
-      return '<a class="ix-link" href="#/conversation/' + x.file + '" data-r="/conversation/' + x.file + '"><span class="ix-li"><span class="cv-ni" aria-hidden="true">' + esc(x.icon || '•') + '</span><span>' + esc(x.title) + '</span></span></a>';
+      return '<a class="ix-link" href="#/talk/' + x.file + '" data-r="/talk/' + x.file + '"><span class="ix-li"><span class="cv-ni" aria-hidden="true">' + esc(x.icon || '•') + '</span><span>' + esc(x.title) + '</span></span></a>';
     }).join('');
     $$('[data-cv="count"]').forEach(function (el) { el.textContent = items().length + ' bài'; });
     var h = location.hash || '';
@@ -58,7 +58,7 @@
     full.setAttribute('data-file', x.file);
     full.innerHTML =
       '<div class="cv-bar">' +
-        '<a class="cv-back" href="#/conversation" aria-label="Quay lại danh sách Conversation"><svg class="m-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>Conversation</span></a>' +
+        '<a class="cv-back" href="#/talk" aria-label="Quay lại danh sách Conversation"><svg class="m-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>Conversation</span></a>' +
         '<div class="cv-bt"><b>' + esc(x.title) + '</b><small>No. ' + no(idx) + ' · ' + esc(x.level || '') + '</small></div>' +
         '<a class="cv-ext" href="' + src + '" target="_blank" rel="noopener" title="Mở ở tab mới" aria-label="Mở ở tab mới"><svg class="m-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>' +
       '</div>' +
@@ -76,7 +76,7 @@
     if (loadErr) return out + '<div class="card dv-hero"><p>' + esc(loadErr) + '</p></div>';
     if (!list.length) return out + '<div class="card dv-hero"><p>Chưa có bài hội thoại nào.</p></div>';
     return out + '<div class="cv-shelf">' + list.map(function (x, i) {
-      return '<a class="cv-book" href="#/conversation/' + x.file + '" style="--tone:' + tone(x.tone) + '">' +
+      return '<a class="cv-book" href="#/talk/' + x.file + '" style="--tone:' + tone(x.tone) + '">' +
         '<span class="cv-top"><span class="cv-no">No. ' + no(i) + '</span><span class="cv-tag">' + esc(x.tag || '') + '</span></span>' +
         '<span class="cv-ic" aria-hidden="true">' + esc(x.icon || '') + '</span>' +
         '<span class="cv-name"><b>' + esc(x.title) + '</b><small>' + esc(x.vi || '') + '</small></span>' +
@@ -87,7 +87,7 @@
 
   function tocFor() {
     return '<div class="toc-hd">Conversation</div><div class="toc">' + items().map(function (x, i) {
-      return '<a href="#/conversation/' + x.file + '">' + no(i) + ' · ' + esc(x.title) + '</a>';
+      return '<a href="#/talk/' + x.file + '">' + no(i) + ' · ' + esc(x.title) + '</a>';
     }).join('') + '</div>';
   }
 
@@ -105,7 +105,7 @@
     var f = fileOf(sub), x = f && find(f);
     if (x) { open(x, items().indexOf(x)); document.title = title(sub) + ' · Study Hub'; }
     else close();
-    if (f && !x) { location.replace('#/conversation'); return; }
+    if (f && !x) { location.replace('#/talk'); return; }
     if (!x || !vDocs.querySelector('.cv-shelf')) {
       vDocs.innerHTML = viewCover();
       tocDocs.innerHTML = tocFor();
@@ -113,7 +113,7 @@
     }
   }
 
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && full) location.hash = '#/conversation'; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && full) location.hash = '#/talk'; });
 
   window.HubConversation = { render: render, title: title, close: close, preload: function () { return ensureData(); } };
   ensureData();
