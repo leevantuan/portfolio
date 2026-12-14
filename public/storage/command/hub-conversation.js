@@ -1,0 +1,120 @@
+/* ===== Study Hub · Conversation =====
+ * Hash routes (được hub-docs.js gọi tới):
+ *   #/conversation          → trang bìa: danh sách các bài hội thoại dạng bìa sách
+ *   #/conversation/<file>   → mở bài full màn hình (iframe /conversation/<file>.html), nút ← quay lại trang bìa
+ * Danh sách bài: /conversation/conversations.json
+ */
+(function () {
+  'use strict';
+  var DATA_URL = '/conversation/conversations.json';
+  var BASE = '/conversation/';
+
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function tone(t) { return /^#[0-9a-fA-F]{3,8}$/.test(t || '') ? t : '#E4E4E7'; }
+  function no(i) { return (i < 9 ? '0' : '') + (i + 1); }
+
+  var data = null, loadErr = '', loading = null;
+  var full = null; // overlay element khi đang mở 1 bài
+
+  function items() { return data && Array.isArray(data.items) ? data.items.filter(function (x) { return x && /^[\w-]+$/.test(x.file || ''); }) : []; }
+  function find(file) { return items().filter(function (x) { return x.file === file; })[0] || null; }
+  function fileOf(sub) { var m = /^conversation\/([\w-]+)$/.exec(sub || ''); return m ? m[1] : null; }
+
+  function ensureData() {
+    if (data || loadErr) return Promise.resolve();
+    if (!loading) {
+      loading = fetch(DATA_URL, { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) { data = j; fillNav(); })
+        .catch(function (e) { loadErr = 'Không tải được ' + DATA_URL + ' (' + e.message + ').'; });
+    }
+    return loading;
+  }
+
+  // ---------- sidebar ----------
+  function fillNav() {
+    var box = document.getElementById('cvNav'); if (!box) return;
+    box.innerHTML = items().map(function (x) {
+      return '<a class="ix-link" href="#/conversation/' + x.file + '" data-r="/conversation/' + x.file + '"><span class="ix-li"><span class="cv-ni" aria-hidden="true">' + esc(x.icon || '•') + '</span><span>' + esc(x.title) + '</span></span></a>';
+    }).join('');
+    $$('[data-cv="count"]').forEach(function (el) { el.textContent = items().length + ' bài'; });
+    var h = location.hash || '';
+    $$('#cvNav [data-r]').forEach(function (a) { a.classList.toggle('cur', '#' + a.getAttribute('data-r') === h); });
+  }
+
+  // ---------- full screen ----------
+  function close() {
+    if (full) { full.remove(); full = null; }
+    document.body.classList.remove('cv-full');
+  }
+
+  function open(x, idx) {
+    var src = BASE + x.file + '.html';
+    if (full && full.getAttribute('data-file') === x.file) return;
+    close();
+    full = document.createElement('div');
+    full.className = 'cv-full';
+    full.setAttribute('data-file', x.file);
+    full.innerHTML =
+      '<div class="cv-bar">' +
+        '<a class="cv-back" href="#/conversation" aria-label="Quay lại danh sách Conversation"><svg class="m-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>Conversation</span></a>' +
+        '<div class="cv-bt"><b>' + esc(x.title) + '</b><small>No. ' + no(idx) + ' · ' + esc(x.level || '') + '</small></div>' +
+        '<a class="cv-ext" href="' + src + '" target="_blank" rel="noopener" title="Mở ở tab mới" aria-label="Mở ở tab mới"><svg class="m-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>' +
+      '</div>' +
+      '<iframe src="' + src + '" title="' + esc(x.title) + '"></iframe>';
+    document.body.appendChild(full);
+    document.body.classList.add('cv-full');
+  }
+
+  // ---------- views ----------
+  function viewCover() {
+    var list = items();
+    var out = '<nav class="dv-crumb"><a href="index.html#ix-top">Trang chủ</a><span>/</span><span style="color:#111">Conversation</span></nav>' +
+      '<section class="card cv-title m-grid-surface"><div class="pill"><i></i><span>Conversation · ' + list.length + ' bài hội thoại</span></div>' +
+      '<h1>Conversation</h1><p>Mỗi bài là một tình huống thực tế: thẻ câu nói theo 3 cấp độ, nghe – nói – luyện tập. Chọn một cuốn để mở toàn màn hình, bấm <b>← Conversation</b> để quay lại kệ sách.</p></section>';
+    if (loadErr) return out + '<div class="card dv-hero"><p>' + esc(loadErr) + '</p></div>';
+    if (!list.length) return out + '<div class="card dv-hero"><p>Chưa có bài hội thoại nào.</p></div>';
+    return out + '<div class="cv-shelf">' + list.map(function (x, i) {
+      return '<a class="cv-book" href="#/conversation/' + x.file + '" style="--tone:' + tone(x.tone) + '">' +
+        '<span class="cv-top"><span class="cv-no">No. ' + no(i) + '</span><span class="cv-tag">' + esc(x.tag || '') + '</span></span>' +
+        '<span class="cv-ic" aria-hidden="true">' + esc(x.icon || '') + '</span>' +
+        '<span class="cv-name"><b>' + esc(x.title) + '</b><small>' + esc(x.vi || '') + '</small></span>' +
+        '<span class="cv-foot"><span class="cv-lv">' + esc(x.level || '') + '</span><span class="cv-go" aria-hidden="true">→</span></span>' +
+      '</a>';
+    }).join('') + '</div>';
+  }
+
+  function tocFor() {
+    return '<div class="toc-hd">Conversation</div><div class="toc">' + items().map(function (x, i) {
+      return '<a href="#/conversation/' + x.file + '">' + no(i) + ' · ' + esc(x.title) + '</a>';
+    }).join('') + '</div>';
+  }
+
+  function title(sub) {
+    var x = find(fileOf(sub));
+    return x ? x.title + ' · Conversation' : 'Conversation';
+  }
+
+  function render(sub, vDocs, tocDocs, keepScroll, rerender) {
+    if (!data && !loadErr) {
+      vDocs.innerHTML = '<div class="card dv-hero"><p>Đang tải danh sách Conversation…</p></div>';
+      ensureData().then(function () { rerender(false); });
+      return;
+    }
+    var f = fileOf(sub), x = f && find(f);
+    if (x) { open(x, items().indexOf(x)); document.title = title(sub) + ' · Study Hub'; }
+    else close();
+    if (f && !x) { location.replace('#/conversation'); return; }
+    if (!x || !vDocs.querySelector('.cv-shelf')) {
+      vDocs.innerHTML = viewCover();
+      tocDocs.innerHTML = tocFor();
+      if (!x && !keepScroll) window.scrollTo(0, 0);
+    }
+  }
+
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && full) location.hash = '#/conversation'; });
+
+  window.HubConversation = { render: render, title: title, close: close, preload: function () { return ensureData(); } };
+  ensureData();
+})();

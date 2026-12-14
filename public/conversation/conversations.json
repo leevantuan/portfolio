@@ -1,0 +1,14 @@
+{
+  "title": "Conversation",
+  "note": "Thêm bài mới: bỏ file .html vào /conversation rồi thêm 1 dòng vào items (file = tên file, không có .html).",
+  "items": [
+    { "file": "cafe", "title": "At the Cafe", "vi": "Gọi đồ uống ở quán cà phê", "level": "A2 · B1 · B1+", "tag": "Đời sống", "icon": "☕", "tone": "#E9DFD3" },
+    { "file": "pizza", "title": "Pizza Talk", "vi": "Đặt và gọi pizza", "level": "A2 · B1 · B1+", "tag": "Đời sống", "icon": "🍕", "tone": "#F1DCCF" },
+    { "file": "barber", "title": "Barber Talk", "vi": "Cắt tóc ở tiệm", "level": "A2 · B1 · B1+", "tag": "Dịch vụ", "icon": "💈", "tone": "#D9E2EC" },
+    { "file": "florist", "title": "Florist Talk", "vi": "Mua hoa ở tiệm hoa", "level": "A2 · B1 · B1+", "tag": "Dịch vụ", "icon": "💐", "tone": "#EBDCE3" },
+    { "file": "library", "title": "Library Talk", "vi": "Mượn sách ở thư viện", "level": "A2 · B1 · B1+", "tag": "Học tập", "icon": "📚", "tone": "#DDE5D8" },
+    { "file": "gym-membership", "title": "Gym Membership", "vi": "Đăng ký thành viên phòng gym", "level": "A2 · B1 · B1+", "tag": "Sức khoẻ", "icon": "🏋️", "tone": "#E2E0EE" },
+    { "file": "gym-workout", "title": "Workout Talk", "vi": "Tập luyện ở phòng gym", "level": "A2 · B1 · B1+", "tag": "Sức khoẻ", "icon": "💪", "tone": "#DCE8E6" },
+    { "file": "it-leader", "title": "IT Leader Role-play", "vi": "Đóng vai trưởng nhóm IT", "level": "A2 · B1+", "tag": "Công việc", "icon": "💼", "tone": "#E4E4E7" }
+  ]
+}

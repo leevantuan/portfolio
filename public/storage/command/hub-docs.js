@@ -7,6 +7,7 @@
  *   #/docs/a1-a2           → checklist A1 - A2 (lộ trình 14 ngày)
  *   #/docs/a1-a2/notes     → Lưu ý học (Writing Checklist, Word Family…)
  *   #/docs/improve[/l1|l2|cards] → Introduce Yourself · Writing giới thiệu bản thân + flashcard (hub-improve.js)
+ *   #/conversation[/<file>] → Conversation: trang bìa + mở bài full màn hình (hub-conversation.js)
  * Dữ liệu checklist: /data/a1-a2-checklist.json
  * Tiến độ: localStorage 'a1a2-checklist-progress-v1' (dùng chung với trang Angular /a1-a2).
  */
@@ -84,8 +85,9 @@
   // ---------- routing ----------
   function route() {
     var h = location.hash || '';
-    if (h.indexOf('#/docs') !== 0) return { name: 'home' };
     var p = h.slice(2).replace(/\/+$/, '');
+    if (/^conversation(\/[\w-]+)?$/.test(p)) return { name: 'conv', path: '/' + p, sub: p };
+    if (h.indexOf('#/docs') !== 0) return { name: 'home' };
     var mv = /^docs\/viu([12])(?:\/u(\d+))?$/.exec(p);
     if (mv) return { name: 'viu' + mv[1], path: '/docs/viu' + mv[1], unit: mv[2] ? +mv[2] : null };
     if (/^docs\/vocab-100(\/d\/\d+)?$/.test(p)) return { name: 'v100', path: '/docs/vocab-100', sub: p };
@@ -101,7 +103,7 @@
     vHome.hidden = docs; vDocs.hidden = !docs;
     tocHome.hidden = docs; tocDocs.hidden = !docs;
     $$('[data-nav]').forEach(function (a) {
-      var on = a.getAttribute('data-nav') === (docs ? 'docs' : 'home');
+      var on = a.getAttribute('data-nav') === (r.name === 'conv' ? 'conversation' : docs ? 'docs' : 'home');
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -109,7 +111,7 @@
       var k = a.getAttribute('data-r');
       a.classList.toggle('cur', docs ? k === r.path : k === 'home');
     });
-    var tt = r.name === 'improve' && window.HubImprove ? window.HubImprove.title(r.sub) : r.name === 'v100' && window.HubVocab100 ? window.HubVocab100.title(r.sub) : { docs: 'Docs', viu1: 'Vocabulary In Use - 01', viu2: 'Vocabulary In Use - 02', plan: 'A1 - A2', notes: 'A1 - A2 · Lưu ý học' }[r.name];
+    var tt = r.name === 'conv' && window.HubConversation ? window.HubConversation.title(r.sub) : r.name === 'improve' && window.HubImprove ? window.HubImprove.title(r.sub) : r.name === 'v100' && window.HubVocab100 ? window.HubVocab100.title(r.sub) : { docs: 'Docs', viu1: 'Vocabulary In Use - 01', viu2: 'Vocabulary In Use - 02', plan: 'A1 - A2', notes: 'A1 - A2 · Lưu ý học' }[r.name];
     document.title = docs ? (tt + ' · Study Hub') : 'Study Hub · English & Cisco';
   }
 
@@ -117,6 +119,12 @@
     var r = route();
     var wasDocs = document.body.classList.contains('ix-docs');
     setChrome(r);
+    if (r.name !== 'conv' && window.HubConversation) window.HubConversation.close();
+    if (r.name === 'conv') {
+      if (window.HubConversation) window.HubConversation.render(r.sub, vDocs, tocDocs, keepScroll, render);
+      else vDocs.innerHTML = '<div class="card dv-hero"><p>Thiếu hub-conversation.js.</p></div>';
+      return;
+    }
     if (r.name === 'home') {
       // anchor (#ix-en…) bị bỏ qua khi vHome đang ẩn → cuộn lại sau khi hiện
       var tg = wasDocs && location.hash && document.getElementById(location.hash.slice(1));
@@ -153,18 +161,13 @@
   }
 
   function viewDocsHome() {
-    var t = data ? totals() : { done: 0, total: 0, pct: 0, days: 0 };
     return crumb([['Docs']]) +
       '<section class="card dv-hero m-grid-surface"><div class="pill"><i></i><span>Docs · Practice Studio</span></div>' +
-      '<h1>Docs · Practice Studio</h1><p>Tài liệu luyện tập kèm UI làm bài: Vocabulary In Use (ViU 1, ViU 2), lộ trình từ vựng 100 ngày và checklist lộ trình ngữ pháp + Writing A1 → A2.</p></section>' +
+      '<h1>Docs · Practice Studio</h1><p>Tài liệu luyện tập kèm UI làm bài: Vocabulary In Use (ViU 1, ViU 2), lộ trình từ vựng 100 ngày và bài Writing Introduce Yourself.</p></section>' +
       '<div class="dv-grid">' +
       '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">ViU</span><span><h2>Vocabulary In Use - 01</h2><p style="font-size:12px;color:var(--m-t3)">Elementary · 60 Unit · 1.224 mục từ</p></span></div>' +
       '<p>Xem file gốc ViU_1 ngay trong Hub, hoặc mở Practice UI để làm quiz, flashcard và đánh dấu từ đã thuộc.</p>' +
       '<div class="hb"><a class="bp" href="#/docs/viu1"><span>Xem file gốc</span><span>→</span></a><a class="bs" href="/docs"><span>Practice UI</span><span>↗</span></a></div></article>' +
-      '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">A2</span><span><h2>A1 - A2 · Checklist 14 ngày</h2><p style="font-size:12px;color:var(--m-t3)">Ngữ pháp + Writing cho IT Support</p></span></div>' +
-      '<p>Lộ trình rút gọn từ 30 ngày xuống 14 ngày, mỗi ngày học xong viết áp dụng ngay. Có remark, ghi chú và Writing Checklist.</p>' +
-      '<div class="hp" style="margin:0"><div class="pbar"><i style="width:' + t.pct + '%"></i></div><div class="hpt"><span>' + t.done + '/' + t.total + ' mục · ' + t.days + '/14 ngày</span><span>' + t.pct + '%</span></div></div>' +
-      '<div class="hb"><a class="bp" href="#/docs/a1-a2"><span>Mở lộ trình</span><span>→</span></a><a class="bs" href="#/docs/a1-a2/notes"><span>Lưu ý học</span></a></div></article>' +
       '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">ViU</span><span><h2>Vocabulary In Use - 02</h2><p style="font-size:12px;color:var(--m-t3)">Pre-intermediate &amp; Intermediate · 100 Unit</p></span></div>' +
       '<p>Cùng format ViU 1: thẻ từ có IPA + nghĩa + ví dụ, timeline, luyện tập, lịch ôn. Ví dụ tự soạn theo ngữ cảnh công việc IT &amp; đời sống.</p>' +
       '<div class="hb"><a class="bp" href="#/docs/viu2"><span>Xem file gốc</span><span>→</span></a><a class="bs" href="/docs?book=2"><span>Practice UI</span><span>↗</span></a></div></article>' +
@@ -324,7 +327,7 @@
         return '<a data-go="nt-' + (i + 1) + '">' + (i + 1) + '. ' + esc(s.title) + '</a>';
       }).join('') + '</div>' + box;
     }
-    return '<div class="toc-hd">Docs</div><div class="toc"><a href="#/docs/viu1">Vocabulary In Use - 01</a><a href="#/docs/viu2">Vocabulary In Use - 02</a><a href="#/docs/vocab-100">Từ vựng 100 ngày</a><a href="#/docs/a1-a2">A1 - A2 · Lộ trình</a><a href="#/docs/a1-a2/notes">A1 - A2 · Lưu ý học</a></div>';
+    return '<div class="toc-hd">Docs</div><div class="toc"><a href="#/docs/viu1">Vocabulary In Use - 01</a><a href="#/docs/viu2">Vocabulary In Use - 02</a><a href="#/docs/vocab-100">Từ vựng 100 ngày</a><a href="#/docs/improve">Introduce Yourself</a></div>';
   }
 
   // ---------- actions ----------
