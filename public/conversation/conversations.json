@@ -10,6 +10,7 @@
     { "file": "gym-membership", "title": "Gym Membership", "vi": "Đăng ký thành viên phòng gym", "level": "A2 · B1 · B1+", "tag": "Sức khoẻ", "icon": "🏋️", "tone": "#E2E0EE" },
     { "file": "gym-workout", "title": "Workout Talk", "vi": "Tập luyện ở phòng gym", "level": "A2 · B1 · B1+", "tag": "Sức khoẻ", "icon": "💪", "tone": "#DCE8E6" },
     { "file": "it-leader", "title": "IT Leader Role-play", "vi": "Đóng vai trưởng nhóm IT", "level": "A2 · B1+", "tag": "Công việc", "icon": "💼", "tone": "#E4E4E7" },
-    { "file": "interview", "title": "IT Job Interview", "vi": "Phỏng vấn xin việc IT", "level": "A2 · B1 · B1+", "tag": "Công việc", "icon": "🎤", "tone": "#E6E1D6" }
+    { "file": "interview", "title": "IT Job Interview", "vi": "Phỏng vấn xin việc IT", "level": "A2 · B1 · B1+", "tag": "Công việc", "icon": "🎤", "tone": "#E6E1D6" },
+    { "file": "intern", "title": "The Intern", "vi": "Từ vựng phim The Intern · 2.490 mục có IPA", "level": "A2 · B1 · B1+", "tag": "Phim", "icon": "🎬", "tone": "#DDE3EA" }
   ]
 }

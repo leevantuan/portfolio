@@ -1,6 +1,7 @@
 // Server lưu tiến độ Practice UI (từ đã thuộc / cần ôn / unit đã xong).
 //   GET  /api/progress  -> { app, version, updatedAt, data } hoặc 404 nếu chưa có dữ liệu
 //   PUT  /api/progress  -> body { data }, ghi đè
+//   GET/PUT /api/progress/intern -> tiến độ bài Talk "The Intern" (từ đã nhớ + đang học tới đâu), lưu riêng
 //   GET  /healthz       -> { ok, store }  (health check cho Render)
 // Nơi lưu (server/progress-store.mjs): Neon nếu có DATABASE_URL, Redis nếu có env Upstash,
 // không thì file data/viu-progress.json (chạy local bằng `npm start`).
@@ -13,6 +14,11 @@ import { buildDoc, getStore, safeError } from './progress-store.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const PROGRESS_FILE = resolve(ROOT, 'data', 'viu-progress.json');
+/** Các bản ghi tiến độ: đường dẫn API -> khoá trong Neon/Redis, file local, tên app. */
+const DOCS = {
+  '/api/progress': { key: 'viu-progress', file: PROGRESS_FILE, app: 'viu-practice' },
+  '/api/progress/intern': { key: 'intern-progress', file: resolve(ROOT, 'data', 'intern-progress.json'), app: 'the-intern' },
+};
 export const PROGRESS_PORT = Number(process.env.PROGRESS_PORT || 4300);
 const MAX_BODY = 5 * 1024 * 1024;
 const ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
@@ -34,12 +40,13 @@ function send(res, status, body) {
   res.end(body === undefined ? '' : JSON.stringify(body));
 }
 
-async function handle(req, res, store) {
+async function handle(req, res, stores) {
   cors(req, res);
   const path = (req.url || '').split('?')[0].replace(/\/+$/, '');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
-  if (path === '/healthz' || path === '') return send(res, 200, { ok: true, store: store.name });
-  if (path !== '/api/progress') return send(res, 404, { error: 'not found' });
+  if (path === '/healthz' || path === '') return send(res, 200, { ok: true, store: stores['/api/progress'].name });
+  const store = stores[path];
+  if (!store) return send(res, 404, { error: 'not found' });
 
   if (req.method === 'GET') {
     const doc = await store.get();
@@ -53,7 +60,7 @@ async function handle(req, res, store) {
       if (size > MAX_BODY) return send(res, 413, { error: 'too large' });
       chunks.push(chunk);
     }
-    const doc = buildDoc(Buffer.concat(chunks).toString('utf8'), MAX_BODY);
+    const doc = buildDoc(Buffer.concat(chunks).toString('utf8'), MAX_BODY, DOCS[path].app);
     await store.set(doc);
     return send(res, 200, { ok: true, updatedAt: doc.updatedAt });
   }
@@ -62,9 +69,10 @@ async function handle(req, res, store) {
 
 /** host mặc định 127.0.0.1 (local); Render cần 0.0.0.0 (xem cuối file). */
 export function startProgressServer(port = PROGRESS_PORT, host = '127.0.0.1') {
-  const store = getStore(PROGRESS_FILE);
+  const stores = Object.fromEntries(Object.entries(DOCS).map(([p, d]) => [p, getStore(d.file, d.key)]));
+  const store = stores['/api/progress'];
   const server = createServer((req, res) => {
-    handle(req, res, store).catch((e) => {
+    handle(req, res, stores).catch((e) => {
       // Lỗi 400/413 do input là an toàn để trả về; lỗi khác (DB, driver) có thể chứa connection string → chỉ log server.
       if (e?.expose) return send(res, e.status, { error: String(e.message) });
       console.error('[progress] error:', safeError(e));

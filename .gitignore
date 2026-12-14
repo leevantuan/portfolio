@@ -43,3 +43,6 @@ Thumbs.db
 Deploy_Learn
 # File tạm khi ghi tiến độ Practice UI (data/viu-progress.json được commit để backup)
 /data/viu-progress.json.tmp
+# Tiến độ bài Talk "The Intern" khi chạy local (prod lưu ở Firestore progress/intern)
+/data/intern-progress.json
+/data/intern-progress.json.tmp

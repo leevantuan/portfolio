@@ -7,7 +7,7 @@ import { neon } from '@neondatabase/serverless';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-const KEY = 'viu-progress';
+const KEY = 'viu-progress'; // key mặc định (Practice UI); bài khác truyền key riêng, vd 'intern-progress'
 
 // ---------- Neon Postgres ----------
 let sql = null;
@@ -23,26 +23,26 @@ function neonSql(url) {
   }
   return sql;
 }
-function neonStore(url) {
+function neonStore(url, key) {
   return {
     name: 'neon',
     async get() {
       const q = neonSql(url);
       await tableReady;
-      const rows = await q`SELECT value FROM viu_progress WHERE key = ${KEY}`;
+      const rows = await q`SELECT value FROM viu_progress WHERE key = ${key}`;
       return rows.length ? rows[0].value : null;
     },
     async set(doc) {
       const q = neonSql(url);
       await tableReady;
-      await q`INSERT INTO viu_progress (key, value, updated_at) VALUES (${KEY}, ${JSON.stringify(doc)}::jsonb, now())
+      await q`INSERT INTO viu_progress (key, value, updated_at) VALUES (${key}, ${JSON.stringify(doc)}::jsonb, now())
         ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`;
     },
   };
 }
 
 // ---------- Upstash Redis ----------
-function redisStore(url, token) {
+function redisStore(url, token, key) {
   async function redis(command) {
     const res = await fetch(url, {
       method: 'POST',
@@ -56,8 +56,8 @@ function redisStore(url, token) {
   }
   return {
     name: 'redis',
-    async get() { const raw = await redis(['GET', KEY]); return raw == null ? null : JSON.parse(raw); },
-    async set(doc) { await redis(['SET', KEY, JSON.stringify(doc)]); },
+    async get() { const raw = await redis(['GET', key]); return raw == null ? null : JSON.parse(raw); },
+    async set(doc) { await redis(['SET', key, JSON.stringify(doc)]); },
   };
 }
 
@@ -84,21 +84,21 @@ function fileStore(file) {
   };
 }
 
-/** Trả về kho lưu theo env; null nếu chưa cấu hình và không có fallbackFile. */
-export function getStore(fallbackFile) {
+/** Trả về kho lưu theo env; null nếu chưa cấu hình và không có fallbackFile. key = khoá bản ghi trong Neon/Redis. */
+export function getStore(fallbackFile, key = KEY) {
   const env = process.env;
   // PROGRESS_STORE=file: luôn lưu file JSON (bỏ qua DATABASE_URL/Redis dù có đặt).
   if (env.PROGRESS_STORE === 'file' && fallbackFile) return fileStore(fallbackFile);
   const pg = env.DATABASE_URL || env.POSTGRES_URL;
-  if (pg) return neonStore(pg);
+  if (pg) return neonStore(pg, key);
   const rUrl = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
   const rTok = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
-  if (rUrl && rTok) return redisStore(rUrl, rTok);
+  if (rUrl && rTok) return redisStore(rUrl, rTok, key);
   return fallbackFile ? fileStore(fallbackFile) : null;
 }
 
 /** Kiểm tra body PUT { data: {...} } và đóng gói tài liệu lưu. Ném lỗi có status nếu sai. */
-export function buildDoc(text, maxBytes) {
+export function buildDoc(text, maxBytes, app = 'viu-practice') {
   if (text.length > maxBytes) throw Object.assign(new Error('too large'), { status: 413, expose: true });
   let parsed;
   try {
@@ -109,7 +109,7 @@ export function buildDoc(text, maxBytes) {
   if (!parsed || typeof parsed.data !== 'object' || parsed.data === null || Array.isArray(parsed.data)) {
     throw Object.assign(new Error('body must be { data: {...} }'), { status: 400, expose: true });
   }
-  return { app: 'viu-practice', version: 1, updatedAt: new Date().toISOString(), data: parsed.data };
+  return { app, version: 1, updatedAt: new Date().toISOString(), data: parsed.data };
 }
 
 /** Mô tả lỗi để ghi log server: giữ tên + mã lỗi Postgres, che mọi connection string / mật khẩu. */
