@@ -1,5 +1,5 @@
 /* ===== Talk · Mẫu câu đi làm: dùng chung cho work-a1.html, work-a2.html, work-b1.html, work-b2.html =====
- * Cấp độ lấy từ <html data-level>, câu lấy từ work-<level>-data.js. Lưu database: work-phrases-sync.js.
+ * Cấp độ lấy từ <html data-level>, câu lấy từ work-<level>-data.js, giải thích lấy từ work-phrases-notes.js. Lưu database: work-phrases-sync.js.
  */
 'use strict';
 const LEVEL=document.documentElement.dataset.level; // a1 | a2 | b1 | b2
@@ -90,6 +90,7 @@ function compare(ans,en){ // tô từ thiếu/sai theo chuỗi con chung dài nh
   const out=(list,tag)=>list.map(o=>o.hit<o.w.length?`<${tag}>${esc(o.t)}</${tag}>`:esc(o.t)).join(' ');
   return {you:out(A,'s'),en:out(B,'mark')};
 }
+const why=c=>`<div class="why"><h3>Vì sao dùng vậy</h3><ul>${workWhy(c.en,LEVEL).map(n=>`<li><b lang="en">${esc(n.k)}</b> ${esc(n.t)}</li>`).join('')}</ul></div>`;
 const mask=en=>en.split(' ').map(w=>w[0]+w.slice(1).replace(/[a-z]/gi,'_')).join('  ');
 
 // ---------- phát âm ----------
@@ -179,7 +180,7 @@ function renderWrite(){
     const head=r==='ok'?'Đúng rồi':r==='near'?'Gần đúng, chú ý chỗ gạch chân':typed?'Chưa đúng':'Câu mẫu';
     h+=`<div class="fb ${r}" role="status"><strong>${head}${phase==='done'&&hints.used?' (có dùng gợi ý)':''}</strong><p class="en" lang="en">${r==='ok'||!typed?esc(t.en):d.en}</p><p class="ipa">${esc(t.ipa)}</p>${r!=='ok'&&typed?`<p class="you">Bạn viết: ${d.you}</p>`:''}${t!==c?`<p class="small" style="margin-top:6px">Cách nói khác cùng nghĩa: <b>${esc(c.en)}</b> <span class="ipa">${esc(c.ipa)}</span></p>`:''}</div>`;
     const k=stOf(c.id)==='known';
-    b=`<div class="row acts">${canSpeak?sayBtn:''}${phase==='fix'?(typed?'<button data-act="accept">Tính là đúng</button>':''):`<button data-act="${k?'learning':'known'}">${k?'Vẫn chưa thuộc':'Đã thuộc'}</button>`}</div>`;
+    b=`<div class="row acts">${canSpeak?sayBtn:''}${phase==='fix'?(typed?'<button data-act="accept">Tính là đúng</button>':''):`<button data-act="${k?'learning':'known'}">${k?'Vẫn chưa thuộc':'Đã thuộc'}</button>`}</div>${why(t)}`;
     a.value='';
   }
   $('wTop').innerHTML=h;$('wBot').innerHTML=b;
@@ -193,7 +194,7 @@ function renderFlash(){
   const [a,b]=S.front==='vi'?[vi,en]:[en,vi];
   $('view').innerHTML=`<div class="card">${meta(c)}<button class="flash" data-act="flip">${flipped?b+`<span class="small">${S.front==='vi'?esc(c.vi):esc(c.en)}</span>`:a+'<span class="small">Tự nói ra rồi bấm để lật thẻ</span>'}</button>
   <div class="row two">${markBtns}</div><div class="row acts"><button data-act="prev" ${pos?'':'disabled'}>Câu trước</button><button data-act="next">Câu tiếp</button>${canSpeak?sayBtn:''}</div>
-  <p class="small keys">Phím cách: lật thẻ · 1: chưa thuộc · 2: đã thuộc · ← →: đổi câu</p></div>`;
+  ${flipped?why(c):''}<p class="small keys">Phím cách: lật thẻ · 1: chưa thuộc · 2: đã thuộc · ← →: đổi câu</p></div>`;
 }
 function renderEnd(){
   const ids=Object.keys(score).map(Number),miss=ids.filter(i=>!score[i]);
@@ -210,7 +211,7 @@ const listBadge=id=>stOf(id)==='new'?'':badge(id);
 function renderList(){
   const q=fold($('search').value.trim()),f=GROUPS[$('listGroup').value][1];
   const list=CARDS.filter(c=>f(stOf(c.id))&&(!q||fold(c.en+' '+c.vi).includes(q)));
-  $('view').innerHTML=`<p class="small" style="margin-bottom:8px">${list.length} câu</p>`+(list.length?`<div class="card" style="padding-block:4px">${list.map(c=>`<div class="item"><span class="n">${c.id}</span><div><b lang="en">${esc(c.en)}</b><div class="ipa">${esc(c.ipa)}</div><div class="v">${esc(c.vi)} <span data-st="${c.id}">${listBadge(c.id)}</span></div></div><div class="act">${canSpeak?`<button data-say="${c.id}" aria-label="Nghe: ${esc(c.en)}">${svg('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')}</button>`:''}<button class="tg" aria-label="Đã thuộc: ${esc(c.en)}" data-tg="${c.id}" aria-pressed="${stOf(c.id)==='known'}">${tgHtml(c.id)}</button></div></div>`).join('')}</div>`:'<div class="card">Không tìm thấy câu nào.</div>');
+  $('view').innerHTML=`<p class="small" style="margin-bottom:8px">${list.length} câu</p>`+(list.length?`<div class="card" style="padding-block:4px">${list.map(c=>`<div class="item"><span class="n">${c.id}</span><div><b lang="en">${esc(c.en)}</b><div class="ipa">${esc(c.ipa)}</div><div class="v">${esc(c.vi)} <span data-st="${c.id}">${listBadge(c.id)}</span></div><details data-why="${c.id}"><summary>Vì sao dùng vậy</summary></details></div><div class="act">${canSpeak?`<button data-say="${c.id}" aria-label="Nghe: ${esc(c.en)}">${svg('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')}</button>`:''}<button class="tg" aria-label="Đã thuộc: ${esc(c.en)}" data-tg="${c.id}" aria-pressed="${stOf(c.id)==='known'}">${tgHtml(c.id)}</button></div></div>`).join('')}</div>`:'<div class="card">Không tìm thấy câu nào.</div>');
 }
 
 const ACT={
@@ -236,6 +237,8 @@ document.addEventListener('click',e=>{
   else if(d.say)speak(byId(+d.say).en);
   else if(d.tg){const id=+d.tg;mark(id,stOf(id)==='known'?'learning':'known');b.setAttribute('aria-pressed',stOf(id)==='known');b.innerHTML=tgHtml(id);document.querySelector(`[data-st="${id}"]`).innerHTML=listBadge(id)}
 });
+// danh sách: chỉ dựng phần giải thích khi mở ra
+$('view').addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.dataset.why&&!d.querySelector('.why'))d.insertAdjacentHTML('beforeend',why(byId(+d.dataset.why)))},true);
 document.addEventListener('keydown',e=>{
   if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.target.id==='ans'){if(e.key==='Enter'){e.preventDefault();if(!e.repeat)check()}else if(phase==='done'&&(e.key==='1'||e.key==='2')){e.preventDefault();setMark(e.key==='2'?'known':'learning')}return}
