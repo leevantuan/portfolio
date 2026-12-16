@@ -2,6 +2,7 @@
 //   GET  /api/progress  -> { app, version, updatedAt, data } hoặc 404 nếu chưa có dữ liệu
 //   PUT  /api/progress  -> body { data }, ghi đè
 //   GET/PUT /api/progress/intern -> tiến độ bài Talk "The Intern" (từ đã nhớ + đang học tới đâu), lưu riêng
+//   GET/PUT /api/progress/work-a1, work-a2, work-b1, work-b2 -> tiến độ bài Talk "Mẫu câu đi làm" từng cấp độ (câu chưa thuộc / đã thuộc), lưu riêng
 //   GET  /healthz       -> { ok, store }  (health check cho Render)
 // Nơi lưu (server/progress-store.mjs): Neon nếu có DATABASE_URL, Redis nếu có env Upstash,
 // không thì file data/viu-progress.json (chạy local bằng `npm start`).
@@ -18,6 +19,10 @@ export const PROGRESS_FILE = resolve(ROOT, 'data', 'viu-progress.json');
 const DOCS = {
   '/api/progress': { key: 'viu-progress', file: PROGRESS_FILE, app: 'viu-practice' },
   '/api/progress/intern': { key: 'intern-progress', file: resolve(ROOT, 'data', 'intern-progress.json'), app: 'the-intern' },
+  '/api/progress/work-a1': { key: 'work-a1-progress', file: resolve(ROOT, 'data', 'work-a1-progress.json'), app: 'work-a1' },
+  '/api/progress/work-a2': { key: 'work-a2-progress', file: resolve(ROOT, 'data', 'work-a2-progress.json'), app: 'work-a2' },
+  '/api/progress/work-b1': { key: 'work-b1-progress', file: resolve(ROOT, 'data', 'work-b1-progress.json'), app: 'work-b1' },
+  '/api/progress/work-b2': { key: 'work-b2-progress', file: resolve(ROOT, 'data', 'work-b2-progress.json'), app: 'work-b2' },
 };
 export const PROGRESS_PORT = Number(process.env.PROGRESS_PORT || 4300);
 const MAX_BODY = 5 * 1024 * 1024;

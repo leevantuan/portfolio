@@ -46,3 +46,6 @@ Deploy_Learn
 # Tiến độ bài Talk "The Intern" khi chạy local (prod lưu ở Firestore progress/intern)
 /data/intern-progress.json
 /data/intern-progress.json.tmp
+# Tiến độ bài Talk "Mẫu câu đi làm" khi chạy local (prod lưu ở Firestore progress/work-a1, work-a2, work-b1, work-b2)
+/data/work-*-progress.json
+/data/work-*-progress.json.tmp

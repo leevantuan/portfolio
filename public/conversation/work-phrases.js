@@ -1,0 +1,261 @@
+/* ===== Talk · Mẫu câu đi làm: dùng chung cho work-a1.html, work-a2.html, work-b1.html, work-b2.html =====
+ * Cấp độ lấy từ <html data-level>, câu lấy từ work-<level>-data.js. Lưu database: work-phrases-sync.js.
+ */
+'use strict';
+const LEVEL=document.documentElement.dataset.level; // a1 | a2 | b1 | b2
+const KEY='work-'+LEVEL+'-v1';
+document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="wrap">
+  <h1>Mẫu câu đi làm · ${LEVEL.toUpperCase()}</h1>
+  <div class="tabrow">
+    <div class="tabs" role="group" aria-label="Cách học">
+      <button data-tab="write">Viết câu</button><button data-tab="flash">Thẻ nhớ</button><button data-tab="list">Danh sách</button>
+    </div>
+    <button class="gear" id="gear" aria-label="Tuỳ chọn lượt học" aria-expanded="false" aria-controls="roundOpts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+  </div>
+  <div class="prog"><span id="progText"></span><span class="bar" aria-hidden="true"><i class="k" id="barK"></i><i class="l" id="barL"></i></span><span id="sync" role="status"></span></div>
+  <div class="opts" id="roundOpts">
+    <label>Nhóm câu<select id="group"></select></label>
+    <label>Số câu<select id="size"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="0">Tất cả</option></select></label>
+    <label>Thứ tự<select id="order"><option value="random">Ngẫu nhiên</option><option value="seq">Lần lượt</option></select></label>
+    <label id="voiceOpt">Tự đọc câu<select id="voice"><option value="1">Bật</option><option value="0">Tắt</option></select></label>
+    <label id="frontOpt">Mặt trước<select id="front"><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option></select></label>
+  </div>
+  <div class="opts list" id="listOpts" hidden>
+    <label>Tìm câu<input id="search" type="search" placeholder="Tiếng Anh hoặc tiếng Việt" autocomplete="off"></label>
+    <label>Trạng thái<select id="listGroup"></select></label>
+  </div>
+</div></header>
+<main id="main"><div class="wrap" id="view"></div></main>`);
+const CARDS=window.WORK_PHRASES.map(([en,ipa,vi],i)=>({id:i+1,en,ipa,vi}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byId=id=>CARDS[id-1];
+
+// ---------- lưu trên trình duyệt ----------
+// marks[id]: 'learning' = đã học nhưng chưa thuộc, 'known' = đã thuộc; không có = chưa học
+const S={marks:{},tab:'write',group:'todo',size:20,order:'random',front:'vi',voice:true};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')for(const k in S)if(typeof o[k]===typeof S[k]&&o[k]!==null)S[k]=o[k]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ST={new:'Chưa học',learning:'Chưa thuộc',known:'Đã thuộc'};
+const stOf=id=>S.marks[id]||'new';
+let onMark=null; // work-phrases-sync.js gắn vào để đẩy lên database
+function mark(id,v){S.marks[id]=v;save();paintTop();if(onMark)onMark(id,v)}
+const GROUPS={todo:['Cần học',s=>s!=='known'],new:['Chưa học',s=>s==='new'],learning:['Chưa thuộc',s=>s==='learning'],known:['Đã thuộc',s=>s==='known'],all:[`Tất cả ${CARDS.length} câu`,()=>true]};
+if(!GROUPS[S.group])S.group='todo';
+if(!['write','flash','list'].includes(S.tab))S.tab='write';
+
+// ---------- chấm bài: bỏ qua hoa/thường, dấu câu, viết tắt, dấu nối, khoảng trắng ----------
+const NUM={1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten',30:'thirty'};
+const SAME={colleague:'coworker',colleagues:'coworkers',mail:'email',ok:'okay',cv:'resume',cancelled:'canceled',till:'until',client:'customer',clients:'customers',behaviour:'behavior',programme:'program',programmes:'programs'};
+function words(s){
+  s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\u2018\u2019`\u00b4]/g,"'");
+  s=s.replace(/\b(wi|co|e)-(?=fi|worker|mail)/g,'$1')
+    .replace(/\b(i)'?m\b/g,'i am').replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/^\s*were (?=\w+ing\b|ready\b)/,'we are ').replace(/\b(theyre|youre)\b/g,m=>m.slice(0,-2)+' are')
+    .replace(/\b(he|she|it|that)'s\b/g,'$1 is').replace(/\b(hes|shes|thats)\b/g,m=>m.slice(0,-1)+' is')
+    .replace(/\b(i|you|we|they)'ve\b/g,'$1 have').replace(/\b(i|you|he|she|we|they)'ll\b/g,'$1 will')
+    .replace(/\b(is|are|do|does)n'?t\b/g,'$1 not').replace(/\bcan'?t\b/g,'can not').replace(/'/g,'')
+    // cùng một nghĩa tiếng Việt nên không phân biệt: Could you / Can you, conference room / meeting room, client / customer, chính tả Anh / Mỹ
+    .replace(/^\s*could (?=(you|i|we)\b)/,'can ').replace(/\bconference room\b/g,'meeting room').replace(/\bteam leader\b/g,'supervisor')
+    .replace(/\b(organ|apolog|final|summar|emphas|standard|recogn)is(?=e|i)/g,'$1iz').replace(/\banalys(?=e|i)/g,'analyz');
+  return (s.match(/[a-z0-9]+/g)||[]).map(w=>NUM[w]||SAME[w]||w);
+}
+const VOCAB=new Set(CARDS.flatMap(c=>words(c.en)));
+const noArt=a=>a.filter(w=>!/^(a|an|the)$/.test(w));
+function typo(a,b){ // lỗi gõ 1 chữ trong từ dài; không bỏ qua đuôi -s/-ed hay nhầm sang từ khác
+  if(b.length<5||VOCAB.has(a)||a.startsWith(b)||b.startsWith(a))return false;
+  let i=0;while(i<a.length&&a[i]===b[i])i++;
+  const x=a.slice(i),y=b.slice(i);
+  return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2));
+}
+function gradeOne(ans,en){
+  const a=words(ans),b=words(en);
+  if(a.join('')===b.join(''))return 'ok';
+  const x=noArt(a),y=noArt(b);
+  if(x.length!==y.length)return 'bad';
+  const diff=x.filter((w,i)=>w!==y[i]&&!typo(w,y[i])).length,typos=x.filter((w,i)=>w!==y[i]).length;
+  return !diff&&typos<=1?'near':'bad';
+}
+const viKey=s=>s.toLowerCase().replace(/[.\s]+/g,' ').trim();
+function grade(ans,c){ // hai câu cùng nghĩa tiếng Việt thì viết câu nào cũng đúng
+  let best={r:'bad',c};
+  for(const x of [c,...CARDS.filter(x=>x!==c&&viKey(x.vi)===viKey(c.vi))]){const r=gradeOne(ans,x.en);if(r==='ok')return {r,c:x};if(r==='near'&&best.r==='bad')best={r,c:x}}
+  return best;
+}
+function compare(ans,en){ // tô từ thiếu/sai theo chuỗi con chung dài nhất
+  const split=s=>s.trim().split(/\s+/).filter(Boolean).map(t=>({t,w:words(t),hit:0}));
+  const A=split(ans),B=split(en),fa=A.flatMap(o=>o.w.map(w=>({w,o}))),fb=B.flatMap(o=>o.w.map(w=>({w,o})));
+  const L=Array.from({length:fa.length+1},()=>new Array(fb.length+1).fill(0));
+  for(let i=fa.length-1;i>=0;i--)for(let j=fb.length-1;j>=0;j--)L[i][j]=fa[i].w===fb[j].w?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  for(let i=0,j=0;i<fa.length&&j<fb.length;){if(fa[i].w===fb[j].w){fa[i++].o.hit++;fb[j++].o.hit++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  const out=(list,tag)=>list.map(o=>o.hit<o.w.length?`<${tag}>${esc(o.t)}</${tag}>`:esc(o.t)).join(' ');
+  return {you:out(A,'s'),en:out(B,'mark')};
+}
+const mask=en=>en.split(' ').map(w=>w[0]+w.slice(1).replace(/[a-z]/gi,'_')).join('  ');
+
+// ---------- phát âm ----------
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}
+
+// ---------- lượt học ----------
+const COARSE=matchMedia('(pointer:coarse)').matches;
+let shownAt=0,lastFix='';
+let Q=[],pos=0,phase='ask',hints={},typed='',result=null,flipped=false,score={},warnVi=false;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startRound(ids){
+  if(!ids){ids=CARDS.filter(c=>GROUPS[S.group][1](stOf(c.id))).map(c=>c.id);if(S.order==='random')shuffle(ids);if(S.size)ids=ids.slice(0,S.size)}
+  Q=ids;pos=0;score={};resetCard();render();
+}
+function resetCard(){phase='ask';hints={};typed='';result=null;flipped=false;warnVi=false;lastFix='';shownAt=Date.now()}
+function next(){pos++;resetCard();render()}
+function prev(){if(pos){pos--;resetCard();render()}}
+const cur=()=>byId(Q[pos]);
+
+// Enter lúc nào cũng đi tiếp: chấm → câu sau. Ô trống = không nhớ; ở bước gõ lại thì ô trống = bỏ qua.
+function check(){
+  if(phase==='done')return next();
+  const c=cur(),v=$('ans').value,blank=!words(v).length;
+  if(phase==='fix'){
+    if(blank||v===lastFix||grade(v,c).r!=='bad')return next();
+    lastFix=v;tip('Chưa khớp câu mẫu. Sửa lại, hoặc Enter lần nữa để qua câu.');return;
+  }
+  if(blank){if(Date.now()-shownAt>500)ACT.giveup();return} // chặn lỡ tay bấm đúp Enter
+  typed=v;const g=grade(v,c);
+  // bộ gõ tiếng Việt đang bật: báo lại, không tính là sai
+  if(g.r==='bad'&&!warnVi&&/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i.test(v)){warnVi=true;tip('Có vẻ bộ gõ tiếng Việt đang bật. Tắt đi rồi sửa lại câu nhé.');$('ans').focus();return}
+  result=g;finish(g.r!=='bad');
+}
+function finish(ok){
+  const c=cur();
+  if(!(c.id in score))score[c.id]=ok;
+  // đúng → Đã thuộc, sai → Chưa thuộc; đúng nhờ gợi ý thì vẫn là Chưa thuộc
+  mark(c.id,ok&&!hints.used?'known':'learning');
+  phase=ok?'done':'fix';
+  if(!ok&&!Q.slice(pos+1).includes(c.id))Q.splice(Math.min(pos+4,Q.length),0,c.id); // câu sai quay lại sau vài câu
+  if(S.voice)speak((result&&result.c||c).en);
+  render();
+}
+function acceptMine(){const c=cur();score[c.id]=true;const i=Q.indexOf(c.id,pos+1);if(i>0)Q.splice(i,1);mark(c.id,'known');next()}
+function setMark(v){
+  const id=Q[pos];mark(id,v);
+  if(v==='known')Q=Q.filter((x,i)=>i<=pos||x!==id);
+  next();
+}
+
+// ---------- giao diện ----------
+function paintTop(){
+  const n=CARDS.length,k=CARDS.filter(c=>stOf(c.id)==='known').length,l=CARDS.filter(c=>stOf(c.id)==='learning').length;
+  $('progText').textContent=`Đã thuộc ${k} · Chưa thuộc ${l} · Chưa học ${n-k-l}`;
+  $('barK').style.width=k/n*100+'%';$('barL').style.width=l/n*100+'%';
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
+  $('roundOpts').hidden=S.tab==='list';document.body.classList.toggle('list-tab',S.tab==='list');$('voiceOpt').hidden=S.tab!=='write'||!canSpeak;$('frontOpt').hidden=S.tab!=='flash';$('listOpts').hidden=S.tab!=='list';
+}
+const badge=id=>`<span class="st ${stOf(id)}">${ST[stOf(id)]}</span>`;
+const meta=c=>`<div class="meta"><span>Câu ${pos+1}/${Q.length}</span>${badge(c.id)}</div>`;
+const sayBtn=`<button data-act="say">Nghe</button>`;
+const markBtns=`<button class="grow" data-act="learning">Chưa thuộc</button><button class="grow good" data-act="known">Đã thuộc</button>`;
+function render(){
+  paintTop();
+  if(S.tab==='list')return renderList();
+  const v=$('view');
+  if(!Q.length){v.innerHTML=`<div class="card"><h2>Nhóm này chưa có câu nào</h2><p class="small">Chọn nhóm câu khác ở phía trên để học tiếp.</p><div class="row"><button class="main" data-act="all">Học tất cả ${CARDS.length} câu</button></div></div>`;return}
+  if(pos>=Q.length)return renderEnd();
+  if(S.tab==='write')renderWrite();else renderFlash();
+  $('main').scrollTop=0;
+}
+function tip(t){$('tip').textContent=t;$('tip').hidden=!t}
+// Ô nhập được giữ nguyên qua các bước, để Enter liên tục được và bàn phím điện thoại không đóng mở
+function renderWrite(){
+  const c=cur();
+  if(!$('ans'))$('view').innerHTML=`<div class="card"><div id="wTop"></div><div class="form"><input class="ans" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="main" data-act="check" id="go"></button></div><p class="small" id="tip" role="status" style="margin-top:6px" hidden></p><div id="wBot"></div><p class="small keys">Enter: kiểm tra, Enter lần nữa: câu tiếp. Đúng tự vào Đã thuộc, sai tự vào Chưa thuộc.</p></div>`;
+  const a=$('ans'),had=document.activeElement===a;
+  let h=`${meta(c)}<p class="vi">${esc(c.vi)}</p>`,b;
+  tip('');
+  if(phase==='ask'){
+    if(hints.mask||hints.ipa)h+=`<div class="hint">${hints.mask?`<span class="mask">${esc(mask(c.en))}</span>`:''}${hints.ipa?`<span class="ipa">${esc(c.ipa)}</span>`:''}</div>`;
+    b=`<div class="row acts"><button data-act="mask">Gợi ý</button><button data-act="ipa">IPA</button>${canSpeak?sayBtn:''}<button data-act="giveup">Không nhớ</button></div>`;
+    a.value=typed;
+  }else{
+    const t=result&&result.c||c,r=result?result.r:'bad',d=compare(typed,t.en);
+    const head=r==='ok'?'Đúng rồi':r==='near'?'Gần đúng, chú ý chỗ gạch chân':typed?'Chưa đúng':'Câu mẫu';
+    h+=`<div class="fb ${r}" role="status"><strong>${head}${phase==='done'&&hints.used?' (có dùng gợi ý)':''}</strong><p class="en" lang="en">${r==='ok'||!typed?esc(t.en):d.en}</p><p class="ipa">${esc(t.ipa)}</p>${r!=='ok'&&typed?`<p class="you">Bạn viết: ${d.you}</p>`:''}${t!==c?`<p class="small" style="margin-top:6px">Cách nói khác cùng nghĩa: <b>${esc(c.en)}</b> <span class="ipa">${esc(c.ipa)}</span></p>`:''}</div>`;
+    const k=stOf(c.id)==='known';
+    b=`<div class="row acts">${canSpeak?sayBtn:''}${phase==='fix'?(typed?'<button data-act="accept">Tính là đúng</button>':''):`<button data-act="${k?'learning':'known'}">${k?'Vẫn chưa thuộc':'Đã thuộc'}</button>`}</div>`;
+    a.value='';
+  }
+  $('wTop').innerHTML=h;$('wBot').innerHTML=b;
+  const [label,go]=phase==='ask'?['Viết câu tiếng Anh','Kiểm tra']:phase==='fix'?['Gõ lại câu đúng','Tiếp']:['Enter để qua câu','Tiếp'];
+  a.placeholder=label;a.setAttribute('aria-label',label);a.enterKeyHint=phase==='ask'?'done':'next';$('go').textContent=go;
+  // điện thoại: chỉ tự mở bàn phím khi sang câu mới, không che mất đáp án
+  if(had||!COARSE||phase==='ask')a.focus({preventScroll:true});
+}
+function renderFlash(){
+  const c=cur(),en=`<b lang="en">${esc(c.en)}</b><span class="ipa">${esc(c.ipa)}</span>`,vi=`<b>${esc(c.vi)}</b>`;
+  const [a,b]=S.front==='vi'?[vi,en]:[en,vi];
+  $('view').innerHTML=`<div class="card">${meta(c)}<button class="flash" data-act="flip">${flipped?b+`<span class="small">${S.front==='vi'?esc(c.vi):esc(c.en)}</span>`:a+'<span class="small">Tự nói ra rồi bấm để lật thẻ</span>'}</button>
+  <div class="row two">${markBtns}</div><div class="row acts"><button data-act="prev" ${pos?'':'disabled'}>Câu trước</button><button data-act="next">Câu tiếp</button>${canSpeak?sayBtn:''}</div>
+  <p class="small keys">Phím cách: lật thẻ · 1: chưa thuộc · 2: đã thuộc · ← →: đổi câu</p></div>`;
+}
+function renderEnd(){
+  const ids=Object.keys(score).map(Number),miss=ids.filter(i=>!score[i]);
+  let h='<div class="card"><h2>Xong một lượt</h2>';
+  if(ids.length)h+=`<p class="sum">${ids.length-miss.length}/${ids.length}</p><p class="small">câu viết đúng ngay lần đầu</p>`;
+  h+=`<div class="row"><button class="main grow" data-act="new">Lượt mới</button>${miss.length?`<button class="grow" data-act="retry">Luyện lại ${miss.length} câu sai</button>`:''}</div>`;
+  if(miss.length)h+=`<ul class="miss">${miss.map(i=>{const c=byId(i);return `<li><b lang="en">${esc(c.en)}</b> <span class="ipa">${esc(c.ipa)}</span><br><span class="small">${esc(c.vi)}</span></li>`}).join('')}</ul>`;
+  $('view').innerHTML=h+'</div>';
+}
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+const svg=p=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const tgHtml=id=>svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')+`<span>${stOf(id)==='known'?'Đã thuộc':'Đánh dấu thuộc'}</span>`;
+const listBadge=id=>stOf(id)==='new'?'':badge(id);
+function renderList(){
+  const q=fold($('search').value.trim()),f=GROUPS[$('listGroup').value][1];
+  const list=CARDS.filter(c=>f(stOf(c.id))&&(!q||fold(c.en+' '+c.vi).includes(q)));
+  $('view').innerHTML=`<p class="small" style="margin-bottom:8px">${list.length} câu</p>`+(list.length?`<div class="card" style="padding-block:4px">${list.map(c=>`<div class="item"><span class="n">${c.id}</span><div><b lang="en">${esc(c.en)}</b><div class="ipa">${esc(c.ipa)}</div><div class="v">${esc(c.vi)} <span data-st="${c.id}">${listBadge(c.id)}</span></div></div><div class="act">${canSpeak?`<button data-say="${c.id}" aria-label="Nghe: ${esc(c.en)}">${svg('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')}</button>`:''}<button class="tg" aria-label="Đã thuộc: ${esc(c.en)}" data-tg="${c.id}" aria-pressed="${stOf(c.id)==='known'}">${tgHtml(c.id)}</button></div></div>`).join('')}</div>`:'<div class="card">Không tìm thấy câu nào.</div>');
+}
+
+const ACT={
+  check,next,prev,new:()=>startRound(),
+  giveup(){typed='';result=null;finish(false)},
+  accept:acceptMine,
+  mask(){typed=$('ans').value;hints.used=true;hints.mask=!hints.mask;render()},
+  ipa(){typed=$('ans').value;hints.used=true;hints.ipa=!hints.ipa;render()},
+  say(){const c=S.tab==='write'&&result&&result.c||cur();speak(c.en);if(phase==='ask')hints.used=true;const a=$('ans');if(a&&!COARSE)a.focus()},
+  learning:()=>setMark('learning'),known:()=>setMark('known'),
+  flip(){flipped=!flipped;render();const f=document.querySelector('.flash');if(f)f.focus({preventScroll:true})},
+  retry(){startRound(shuffle(Object.keys(score).map(Number).filter(i=>!score[i])))},
+  all(){S.group='all';$('group').value='all';save();startRound()},
+};
+// bấm nút không làm mất con trỏ ở ô nhập
+$('view').addEventListener('mousedown',e=>{if($('ans')&&e.target.closest('button'))e.preventDefault()});
+$('view').addEventListener('beforeinput',e=>{if(e.target.id==='ans'&&phase==='done')e.preventDefault()});
+$('gear').onclick=()=>{const o=$('roundOpts').classList.toggle('open');$('gear').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.act)ACT[d.act]();
+  else if(d.tab){if(d.tab!==S.tab){S.tab=d.tab;save();if(S.tab==='list'){render();$('main').scrollTop=0}else startRound()}}
+  else if(d.say)speak(byId(+d.say).en);
+  else if(d.tg){const id=+d.tg;mark(id,stOf(id)==='known'?'learning':'known');b.setAttribute('aria-pressed',stOf(id)==='known');b.innerHTML=tgHtml(id);document.querySelector(`[data-st="${id}"]`).innerHTML=listBadge(id)}
+});
+document.addEventListener('keydown',e=>{
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target.id==='ans'){if(e.key==='Enter'){e.preventDefault();if(!e.repeat)check()}else if(phase==='done'&&(e.key==='1'||e.key==='2')){e.preventDefault();setMark(e.key==='2'?'known':'learning')}return}
+  if(S.tab==='list'||/^(INPUT|SELECT)$/.test(e.target.tagName)||pos>=Q.length)return;
+  if(S.tab!=='flash')return;
+  const act=e.key==='1'?'learning':e.key==='2'?'known':e.key===' '&&(e.target===document.body||e.target.dataset.act==='flip')?'flip':e.key==='ArrowLeft'?'prev':e.key==='ArrowRight'?'next':'';
+  if(act){e.preventDefault();ACT[act]()}
+});
+const opt=k=>`<option value="${k}">${GROUPS[k][0]}</option>`;
+$('group').innerHTML=Object.keys(GROUPS).map(opt).join('');
+$('listGroup').innerHTML=['all','new','learning','known'].map(opt).join('');
+$('group').value=S.group;$('size').value=S.size;$('order').value=S.order;
+if($('size').selectedIndex<0)$('size').value=S.size=20;
+if($('order').selectedIndex<0)$('order').value=S.order='random';
+$('group').onchange=e=>{S.group=e.target.value;save();startRound()};
+$('size').onchange=e=>{S.size=+e.target.value;save();startRound()};
+$('order').onchange=e=>{S.order=e.target.value;save();startRound()};
+$('voice').value=S.voice?'1':'0';$('front').value=S.front==='en'?'en':'vi';
+$('voice').onchange=e=>{S.voice=e.target.value==='1';save()};
+$('front').onchange=e=>{S.front=e.target.value;save();flipped=false;render()};
+$('search').oninput=$('listGroup').onchange=()=>renderList();
+if(window.top!==window)document.documentElement.classList.add('embed');
+startRound();
