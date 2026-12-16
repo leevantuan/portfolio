@@ -20,6 +20,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="w
     <label>Thứ tự<select id="order"><option value="random">Ngẫu nhiên</option><option value="seq">Lần lượt</option></select></label>
     <label id="voiceOpt">Tự đọc câu<select id="voice"><option value="1">Bật</option><option value="0">Tắt</option></select></label>
     <label id="frontOpt">Mặt trước<select id="front"><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option></select></label>
+    <label>Bộ màu<select id="theme"></select></label>
   </div>
   <div class="opts list" id="listOpts" hidden>
     <label>Tìm câu<input id="search" type="search" placeholder="Tiếng Anh hoặc tiếng Việt" autocomplete="off"></label>
@@ -31,6 +32,19 @@ const CARDS=window.WORK_PHRASES.map(([en,ipa,vi],i)=>({id:i+1,en,ipa,vi}));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byId=id=>CARDS[id-1];
+
+// ---------- bộ màu: dùng chung cho 4 cấp độ, màu khai báo trong work-phrases.css theo data-theme ----------
+const THEMES=[['🍕','Pizza'],['☕','Quán cà phê'],['🍷','Nhà hàng'],['🛍️','Mua sắm'],['🏨','Khách sạn'],['✈️','Sân bay'],['💬','Trò chuyện'],['💻','Hỗ trợ IT'],['💼','Phỏng vấn'],['🌿','Nơi làm việc']];
+const THEME_KEY='work-theme-v1',T={pick:0,now:0}; // pick 0 = tự đổi mỗi lượt, 1–10 = cố định; now = bộ màu đang dùng
+try{const o=JSON.parse(localStorage.getItem(THEME_KEY)||'null');if(o)for(const k in T)if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<=THEMES.length)T[k]=o[k]}catch(e){}
+function setTheme(step){ // step: sang bộ màu kế tiếp nếu đang để tự đổi
+  T.now=T.pick||(step||!T.now?T.now%THEMES.length+1:T.now);
+  const h=document.documentElement;h.dataset.theme=T.now;
+  document.querySelector('meta[name=theme-color]').content=getComputedStyle(h).getPropertyValue('--head').trim();
+  try{localStorage.setItem(THEME_KEY,JSON.stringify(T))}catch(e){}
+}
+const themeIcon=()=>THEMES[T.now-1][0];
+setTheme(true);
 
 // ---------- lưu trên trình duyệt ----------
 // marks[id]: 'learning' = đã học nhưng chưa thuộc, 'known' = đã thuộc; không có = chưa học
@@ -153,7 +167,7 @@ function paintTop(){
   $('roundOpts').hidden=S.tab==='list';document.body.classList.toggle('list-tab',S.tab==='list');$('voiceOpt').hidden=S.tab!=='write'||!canSpeak;$('frontOpt').hidden=S.tab!=='flash';$('listOpts').hidden=S.tab!=='list';
 }
 const badge=id=>`<span class="st ${stOf(id)}">${ST[stOf(id)]}</span>`;
-const meta=c=>`<div class="meta"><span>Câu ${pos+1}/${Q.length}</span>${badge(c.id)}</div>`;
+const meta=c=>`<div class="meta"><span><span class="ti" aria-hidden="true">${themeIcon()}</span>Câu ${pos+1}/${Q.length}</span>${badge(c.id)}</div>`;
 const sayBtn=`<button data-act="say">Nghe</button>`;
 const markBtns=`<button class="grow" data-act="learning">Chưa thuộc</button><button class="grow good" data-act="known">Đã thuộc</button>`;
 function render(){
@@ -194,13 +208,13 @@ function renderWrite(){
 function renderFlash(){
   const c=cur(),en=`<b lang="en">${esc(c.en)}</b><span class="ipa">${esc(c.ipa)}</span>`,vi=`<b>${esc(c.vi)}</b>`;
   const [a,b]=S.front==='vi'?[vi,en]:[en,vi];
-  $('view').innerHTML=`<div class="card">${meta(c)}<button class="flash" data-act="flip">${flipped?b+`<span class="small">${S.front==='vi'?esc(c.vi):esc(c.en)}</span>`:a+'<span class="small">Tự nói ra rồi bấm để lật thẻ</span>'}</button>
+  $('view').innerHTML=`<div class="card">${meta(c)}<button class="flash" data-act="flip"><span class="ti" aria-hidden="true">${themeIcon()}</span>${flipped?b+`<span class="small">${S.front==='vi'?esc(c.vi):esc(c.en)}</span>`:a+'<span class="small">Tự nói ra rồi bấm để lật thẻ</span>'}</button>
   <div class="row two">${markBtns}</div><div class="row acts"><button data-act="prev" ${pos?'':'disabled'}>Câu trước</button><button data-act="next">Câu tiếp</button>${canSpeak?sayBtn:''}</div>
   ${flipped?why(c):''}<p class="small keys">Phím cách: lật thẻ · 1: chưa thuộc · 2: đã thuộc · ← →: đổi câu</p></div>`;
 }
 function renderEnd(){
   const ids=Object.keys(score).map(Number),miss=ids.filter(i=>!score[i]);
-  let h='<div class="card"><h2>Xong một lượt</h2>';
+  let h='<div class="card"><span class="ti big" aria-hidden="true">'+themeIcon()+'</span><h2>Xong một lượt</h2>';
   if(ids.length)h+=`<p class="sum">${ids.length-miss.length}/${ids.length}</p><p class="small">câu viết đúng ngay lần đầu</p>`;
   h+=`<div class="row"><button class="main grow" data-act="new">Lượt mới</button>${miss.length?`<button class="grow" data-act="retry">Luyện lại ${miss.length} câu sai</button>`:''}</div>`;
   if(miss.length)h+=`<ul class="miss">${miss.map(i=>{const c=byId(i);return `<li><b lang="en">${esc(c.en)}</b> <span class="ipa">${esc(c.ipa)}</span><br><span class="small">${esc(c.vi)}</span></li>`}).join('')}</ul>`;
@@ -217,7 +231,7 @@ function renderList(){
 }
 
 const ACT={
-  check,next,prev,new:()=>startRound(),
+  check,next,prev,new(){setTheme(true);startRound()},
   giveup(){typed='';result=null;finish(false)},
   accept:acceptMine,
   mask(){typed=$('ans').value;hints.used=true;hints.mask=!hints.mask;render()},
@@ -225,7 +239,7 @@ const ACT={
   say(){const c=S.tab==='write'&&result&&result.c||cur();speak(c.en);if(phase==='ask')hints.used=true;const a=$('ans');if(a&&!COARSE)a.focus()},
   learning:()=>setMark('learning'),known:()=>setMark('known'),
   flip(){flipped=!flipped;render();const f=document.querySelector('.flash');if(f)f.focus({preventScroll:true})},
-  retry(){startRound(shuffle(Object.keys(score).map(Number).filter(i=>!score[i])))},
+  retry(){setTheme(true);startRound(shuffle(Object.keys(score).map(Number).filter(i=>!score[i])))},
   all(){S.group='all';$('group').value='all';save();startRound()},
 };
 // bấm nút không làm mất con trỏ ở ô nhập
@@ -255,6 +269,9 @@ $('listGroup').innerHTML=['all','new','learning','known'].map(opt).join('');
 $('group').value=S.group;$('size').value=S.size;$('order').value=S.order;
 if($('size').selectedIndex<0)$('size').value=S.size=20;
 if($('order').selectedIndex<0)$('order').value=S.order='random';
+$('theme').innerHTML='<option value="0">Tự đổi mỗi lượt</option>'+THEMES.map(([i,n],k)=>`<option value="${k+1}">${i} ${n}</option>`).join('');
+$('theme').value=T.pick;
+$('theme').onchange=e=>{T.pick=+e.target.value;setTheme();document.querySelectorAll('.ti').forEach(x=>x.textContent=themeIcon())};
 $('group').onchange=e=>{S.group=e.target.value;save();startRound()};
 $('size').onchange=e=>{S.size=+e.target.value;save();startRound()};
 $('order').onchange=e=>{S.order=e.target.value;save();startRound()};
