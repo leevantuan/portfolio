@@ -1,5 +1,6 @@
 /* ===== Talk · Mẫu câu đi làm: dùng chung cho work-a1.html, work-a2.html, work-b1.html, work-b2.html =====
- * Cấp độ lấy từ <html data-level>, câu lấy từ work-<level>-data.js, giải thích lấy từ work-phrases-notes.js. Lưu database: work-phrases-sync.js.
+ * Cấp độ lấy từ <html data-level>, câu lấy từ work-<level>-data.js, giải thích lấy từ work-phrases-notes.js,
+ * cụm từ và nghĩa lấy từ work-phrases-collocations.js. Lưu database: work-phrases-sync.js.
  */
 'use strict';
 const LEVEL=document.documentElement.dataset.level; // a1 | a2 | b1 | b2
@@ -90,7 +91,8 @@ function compare(ans,en){ // tô từ thiếu/sai theo chuỗi con chung dài nh
   const out=(list,tag)=>list.map(o=>o.hit<o.w.length?`<${tag}>${esc(o.t)}</${tag}>`:esc(o.t)).join(' ');
   return {you:out(A,'s'),en:out(B,'mark')};
 }
-const why=c=>`<div class="why"><h3>Vì sao dùng vậy</h3><ul>${workWhy(c.en,LEVEL).map(n=>`<li><b lang="en">${esc(n.k)}</b> ${esc(n.t)}</li>`).join('')}</ul></div>`;
+const colls=c=>{const l=workColls(c.en);return l.length?`<h3>Cụm cần nhớ</h3><ul class="colls">${l.map(n=>`<li><b lang="en">${esc(n.k)}</b><span>${esc(n.t)}</span></li>`).join('')}</ul>`:''};
+const why=c=>`<div class="why">${colls(c)}<h3>Vì sao dùng vậy</h3><ul>${workWhy(c.en,LEVEL).map(n=>`<li><b lang="en">${esc(n.k)}</b> ${esc(n.t)}</li>`).join('')}</ul></div>`;
 const mask=en=>en.split(' ').map(w=>w[0]+w.slice(1).replace(/[a-z]/gi,'_')).join('  ');
 
 // ---------- phát âm ----------
@@ -211,7 +213,7 @@ const listBadge=id=>stOf(id)==='new'?'':badge(id);
 function renderList(){
   const q=fold($('search').value.trim()),f=GROUPS[$('listGroup').value][1];
   const list=CARDS.filter(c=>f(stOf(c.id))&&(!q||fold(c.en+' '+c.vi).includes(q)));
-  $('view').innerHTML=`<p class="small" style="margin-bottom:8px">${list.length} câu</p>`+(list.length?`<div class="card" style="padding-block:4px">${list.map(c=>`<div class="item"><span class="n">${c.id}</span><div><b lang="en">${esc(c.en)}</b><div class="ipa">${esc(c.ipa)}</div><div class="v">${esc(c.vi)} <span data-st="${c.id}">${listBadge(c.id)}</span></div><details data-why="${c.id}"><summary>Vì sao dùng vậy</summary></details></div><div class="act">${canSpeak?`<button data-say="${c.id}" aria-label="Nghe: ${esc(c.en)}">${svg('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')}</button>`:''}<button class="tg" aria-label="Đã thuộc: ${esc(c.en)}" data-tg="${c.id}" aria-pressed="${stOf(c.id)==='known'}">${tgHtml(c.id)}</button></div></div>`).join('')}</div>`:'<div class="card">Không tìm thấy câu nào.</div>');
+  $('view').innerHTML=`<p class="small" style="margin-bottom:8px">${list.length} câu</p>`+(list.length?`<div class="card" style="padding-block:4px">${list.map(c=>`<div class="item"><span class="n">${c.id}</span><div><b lang="en">${esc(c.en)}</b><div class="ipa">${esc(c.ipa)}</div><div class="v">${esc(c.vi)} <span data-st="${c.id}">${listBadge(c.id)}</span></div><details data-why="${c.id}"><summary>Cụm từ và giải thích</summary></details></div><div class="act">${canSpeak?`<button data-say="${c.id}" aria-label="Nghe: ${esc(c.en)}">${svg('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')}</button>`:''}<button class="tg" aria-label="Đã thuộc: ${esc(c.en)}" data-tg="${c.id}" aria-pressed="${stOf(c.id)==='known'}">${tgHtml(c.id)}</button></div></div>`).join('')}</div>`:'<div class="card">Không tìm thấy câu nào.</div>');
 }
 
 const ACT={
