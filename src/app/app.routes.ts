@@ -17,6 +17,12 @@ export const routes: Routes = [
       import('./pages/docs/docs-page.component').then((m) => m.DocsPageComponent),
   },
   {
+    // Practice UI khi mở trực tiếp /docs: public/docs/index.html (link ngắn của Talk) chuyển sang đây.
+    path: 'practice',
+    loadComponent: () =>
+      import('./pages/docs/docs-page.component').then((m) => m.DocsPageComponent),
+  },
+  {
     path: 'a1-a2',
     title: 'A1 - A2',
     loadComponent: () =>

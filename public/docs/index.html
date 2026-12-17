@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk · Study Hub</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    /* Link ngắn: /docs/index.html → trang Talk; /docs/index.html#cafe → mở thẳng bài "cafe".
+     * Host cũng trả file này cho /docs và /docs/ (file tĩnh ưu tiên hơn route Angular),
+     * nên 2 đường dẫn đó được chuyển sang /practice để Practice UI vẫn mở như cũ. */
+    (function () {
+      if (!/\/index\.html$/.test(location.pathname)) {
+        location.replace('/practice' + location.search + location.hash);
+        return;
+      }
+      var m = /^#\/?(?:talk\/)?([\w-]+)$/.exec(location.hash);
+      location.replace('/storage/command/index.html#/talk' + (m && m[1] !== 'talk' ? '/' + m[1] : ''));
+    })();
+  </script>
+</head>
+<body>
+  <noscript><a href="/storage/command/index.html#/talk">Mở trang Talk</a></noscript>
+</body>
+</html>
