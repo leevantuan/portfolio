@@ -1,6 +1,6 @@
 {
   "title": "Conversation",
-  "note": "Thêm bài mới: bỏ file .html vào /conversation rồi thêm 1 dòng vào items (file = tên file, không có .html). Thêm \"group\": \"main\" để bài nằm ở phần Chính, không có thì vào phần Phụ. Thêm \"href\": \"/đường-dẫn\" để thẻ chuyển thẳng sang trang khác (vd Practice) thay vì mở file trong /conversation.",
+  "note": "Thêm bài mới: bỏ file .html vào /conversation rồi thêm 1 dòng vào items (file = tên file, không có .html). Thêm \"group\": \"main\" để bài nằm ở phần Chính, không có thì vào phần Phụ. Thêm \"href\": \"/đường-dẫn\" để thẻ chuyển thẳng sang trang khác (vd Practice) thay vì mở file trong /conversation. \"logo\": \"logos/x.svg\" (tính từ /conversation/) để dùng logo SVG thay cho icon emoji.",
   "items": [
     { "file": "cafe", "title": "At the Cafe", "vi": "Gọi đồ uống ở quán cà phê", "level": "A2 · B1 · B1+", "tag": "Đời sống", "icon": "☕", "tone": "#E9DFD3" },
     { "file": "pizza", "title": "Pizza Talk", "vi": "Đặt và gọi pizza", "level": "A2 · B1 · B1+", "tag": "Đời sống", "icon": "🍕", "tone": "#F1DCCF" },
@@ -12,12 +12,13 @@
     { "file": "it-leader", "title": "IT Leader Role-play", "vi": "Đóng vai trưởng nhóm IT", "level": "A2 · B1+", "tag": "Công việc", "icon": "💼", "tone": "#E4E4E7" },
     { "file": "interview", "title": "IT Job Interview", "vi": "Phỏng vấn xin việc IT", "level": "A2 · B1 · B1+", "tag": "Công việc", "icon": "🎤", "tone": "#E6E1D6" },
     { "file": "intern", "title": "The Intern", "vi": "Học cụm từ phim The Intern · 2 session, 206 thẻ có IPA", "level": "A2 · B1 · B1+", "tag": "Phim", "icon": "🎬", "tone": "#DDE3EA" },
-    { "file": "work-a1", "group": "main", "title": "Mẫu câu đi làm A1", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "A1", "tag": "Công việc", "icon": "✍️", "tone": "#E3E8DA" },
-    { "file": "work-a2", "group": "main", "title": "Mẫu câu đi làm A2", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "A2", "tag": "Công việc", "icon": "✍️", "tone": "#DDE6EC" },
-    { "file": "work-b1", "group": "main", "title": "Mẫu câu đi làm B1", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "B1", "tag": "Công việc", "icon": "✍️", "tone": "#EDE0D6" },
-    { "file": "work-b2", "group": "main", "title": "Mẫu câu đi làm B2", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "B2", "tag": "Công việc", "icon": "✍️", "tone": "#E4DDEA" },
-    { "file": "toeic", "group": "main", "title": "TOEIC Season 1", "vi": "Từ vựng TOEIC 0 – 450 · chia theo tuần, có IPA", "level": "TOEIC", "tag": "TOEIC", "icon": "📘", "tone": "#DCE9E2" },
-    { "file": "viu1", "group": "main", "href": "/practice?book=1", "title": "Vocabulary In Use 1", "vi": "Practice ViU 1 · Elementary · 60 unit", "level": "Elementary", "tag": "ViU", "icon": "📗", "tone": "#DDE8D9" },
-    { "file": "viu2", "group": "main", "href": "/practice?book=2", "title": "Vocabulary In Use 2", "vi": "Practice ViU 2 · Pre-int & Intermediate · 100 unit", "level": "Pre-int · Int", "tag": "ViU", "icon": "📙", "tone": "#EEE1D2" }
+    { "file": "work-a1", "group": "main", "logo": "logos/work-a1.svg", "title": "Mẫu câu đi làm A1", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "A1", "tag": "Công việc", "icon": "✍️", "tone": "#E3E8DA" },
+    { "file": "work-a2", "group": "main", "logo": "logos/work-a2.svg", "title": "Mẫu câu đi làm A2", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "A2", "tag": "Công việc", "icon": "✍️", "tone": "#DDE6EC" },
+    { "file": "work-b1", "group": "main", "logo": "logos/work-b1.svg", "title": "Mẫu câu đi làm B1", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "B1", "tag": "Công việc", "icon": "✍️", "tone": "#EDE0D6" },
+    { "file": "work-b2", "group": "main", "logo": "logos/work-b2.svg", "title": "Mẫu câu đi làm B2", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "B2", "tag": "Công việc", "icon": "✍️", "tone": "#E4DDEA" },
+    { "file": "toeic", "group": "main", "logo": "logos/toeic.svg", "title": "TOEIC Season 1", "vi": "Từ vựng TOEIC 0 – 450 · chia theo tuần, có IPA", "level": "TOEIC", "tag": "TOEIC", "icon": "📘", "tone": "#DCE9E2" },
+    { "file": "linking-words", "group": "main", "logo": "logos/linking-words.svg", "title": "Luyện từ nối", "vi": "Linking words khi nói · 12 bài, 77 từ nối có IPA", "level": "A2 · B1", "tag": "Speaking", "icon": "🔗", "tone": "#D8E6E4" },
+    { "file": "viu1", "group": "main", "logo": "logos/viu1.svg", "href": "/practice?book=1", "title": "Vocabulary In Use 1", "vi": "Practice ViU 1 · Elementary · 60 unit", "level": "Elementary", "tag": "ViU", "icon": "📗", "tone": "#DDE8D9" },
+    { "file": "viu2", "group": "main", "logo": "logos/viu2.svg", "href": "/practice?book=2", "title": "Vocabulary In Use 2", "vi": "Practice ViU 2 · Pre-int & Intermediate · 100 unit", "level": "Pre-int · Int", "tag": "ViU", "icon": "📙", "tone": "#EEE1D2" }
   ]
 }

@@ -22,6 +22,9 @@
   // "href": thẻ chuyển thẳng sang trang khác trong site (vd /practice?book=1) thay vì mở /conversation/<file>.html.
   function ext(x) { return typeof x.href === 'string' && /^\/(?!\/)[\w\/?=&.#-]*$/.test(x.href) ? x.href : ''; }
   function url(x) { return ext(x) || '#/talk/' + x.file; }
+  // "logo": file SVG/ảnh trong /conversation (vd logos/toeic.svg) thay cho icon emoji; không có thì dùng icon.
+  function logoSrc(x) { return typeof x.logo === 'string' && /^[\w\/.-]+\.(svg|png|webp)$/.test(x.logo) && x.logo.indexOf('..') < 0 ? BASE + x.logo : ''; }
+  function icon(x, cls) { var l = logoSrc(x); return l ? '<img class="' + cls + '" src="' + l + '" alt="">' : esc(x.icon || ''); }
   // Phần Chính (group: "main") đứng trước, phần Phụ sau — số thứ tự No. đi theo thứ tự này.
   function items() { var l = all(); return l.filter(isMain).concat(l.filter(function (x) { return !isMain(x); })); }
   function find(file) { return items().filter(function (x) { return x.file === file; })[0] || null; }
@@ -42,7 +45,7 @@
   function fillNav() {
     var box = document.getElementById('cvNav'); if (!box) return;
     var link = function (x) {
-      return '<a class="ix-link" href="' + esc(url(x)) + '" data-r="/talk/' + x.file + '"><span class="ix-li"><span class="cv-ni" aria-hidden="true">' + esc(x.icon || '•') + '</span><span>' + esc(x.title) + '</span></span></a>';
+      return '<a class="ix-link" href="' + esc(url(x)) + '" data-r="/talk/' + x.file + '"><span class="ix-li"><span class="cv-ni" aria-hidden="true">' + (logoSrc(x) ? icon(x, 'cv-logo') : esc(x.icon || '•')) + '</span><span>' + esc(x.title) + '</span></span></a>';
     };
     var main = items().filter(isMain), extra = items().filter(function (x) { return !isMain(x); });
     var cur = fileOf((location.hash || '').replace(/^#\//, ''));
@@ -89,7 +92,7 @@
     var book = function (x) {
       return '<a class="cv-book" href="' + esc(url(x)) + '" style="--tone:' + tone(x.tone) + '">' +
         '<span class="cv-top"><span class="cv-no">No. ' + no(list.indexOf(x)) + '</span><span class="cv-tag">' + esc(x.tag || '') + '</span></span>' +
-        '<span class="cv-ic" aria-hidden="true">' + esc(x.icon || '') + '</span>' +
+        '<span class="cv-ic" aria-hidden="true">' + icon(x, 'cv-logo') + '</span>' +
         '<span class="cv-name"><b>' + esc(x.title) + '</b><small>' + esc(x.vi || '') + '</small></span>' +
         '<span class="cv-foot"><span class="cv-lv">' + esc(x.level || '') + '</span><span class="cv-go" aria-hidden="true">→</span></span>' +
       '</a>';

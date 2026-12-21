@@ -345,3 +345,6 @@ body.cv-full .m-head,body.cv-full #ixNav,body.cv-full #ixToc,body.cv-full #ixOv{
 .ix-grp.ix-shut .ix-tg svg{transform:rotate(-90deg)}
 .ix-grp.ix-shut>:not(.ix-gh):not(.ix-tg){display:none}
 .ix-grp.ix-shut{margin-bottom:4px}
+/* Logo SVG của thẻ Talk (thay icon emoji khi có "logo") */
+.cv-ic img.cv-logo{display:block;width:1.45em;height:1.45em;border-radius:22%;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.cv-ni img.cv-logo{display:block;width:14px;height:14px;border-radius:4px}

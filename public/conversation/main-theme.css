@@ -1,0 +1,48 @@
+/* Bộ màu chung phần Chính — cùng 10 bộ màu với work-phrases.css. Xanh/đỏ của phần chấm đúng/sai giữ nguyên. */
+[data-theme="1"]{--brand:#b3261e;--head:#f0d4d2;--accent:#2e7d32;--bg:#fdf3ee;--soft:#fae6df;--line:#eed3c9} /* pizza: đỏ, xanh lá */
+[data-theme="2"]{--brand:#5d4037;--head:#eddfcb;--accent:#c08a4e;--bg:#f8f3ec;--soft:#efe4d6;--line:#dfcfbb} /* cà phê: nâu */
+[data-theme="3"]{--brand:#7b1e3a;--head:#e5d2d8;--accent:#d9b65d;--bg:#fcf7ea;--soft:#f5ead0;--line:#e6d7b4} /* nhà hàng: đỏ rượu, vàng kem */
+[data-theme="4"]{--brand:#6a3fa0;--head:#e1d9ec;--accent:#b79ae0;--bg:#f7f3fd;--soft:#ebe2f8;--line:#d9cbed} /* mua sắm: tím, lavender */
+[data-theme="5"]{--brand:#1b2f55;--head:#d6def1;--accent:#d4a537;--bg:#f5f6fa;--soft:#e6eaf3;--line:#cfd6e5} /* khách sạn: navy, vàng */
+[data-theme="6"]{--brand:#0b6aa6;--head:#cee1ed;--accent:#6cc0ee;--bg:#eff8fd;--soft:#dceffa;--line:#bfdeef} /* sân bay: xanh da trời */
+[data-theme="7"]{--brand:#b04a0c;--head:#efdbce;--accent:#f3a64c;--bg:#fff6ea;--soft:#ffe9cf;--line:#f2d4b0} /* trò chuyện: cam, kem */
+[data-theme="8"]{--brand:#14304f;--head:#cfe7e4;--accent:#17a398;--bg:#eff7f7;--soft:#dceeed;--line:#bfdcdb} /* IT: navy, teal */
+[data-theme="9"]{--brand:#3f4d5c;--head:#dbe4ef;--accent:#3d86d8;--bg:#f3f5f8;--soft:#e4e9ef;--line:#ced6df} /* phỏng vấn: xám, xanh dương */
+[data-theme="10"]{--brand:#2b6b3f;--head:#d5e1d9;--accent:#8cc63f;--bg:#f2f8f1;--soft:#e0efde;--line:#c5ddc3} /* nơi làm việc: xanh lá */
+
+/* ---------- TOEIC Season 1 (toeic.html) ---------- */
+[data-lesson="toeic"] body{background:var(--bg);--g:var(--brand);--b:var(--line)}
+[data-lesson="toeic"] header{background:var(--head);box-shadow:0 0 0 100vmax var(--head),0 3px 0 100vmax var(--accent);clip-path:inset(0 -100vmax -3px);margin-bottom:18px}
+[data-lesson="toeic"] .logo{background:#fff;color:var(--brand)}
+[data-lesson="toeic"] .hero{background:var(--brand)}
+[data-lesson="toeic"] .hero small{color:#ffffffc7}
+[data-lesson="toeic"] .hero svg path[fill="#ffcd78"],[data-lesson="toeic"] .hero svg path[fill="#ffd484"]{fill:var(--accent)}
+[data-lesson="toeic"] .ring{background:conic-gradient(var(--accent) var(--a),#ffffff2b 0)}
+[data-lesson="toeic"] .ring b{background:var(--brand)}
+[data-lesson="toeic"] nav button:not(.on):hover{background:var(--soft)}
+[data-lesson="toeic"] button:hover:not(:disabled){border-color:var(--accent)}
+[data-lesson="toeic"] .panel,[data-lesson="toeic"] aside{border-top:4px solid var(--accent)}
+[data-lesson="toeic"] .track{background:var(--soft)}[data-lesson="toeic"] .track div{background:var(--accent)}
+[data-lesson="toeic"] .pill,[data-lesson="toeic"] .sound{background:var(--soft);color:var(--brand)}
+[data-lesson="toeic"] mark{background:var(--soft);color:var(--brand)}
+[data-lesson="toeic"] .flip{background:var(--soft)}
+[data-lesson="toeic"] .q,[data-lesson="toeic"] .flip b{color:var(--brand)}
+
+/* ---------- Luyện từ nối (linking-words.html) ---------- */
+[data-lesson="linking"] body{background:var(--bg);--green:var(--brand);--dark:var(--brand);--pale:var(--soft);--edge:var(--line)}
+[data-lesson="linking"] header{background:var(--head);border-bottom:3px solid var(--accent)}
+[data-lesson="linking"] .brand svg rect{fill:var(--brand)}[data-lesson="linking"] .brand svg path[stroke]{stroke:var(--brand)}
+[data-lesson="linking"] .brand span{color:var(--brand)}
+[data-lesson="linking"] header nav{background:#ffffff80}
+[data-lesson="linking"] header button:not(.solid):not(.soft){background:#ffffff80;border-color:transparent}
+[data-lesson="linking"] header .soft{background:#fff}
+[data-lesson="linking"] button:hover,[data-lesson="linking"] select:hover{background:var(--soft)}
+[data-lesson="linking"] .solid:hover{background:var(--brand);filter:brightness(.88)}
+[data-lesson="linking"] .panel{border-top:4px solid var(--accent)}
+[data-lesson="linking"] .piece{background:var(--bg)}
+[data-lesson="linking"] .piece.ex{background:var(--soft);border-left-color:var(--accent)}
+[data-lesson="linking"] .tag,[data-lesson="linking"] .ico{background:var(--soft);color:var(--brand)}
+[data-lesson="linking"] mark{background:var(--soft);color:var(--brand);box-shadow:inset 0 -2px var(--accent)}
+[data-lesson="linking"] .empty{background:var(--soft)}
+[data-lesson="linking"] .track{background:var(--soft)}[data-lesson="linking"] .track i{background:var(--accent)}
+[data-lesson="linking"] #msg{background:var(--brand)}
