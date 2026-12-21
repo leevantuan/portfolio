@@ -15,6 +15,7 @@
     { "file": "work-a1", "title": "Mẫu câu đi làm A1", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "A1", "tag": "Công việc", "icon": "✍️", "tone": "#E3E8DA" },
     { "file": "work-a2", "title": "Mẫu câu đi làm A2", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "A2", "tag": "Công việc", "icon": "✍️", "tone": "#DDE6EC" },
     { "file": "work-b1", "title": "Mẫu câu đi làm B1", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "B1", "tag": "Công việc", "icon": "✍️", "tone": "#EDE0D6" },
-    { "file": "work-b2", "title": "Mẫu câu đi làm B2", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "B2", "tag": "Công việc", "icon": "✍️", "tone": "#E4DDEA" }
+    { "file": "work-b2", "title": "Mẫu câu đi làm B2", "vi": "Nhìn nghĩa, viết lại câu tiếng Anh · 500 câu có IPA", "level": "B2", "tag": "Công việc", "icon": "✍️", "tone": "#E4DDEA" },
+    { "file": "toeic", "title": "TOEIC Week 1", "vi": "Từ vựng TOEIC 0 – 450 · 160 từ có IPA", "level": "TOEIC", "tag": "TOEIC", "icon": "📘", "tone": "#DCE9E2" }
   ]
 }
