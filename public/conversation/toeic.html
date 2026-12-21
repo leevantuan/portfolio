@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#183c36;font:16px/1.5 "Segoe UI",Arial,sans-serif;--g:#126653;--b:#dbe4de;--m:#586f68}main,header{width:min(1100px,94%);margin:auto}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:20px 0}header strong{font-size:21px;letter-spacing:-.6px}.push{margin-left:auto}button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--b);background:white;padding:10px 14px;border-radius:11px;max-width:100%}button,select{cursor:pointer;font-size:14px;font-weight:600}button:hover:not(:disabled){border-color:#529e88;box-shadow:0 2px 6px #193b3112}button:disabled{cursor:default}button:focus-visible,input:focus,textarea:focus{outline:3px solid #edab53}button.primary,nav .on{background:var(--g);color:white;border-color:var(--g)}.hero{background:#113f36;color:white;border-radius:23px;display:flex;align-items:center;padding:25px 34px;justify-content:space-between;gap:20px}.hero svg{width:29%;max-height:118px}.hero small{color:#b8e5d4}.cap{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px}h1,h2,h3,p{margin:0}h1{font-size:36px;letter-spacing:-1px}.ring{background:conic-gradient(#ffca75 var(--a),#ffffff2b 0);border-radius:100%;padding:7px}.ring b{width:88px;height:88px;background:#113f36;display:grid;place-items:center;border-radius:50%;font-size:23px}nav{margin:18px 0;gap:6px}nav button{flex:1;padding:13px 4px;border:0;background:transparent;font-size:15px;white-space:nowrap}nav button:not(.on):hover{background:#e4ebe5}.panel,aside,dialog{border:1px solid var(--b);border-radius:19px;background:white;padding:26px;box-shadow:0 4px 12px #1e4d3b04;min-width:0;overflow-wrap:anywhere}small,.muted,footer{color:var(--m);font-size:14px}.grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:15px}.track{height:6px;background:#edf1ec;border-radius:6px;margin-top:14px;overflow:hidden}.track div{background:#30a17e;height:100%}.center{text-align:center}.q{font-size:clamp(27px,4vw,44px);line-height:1.2;letter-spacing:-1px;margin:10px auto}.face{padding:28px 0}.ipa{font:19px/1.6 Arial;color:var(--m)}.pill,kbd{display:inline-block;border-radius:8px;background:#ecf4ef;color:var(--g);font-size:13px;padding:4px 9px;font-weight:600}kbd{color:#50685f;background:#f1f3ef;font-family:inherit}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.options button{text-align:left;font-size:16px;padding:15px;display:flex;gap:12px;align-items:center}.ok{color:#12634e;background:#e0f6eb;border-color:#68b899}.bad{color:#9a3c26;background:#ffede5;border-color:#f1aa94}.sound{padding:7px;background:#e6f4ed;color:var(--g);border:none;border-radius:50%;vertical-align:middle}.sound svg{display:block}aside p,dialog p{margin:12px 0}.rule{height:1px;background:var(--b);margin:19px 0}.note{background:#fcf5e5;padding:15px;border-radius:13px;color:#74521b;font-size:14px;margin-top:18px}.example{font-size:17px;margin:12px 0 5px}mark{color:#0c634c;background:#daf3e6;font-weight:bold}footer{padding:20px 0 40px}.entry{display:grid;grid-template-columns:1.1fr 1fr 2fr auto;gap:15px;align-items:center;padding:17px 0;border-bottom:1px solid var(--b)}.entry b{font-size:18px}.entry small{display:block}.entry button{white-space:nowrap}.bar select{flex:auto}.fill{flex:1;min-width:120px}dialog{width:min(570px,94%);color:inherit}dialog::backdrop{background:#132f2999}textarea{width:100%;height:180px}.answer{width:100%;font-size:19px;padding:15px}.gap{font-size:25px;line-height:1.5;margin:14px 0}.wide{width:100%}.logo{display:grid;place-items:center;background:#ffca75;border-radius:11px;width:37px;height:37px}.flip{min-height:245px;background:#f2f8f3;margin:16px 0;cursor:pointer;border-radius:15px;display:grid;align-content:center;padding:16px}.flip:focus-visible{outline:2px solid green}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero svg{display:none}.hero{padding:18px;gap:6px}.ring b{width:60px;height:60px;font-size:17px}.hero .row{gap:4px;font-size:13px}h1{font-size:28px}header strong{font-size:17px}header{gap:5px;padding:12px 0}button,select{padding:9px;font-size:13px}.panel,aside{padding:16px}nav{display:grid;grid-template-columns:repeat(6,1fr);margin:10px 0}nav button{grid-column:span 2;font-size:14px;padding:9px 2px}nav button:nth-child(-n+2){grid-column:span 3}.entry{grid-template-columns:1fr auto}.entry div:nth-child(3){grid-column:1/-1;grid-row:3}.entry div:nth-child(2){grid-column:1/-1;grid-row:2}.bar{gap:6px}.options{grid-template-columns:1fr;gap:7px}.options button{padding:9px}.face{padding:16px 0}.cap{font-size:11px}.bar select{max-width:100%}.hero small{font-size:12px}}
-</style>
+#sync.warn{color:#b4532a}</style>
 <link rel="stylesheet" href="main-theme.css"><script src="main-theme.js" data-lesson="toeic"></script>
 <header><span class="logo"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M3 6Q10 4 16 10Q22 4 29 6V25Q22 23 16 28Q10 23 3 25ZM16 10V28"/></svg></span><strong>TOEIC Notes</strong><select class="push" aria-label="Tuần học" id="week"></select><button onclick="openData()">＋ Thêm tuần</button></header>
 <main>
@@ -10,7 +10,7 @@
 <svg viewBox="0 0 300 120" aria-hidden="true"><path d="M0 82Q87 131 99 73C112 11 41 56 87 83Q134 111 190 58" fill="none" stroke="#90c6af" stroke-width="2" stroke-dasharray="5 6"/><path fill="#ffcd78" d="M150 44L279 7 218 99 201 66 176 85 179 58Z"/><path fill="#fff7db" d="M150 44L279 7 179 58ZM201 66L279 7 218 99Z"/><path fill="#d18a37" d="M176 85L201 66 279 7 190 59Z"/><path fill="#ffd484" d="M131 13l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM260 73l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></svg>
 <div class="ring" id="ring"><b id="pct"></b></div></section>
 <nav id="nav"></nav><div id="bar" class="row bar"></div><div id="view"></div>
-<footer class="row"><span id="save"></span><button class="push" onclick="openData()">Sao lưu / Khôi phục</button></footer>
+<footer class="row"><span id="save"></span><span id="sync" role="status"></span><button class="push" onclick="openData()">Sao lưu / Khôi phục</button></footer>
 </main>
 <dialog id="data"><div class="row"><h2>Tuần học & dữ liệu</h2><button class="push" onclick="$('data').close()">Đóng</button></div>
 <p>Thêm <b id="nextweek"></b> bằng cách dán mỗi mục trên một dòng. Dùng dấu | hoặc cột Excel để tách 6 phần. Thay từ cần điền bằng ~ trong câu tiếng Anh.</p>
@@ -341,14 +341,192 @@ compare|v|kəmˈpeə(r)|so sánh|Let's ~ the prices of these two laptops.|Hãy s
 competitor|n|kəmˈpetɪtə(r)|đối thủ|The company has a strong ~ in the market.|Công ty có một đối thủ mạnh trên thị trường.
 complaint|n|kəmˈpleɪnt|phàn nàn|They received a ~ from a customer.|Họ nhận được một lời phàn nàn từ khách hàng.
 complete|v|kəmˈpliːt|hoàn thành|She worked hard to ~ the project on time.|Cô ấy làm việc chăm chỉ để hoàn thành dự án đúng hạn.
+</script>
+<script id="source3" type="text/plain">
+computer|n|kəmˈpjuːtə(r)|máy tính|Please shut down your ~ before you leave the office.|Vui lòng tắt máy tính trước khi rời văn phòng.
+concert|n|ˈkɒnsət|buổi hòa nhạc|They went to a ~ last night.|Tối qua họ đi xem hòa nhạc.
+conference|n|ˈkɒnfərəns|hội nghị, hội thảo|I am attending a ~ next week.|Tuần sau tôi sẽ dự một hội nghị.
+confirm|v|kənˈfɜːm|xác nhận|We will ~ all orders by email.|Chúng tôi sẽ xác nhận mọi đơn hàng qua email.
+contact|v|ˈkɒntækt|liên lạc|You can ~ us by email or phone.|Bạn có thể liên lạc với chúng tôi qua email hoặc điện thoại.
+contain|v|kənˈteɪn|chứa, chứa đựng|This drink doesn't ~ any alcohol.|Đồ uống này không chứa cồn.
+contract|n|ˈkɒntrækt|hợp đồng|We signed a ~ to rent the apartment for a year.|Chúng tôi ký hợp đồng thuê căn hộ một năm.
+control|v|kənˈtrəʊl|kiểm soát|Companies must ~ costs.|Các công ty phải kiểm soát chi phí.
+conversation|n|ˌkɒnvəˈseɪʃn|cuộc hội thoại, cuộc trò chuyện|I had a ~ with my boss last Friday.|Thứ Sáu tuần trước tôi đã nói chuyện với sếp.
+cook|n|kʊk|đầu bếp|The ~ prepared a delicious meal for the guests.|Đầu bếp đã chuẩn bị một bữa ăn ngon cho khách.
+cook|v|kʊk|nấu|He learned to ~ his favorite meal.|Anh ấy đã học nấu món ăn yêu thích của mình.
+cooking|n|ˈkʊkɪŋ|nấu ăn|Her passion for ~ led her to become a chef.|Niềm đam mê nấu ăn đã đưa cô ấy trở thành đầu bếp.
+copy|n|ˈkɒpi|bản, bản sao|Please make a ~ of this document.|Vui lòng sao một bản tài liệu này.
+corner|n|ˈkɔːnə(r)|góc|Please write your address in the top ~ of the letter.|Vui lòng viết địa chỉ của bạn ở góc trên của lá thư.
+correct|adj|kəˈrekt|chính xác|Please confirm that this information is ~.|Vui lòng xác nhận thông tin này là chính xác.
+cost|n|kɒst|giá, chi phí|Companies are finding ways to reduce the ~ of production.|Các công ty đang tìm cách giảm chi phí sản xuất.
+cost|v|kɒst|trị giá, phải trả|The latest smartphone model will ~ $999.|Mẫu điện thoại mới nhất sẽ có giá 999 đô la.
+costly|adj|ˈkɒstli|đắt đỏ, tốn kém|Living in the city can be ~.|Sống ở thành phố có thể rất tốn kém.
+country|n|ˈkʌntri|đất nước, nông thôn|House prices are rising across the ~.|Giá nhà đang tăng trên khắp cả nước.
+create|v|kriˈeɪt|tạo ra|The new hotel can ~ up to 200 jobs.|Khách sạn mới có thể tạo ra tới 200 việc làm.
+credit card|n|ˈkredɪt kɑːd|thẻ tín dụng|He used his ~ to buy the latest smartphone online.|Anh ấy dùng thẻ tín dụng để mua điện thoại mới nhất trên mạng.
+cross|v|krɒs|đi qua|They had to ~ the busy street carefully.|Họ phải băng qua con phố đông đúc một cách cẩn thận.
+crop|n|krɒp|mùa màng, vụ|We had a very good ~ of apples last year.|Năm ngoái chúng tôi được một vụ táo rất bội thu.
+crowd|n|kraʊd|đám đông|A large ~ attended the outdoor concert last night.|Một đám đông lớn đã đến xem buổi hòa nhạc ngoài trời tối qua.
+crowded|adj|ˈkraʊdɪd|đông đúc|The supermarket was so ~.|Siêu thị rất đông người.
+cry|v|kraɪ|khóc|I heard somebody ~ in the next room.|Tôi nghe thấy ai đó khóc ở phòng bên cạnh.
+cupboard|n|ˈkʌbəd|tủ, tủ đựng bát đĩa|They have a new ~ in their kitchen.|Họ có một chiếc tủ bát mới trong bếp.
+curtain|n|ˈkɜːtn|rèm cửa|Please close the ~, the sun is too bright.|Làm ơn kéo rèm lại, nắng chói quá.
+customer|n|ˈkʌstəmə(r)|khách hàng|He is our biggest ~.|Anh ấy là khách hàng lớn nhất của chúng tôi.
+cut|v|kʌt|cắt, giảm|The company is trying to ~ costs.|Công ty đang cố gắng cắt giảm chi phí.
+daily|adj|ˈdeɪli|hằng ngày|Many people still read a ~ newspaper.|Nhiều người vẫn đọc báo hằng ngày.
+dance|n|dɑːns|buổi khiêu vũ|We hold a ~ every year to raise money for charity.|Mỗi năm chúng tôi tổ chức một buổi khiêu vũ để gây quỹ từ thiện.
+dance|v|dɑːns|nhảy múa|The crowd began to ~ and sing along with the band.|Đám đông bắt đầu nhảy và hát theo ban nhạc.
+date|n|deɪt|ngày tháng|We will confirm the ~ of the meeting next week.|Tuần sau chúng tôi sẽ xác nhận ngày họp.
+decision|n|dɪˈsɪʒn|quyết định|You need to make the right ~.|Bạn cần đưa ra quyết định đúng đắn.
+decide|v|dɪˈsaɪd|quyết định|I need to ~ whether to look for a new job.|Tôi cần quyết định có nên tìm việc mới hay không.
+delay|n|dɪˈleɪ|sự chậm trễ, sự trì hoãn|They suffered a ~ at the airport.|Họ bị chậm trễ ở sân bay.
+delay|v|dɪˈleɪ|hoãn lại|Bad weather may ~ my flight.|Thời tiết xấu có thể làm chuyến bay của tôi bị hoãn.
+delivery|n|dɪˈlɪvəri|sự phân phát, sự giao hàng|The ~ of the package was delayed due to bad weather.|Việc giao gói hàng bị chậm do thời tiết xấu.
+department|n|dɪˈpɑːtmənt|khoa, phòng|She works in the marketing ~.|Cô ấy làm ở phòng marketing.
+department store|n|dɪˈpɑːtmənt stɔː(r)|cửa hàng bách hóa|We went to the ~ to buy new clothes.|Chúng tôi đến cửa hàng bách hóa để mua quần áo mới.
+depend|v|dɪˈpend|phụ thuộc|Your salary will ~ on your experience.|Lương của bạn sẽ phụ thuộc vào kinh nghiệm.
+design|v|dɪˈzaɪn|thiết kế|She will ~ a website for her company.|Cô ấy sẽ thiết kế một trang web cho công ty.
+designer|n|dɪˈzaɪnə(r)|nhà thiết kế|Our ~ created the new website for the company.|Nhà thiết kế của chúng tôi đã làm trang web mới cho công ty.
+desk|n|desk|bàn làm việc|My boss is sitting at his ~.|Sếp tôi đang ngồi ở bàn làm việc.
+dessert|n|dɪˈzɜːt|món tráng miệng|What would you like for ~?|Bạn muốn ăn món tráng miệng gì?
+detail|n|ˈdiːteɪl|chi tiết|He explained every ~ of his plan during the meeting.|Anh ấy giải thích từng chi tiết kế hoạch trong cuộc họp.
+develop|v|dɪˈveləp|phát triển|The company plans to ~ new software.|Công ty định phát triển phần mềm mới.
+different|adj|ˈdɪfrənt|khác|We need to make a ~ plan.|Chúng ta cần lập một kế hoạch khác.
+difficult|adj|ˈdɪfɪkəlt|khó khăn|It's ~ to find a job in this city.|Ở thành phố này rất khó tìm việc.
+digital camera|n|ˈdɪdʒɪtl ˈkæmrə|máy ảnh kỹ thuật số|She bought a new ~.|Cô ấy mua một chiếc máy ảnh kỹ thuật số mới.
+dinner|n|ˈdɪnə(r)|bữa tối|They had a cozy ~ at home.|Họ có một bữa tối ấm cúng ở nhà.
+direction|n|dəˈrekʃn|sự chỉ dẫn, phương hướng|Is this the right ~ to the nearest coffee shop?|Đây có đúng hướng đến quán cà phê gần nhất không?
+discount|n|ˈdɪskaʊnt|tiền khấu trừ, sự giảm giá|The store offered a 20% ~ during the holiday sales.|Cửa hàng giảm giá 20% trong đợt khuyến mãi dịp lễ.
+discover|v|dɪˈskʌvə(r)|khám phá|This book will help you ~ the joys of cooking!|Cuốn sách này sẽ giúp bạn khám phá niềm vui nấu nướng!
+discuss|v|dɪˈskʌs|thảo luận|They will ~ the new project in the meeting room.|Họ sẽ thảo luận dự án mới trong phòng họp.
+dish|n|dɪʃ|đĩa, món ăn|Pho is a famous Vietnamese ~.|Phở là một món ăn nổi tiếng của Việt Nam.
+display|n|dɪˈspleɪ|sự trưng bày|The window ~ changes once a month.|Phần trưng bày ở cửa kính thay đổi mỗi tháng một lần.
+display|v|dɪˈspleɪ|trưng bày|She will ~ her artwork at the gallery.|Cô ấy sẽ trưng bày tác phẩm của mình ở phòng tranh.
+doctor|n|ˈdɒktə(r)|bác sĩ|The ~ told her to drink more water.|Bác sĩ bảo cô ấy uống nhiều nước hơn.
+document|n|ˈdɒkjumənt|tài liệu|This is an important ~.|Đây là một tài liệu quan trọng.
+donate|v|dəʊˈneɪt|quyên góp|They ~ a lot of money to charity.|Họ quyên góp rất nhiều tiền cho từ thiện.
+donation|n|dəʊˈneɪʃn|sự quyên tặng, đồ quyên tặng|They make a large ~ to charity every year.|Mỗi năm họ đều quyên góp một khoản lớn cho từ thiện.
+double room|n|ˌdʌbl ˈruːm|phòng đôi|I booked a ~ with a city view.|Tôi đã đặt một phòng đôi nhìn ra thành phố.
+down|adv|daʊn|xuống|He carefully climbed ~ the ladder.|Anh ấy cẩn thận trèo xuống thang.
+download|v|ˌdaʊnˈləʊd|tải xuống|The file will only take a few seconds to ~.|Tệp chỉ mất vài giây để tải xuống.
+downtown|adv|ˌdaʊnˈtaʊn|trung tâm thành phố|We decided to go ~ to try a new restaurant.|Chúng tôi quyết định vào trung tâm thành phố thử một nhà hàng mới.
+draw|v|drɔː|vẽ|She likes to ~ pictures in her free time.|Cô ấy thích vẽ tranh lúc rảnh rỗi.
+drawer|n|drɔː(r)|ngăn kéo|He opened the top ~ of his desk to find a pen.|Anh ấy mở ngăn kéo trên cùng của bàn để tìm bút.
+dress|n|dres|váy liền|She wore a beautiful ~ to the formal event.|Cô ấy mặc một chiếc váy đẹp đến buổi sự kiện trang trọng.
+dress|v|dres|mặc quần áo|I have to ~ in a suit and tie for work.|Tôi phải mặc vest và thắt cà vạt khi đi làm.
+drink|n|drɪŋk|đồ uống|She ordered a cold ~ on a hot summer day.|Cô ấy gọi một ly đồ uống lạnh vào ngày hè nóng nực.
+drink|v|drɪŋk|uống|What would you like to ~?|Bạn muốn uống gì?
+drive|v|draɪv|lái xe|She learned how to ~ a car at the age of 18.|Cô ấy học lái ô tô năm 18 tuổi.
+driver|n|ˈdraɪvə(r)|tài xế|My father is a careful ~.|Bố tôi là một tài xế cẩn thận.
+early|adj/adv|ˈɜːli|sớm|They woke up ~ to go to work on time.|Họ dậy sớm để đi làm đúng giờ.
+earn|v|ɜːn|kiếm được|She can ~ a high salary as a software engineer.|Cô ấy có thể kiếm được mức lương cao khi làm kỹ sư phần mềm.
+easy|adj|ˈiːzi|dễ dàng|The printer is ~ to use.|Máy in này dễ sử dụng.
+eat|v|iːt|ăn|Would you like something to ~?|Bạn có muốn ăn gì không?
+education|n|ˌedʒuˈkeɪʃn|giáo dục|A good ~ is the key to personal growth and success in life.|Một nền giáo dục tốt là chìa khóa để phát triển bản thân và thành công trong cuộc sống.
+electricity|n|ɪˌlekˈtrɪsəti|điện|The ~ has been turned off.|Điện đã bị cắt.
+electronic|adj|ɪˌlekˈtrɒnɪk|thuộc điện tử|The store sells a variety of ~ devices.|Cửa hàng bán nhiều loại thiết bị điện tử.
+elevator|n|ˈelɪveɪtə(r)|thang máy|I took the ~ to my office on the 10th floor.|Tôi đi thang máy lên văn phòng ở tầng 10.
+email|n|ˈiːmeɪl|thư điện tử|I received an important ~ from my boss.|Tôi nhận được một email quan trọng từ sếp.
+email|v|ˈiːmeɪl|gửi (thư điện tử)|I need to ~ the report to my manager.|Tôi cần gửi báo cáo qua email cho quản lý.
+employee|n|ɪmˈplɔɪiː|nhân viên|The company hired a new ~ for the sales team.|Công ty đã tuyển một nhân viên mới cho nhóm bán hàng.
+empty|adj|ˈempti|trống rỗng|She opened the box and found it ~.|Cô ấy mở hộp ra và thấy nó trống rỗng.
+energy|n|ˈenədʒi|năng lượng|The demand for ~ is increasing.|Nhu cầu năng lượng đang tăng.
+engine|n|ˈendʒɪn|động cơ|My car needs a new ~.|Xe của tôi cần động cơ mới.
+engineer|n|ˌendʒɪˈnɪə(r)|kỹ sư|She works for a tech company as an ~.|Cô ấy làm kỹ sư cho một công ty công nghệ.
+engineering|n|ˌendʒɪˈnɪərɪŋ|kỹ thuật, công việc kỹ sư|He studied ~ at university.|Anh ấy học ngành kỹ thuật ở đại học.
+enjoy|v|ɪnˈdʒɔɪ|thích thú, thưởng thức|They sat back to ~ the movie.|Họ ngồi thư giãn để thưởng thức bộ phim.
+enter|v|ˈentə(r)|đi vào|He tried to ~ the meeting room without making any noise.|Anh ấy cố vào phòng họp mà không gây tiếng động.
+entrance|n|ˈentrəns|lối vào|They are standing at the ~ of the cinema.|Họ đang đứng ở lối vào rạp chiếu phim.
+envelope|n|ˈenvələʊp|phong bì|I couldn't read the address on the ~.|Tôi không đọc được địa chỉ trên phong bì.
+environment|n|ɪnˈvaɪrənmənt|môi trường|It's important to take care of the ~.|Bảo vệ môi trường là điều quan trọng.
+equipment|n|ɪˈkwɪpmənt|trang thiết bị|The gym has modern exercise ~.|Phòng gym có trang thiết bị tập luyện hiện đại.
+event|n|ɪˈvent|sự kiện|The charity ~ raised a large amount of money.|Sự kiện từ thiện đã quyên góp được một khoản tiền lớn.
+examination|n|ɪɡˌzæmɪˈneɪʃn|kiểm tra, kỳ thi|She felt nervous before the ~.|Cô ấy thấy hồi hộp trước kỳ thi.
+excellent|adj|ˈeksələnt|xuất sắc|Both the food and the service are ~.|Cả đồ ăn lẫn dịch vụ đều xuất sắc.
+exercise|n|ˈeksəsaɪz|bài tập|She finished the writing ~ in ten minutes.|Cô ấy làm xong bài tập viết trong mười phút.
+expensive|adj|ɪkˈspensɪv|đắt tiền, đắt đỏ|She bought an ~ handbag yesterday.|Hôm qua cô ấy mua một chiếc túi xách đắt tiền.
+experience|n|ɪkˈspɪəriəns|kinh nghiệm|Do you have any work ~?|Bạn có kinh nghiệm làm việc nào không?
+experience|v|ɪkˈspɪəriəns|trải nghiệm, trải qua, gặp phải|We often ~ problems with our computer systems.|Chúng tôi thường gặp sự cố với hệ thống máy tính.
+explain|v|ɪkˈspleɪn|giải thích|Could you please ~ how this machine works?|Bạn vui lòng giải thích cách máy này hoạt động được không?
+extra|adj|ˈekstrə|thêm|Breakfast is provided at no ~ cost.|Bữa sáng được phục vụ mà không tính thêm phí.
+eye|n|aɪ|mắt|Something got in my ~.|Có gì đó bay vào mắt tôi.
+face|n|feɪs|mặt|She had a bright smile on her ~.|Cô ấy nở nụ cười rạng rỡ trên khuôn mặt.
+factory|n|ˈfæktri|nhà máy, xí nghiệp|The ~ produces thousands of cars each month.|Nhà máy sản xuất hàng nghìn chiếc ô tô mỗi tháng.
+fail|v|feɪl|thất bại|The software may ~ to work correctly.|Phần mềm có thể không hoạt động đúng.
+fall|v|fɔːl|rơi xuống, giảm xuống|The demand for gas may ~ next year.|Nhu cầu khí đốt có thể giảm vào năm sau.
+familiar|adj|fəˈmɪliə(r)|quen thuộc|His face looks ~ to me.|Khuôn mặt anh ấy trông quen quen.
+family|n|ˈfæməli|gia đình|This is a summer movie for the whole ~.|Đây là bộ phim mùa hè dành cho cả gia đình.
+famous|adj|ˈfeɪməs|nổi tiếng|That store is ~ for winter clothes.|Cửa hàng đó nổi tiếng với quần áo mùa đông.
+fan|n|fæn|người hâm mộ|She's a big ~ of the actor and has seen all of his movies.|Cô ấy rất hâm mộ nam diễn viên đó và đã xem hết phim của anh ấy.
+far|adj|fɑː(r)|xa|The restaurant is not ~ from here.|Nhà hàng không xa đây.
+farm|n|fɑːm|nông trại|The family spent weekends at their ~.|Gia đình dành những ngày cuối tuần ở nông trại.
+fashion|n|ˈfæʃn|thời trang|They made their money in the ~ business.|Họ kiếm tiền từ ngành kinh doanh thời trang.
+festival|n|ˈfestɪvl|lễ hội|The annual music ~ attracts thousands of people.|Lễ hội âm nhạc hằng năm thu hút hàng nghìn người.
+field|n|fiːld|đồng ruộng, cánh đồng|The children ran across the open ~.|Bọn trẻ chạy băng qua cánh đồng rộng.
+file|n|faɪl|tệp, tài liệu, túi đựng tài liệu|All important documents are held in the same ~.|Tất cả tài liệu quan trọng được để chung trong một tập hồ sơ.
+fill|v|fɪl|làm đầy, nhồi nhét|Please ~ the box with books.|Hãy xếp đầy sách vào hộp.
+film|n|fɪlm|bộ phim|We're planning to watch a ~ at the cinema this evening.|Tối nay chúng tôi định đi xem phim ở rạp.
+final|adj|ˈfaɪnl|cuối cùng|My boss will make the ~ decision.|Sếp tôi sẽ đưa ra quyết định cuối cùng.
+finance|n|ˈfaɪnæns|tài chính|He has a strong background in ~.|Anh ấy có nền tảng vững chắc về tài chính.
+find|v|faɪnd|tìm kiếm, tìm thấy|We need to ~ a good restaurant near our office.|Chúng tôi cần tìm một nhà hàng ngon gần văn phòng.
+fine|adj|faɪn|ổn, tốt|They sell good food and ~ wines.|Họ bán đồ ăn ngon và rượu vang hảo hạng.
+finish|v|ˈfɪnɪʃ|kết thúc|We hope to ~ the project this week.|Chúng tôi hy vọng hoàn thành dự án trong tuần này.
+firm|n|fɜːm|công ty, doanh nghiệp|She works for a law ~.|Cô ấy làm việc cho một công ty luật.
+fish|n|fɪʃ|cá|We decided to have grilled ~ for dinner.|Chúng tôi quyết định ăn cá nướng vào bữa tối.
+fit|adj|fɪt|khỏe mạnh, khỏe khoắn|She does yoga to keep ~.|Cô ấy tập yoga để giữ cơ thể khỏe mạnh.
+fix|v|fɪks|sửa chữa|They couldn't ~ my old computer.|Họ không sửa được chiếc máy tính cũ của tôi.
+flight|n|flaɪt|chuyến bay|Their ~ was delayed for two hours due to bad weather.|Chuyến bay của họ bị hoãn hai tiếng vì thời tiết xấu.
+floor|n|flɔː(r)|sàn nhà, tầng|My office is on the fifth ~.|Văn phòng tôi ở tầng năm.
+flower|n|ˈflaʊə(r)|hoa|He gave her a red ~.|Anh ấy tặng cô ấy một bông hoa đỏ.
+fly|v|flaɪ|bay|They will ~ from London to New York.|Họ sẽ bay từ London đến New York.
+folder|n|ˈfəʊldə(r)|kẹp tài liệu|He kept all his important documents in a ~ on his desk.|Anh ấy cất tất cả tài liệu quan trọng trong một kẹp hồ sơ trên bàn.
+follow|v|ˈfɒləʊ|làm theo, tuân theo|Please ~ the instructions below.|Vui lòng làm theo hướng dẫn bên dưới.
+food|n|fuːd|thức ăn|Demand for healthy ~ is increasing.|Nhu cầu về thực phẩm lành mạnh đang tăng.
+football|n|ˈfʊtbɔːl|bóng đá|On Saturday we went to a ~ match.|Thứ Bảy chúng tôi đi xem một trận bóng đá.
+foreign|adj|ˈfɒrən|nước ngoài|She is studying a ~ language.|Cô ấy đang học một ngoại ngữ.
+forget|v|fəˈɡet|quên|Don't ~ your laptop password.|Đừng quên mật khẩu laptop của bạn.
+form|n|fɔːm|tờ đơn|Please fill out the online ~ on our website.|Vui lòng điền vào mẫu đơn trực tuyến trên trang web của chúng tôi.
+free|adj|friː|miễn phí|The water park is ~ for children under ten.|Công viên nước miễn phí cho trẻ em dưới mười tuổi.
+friend|n|frend|bạn bè|I'm meeting my ~ for coffee later this afternoon.|Chiều nay tôi sẽ gặp bạn uống cà phê.
+fruit|n|fruːt|trái cây|Would you like some ~ for dessert?|Bạn có muốn ăn trái cây tráng miệng không?
+full|adj|fʊl|đầy|The glass is ~ of water.|Cốc đầy nước.
+furniture|n|ˈfɜːnɪtʃə(r)|đồ nội thất|We ordered some new ~ 2 weeks ago.|Chúng tôi đã đặt một ít đồ nội thất mới cách đây 2 tuần.
+future|n|ˈfjuːtʃə(r)|tương lai|The company needs a plan for its ~.|Công ty cần một kế hoạch cho tương lai.
+gain|v|ɡeɪn|đạt được, thu được|She hopes to ~ a lot of experience from the job.|Cô ấy hy vọng thu được nhiều kinh nghiệm từ công việc.
+game|n|ɡeɪm|trò chơi|The company is developing a new ~ for mobile phones.|Công ty đang phát triển một trò chơi mới cho điện thoại di động.
+garage|n|ˈɡærɑːʒ|ga-ra, nơi để ô tô|I parked my car in the ~.|Tôi đỗ xe trong ga-ra.
+garden|n|ˈɡɑːdn|vườn|Our job is to take care of your ~.|Công việc của chúng tôi là chăm sóc khu vườn của bạn.
+garment|n|ˈɡɑːmənt|quần áo|This ~ must be washed by hand.|Bộ quần áo này phải giặt tay.
+get off|ph.v|ɡet ɒf|xuống (xe)|We need to ~ at the next bus stop.|Chúng ta cần xuống ở trạm xe buýt tiếp theo.
+gift|n|ɡɪft|quà tặng|She wrapped the ~ in colorful paper.|Cô ấy gói quà bằng giấy nhiều màu.
+give|v|ɡɪv|cho, đưa|She decided to ~ her old clothes to a local charity.|Cô ấy quyết định tặng quần áo cũ cho một tổ chức từ thiện địa phương.
+glass|n|ɡlɑːs|cốc, thủy tinh|I filled the ~ with cold water.|Tôi rót đầy nước lạnh vào cốc.
+glove|n|ɡlʌv|găng tay|I lost my left ~ on the bus.|Tôi làm mất chiếc găng tay trái trên xe buýt.
+go out|ph.v|ɡəʊ aʊt|đi ra ngoài|We decided to ~ for dinner.|Chúng tôi quyết định ra ngoài ăn tối.
+goal|n|ɡəʊl|mục tiêu|They are trying to reach their sales ~.|Họ đang cố đạt mục tiêu doanh số.
+good|adj|ɡʊd|tốt, hay|My colleague gave me some ~ advice.|Đồng nghiệp đã cho tôi vài lời khuyên hay.
+government|n|ˈɡʌvənmənt|chính phủ|It's time for the ~ to take action.|Đã đến lúc chính phủ phải hành động.
+graduate|v|ˈɡrædʒueɪt|tốt nghiệp|He will ~ with a degree in finance.|Anh ấy sẽ tốt nghiệp với tấm bằng tài chính.
+great|adj|ɡreɪt|lớn, tuyệt vời|Her performance on stage was truly ~.|Màn trình diễn trên sân khấu của cô ấy thực sự tuyệt vời.
+greet|v|ɡriːt|chào mừng|All staff should ~ customers warmly.|Tất cả nhân viên nên chào đón khách hàng nồng nhiệt.
+group|n|ɡruːp|nhóm|I want someone who can work well in a ~.|Tôi cần người có thể làm việc tốt trong nhóm.
+guess|v|ɡes|đoán|I ~ the total amount is about $5,000.|Tôi đoán tổng số tiền khoảng 5.000 đô la.
+guest|n|ɡest|khách|Every ~ will receive a small gift at the event.|Mỗi vị khách sẽ nhận một món quà nhỏ tại sự kiện.
+guide|n|ɡaɪd|hướng dẫn viên|We hired a ~ to take us around the city.|Chúng tôi thuê một hướng dẫn viên đưa đi tham quan thành phố.
+gym|n|dʒɪm|phòng tập thể hình|She goes to the ~ every morning.|Sáng nào cô ấy cũng đến phòng gym.
+hair|n|heə(r)|tóc|She visits a ~ salon every week.|Tuần nào cô ấy cũng đến tiệm làm tóc.
+hall|n|hɔːl|đại sảnh, hội trường|New employees are standing in the ~.|Các nhân viên mới đang đứng ở hội trường.
+hand|n|hænd|bàn tay|Please raise your ~ if you have a question.|Hãy giơ tay nếu bạn có câu hỏi.
+handbag|n|ˈhændbæɡ|túi xách|She puts her phone into her ~.|Cô ấy bỏ điện thoại vào túi xách.
+happen|v|ˈhæpən|xảy ra|We cannot predict what will ~ next year.|Chúng ta không thể đoán trước điều gì sẽ xảy ra vào năm sau.
 </script><script>
 const $=id=>document.getElementById(id), esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),norm=t=>t.trim().toLowerCase().replace(/\s+/g,' ').replaceAll('’',"'")
-const key='toeic.notes.160.v1',tabs=['Danh sách','Flashcard','Chọn nghĩa','Spelling','Điền từ'],states=['Chưa thuộc','Thuộc lần 1','Thuộc lần 2','Thuộc lần 3 · Đã thuộc'],parts={n:'Danh từ',v:'Động từ',adv:'Trạng từ',adj:'Tính từ',prep:'Giới từ',np:'Cụm danh từ',conj:'Liên từ'}
+const key='toeic.notes.160.v1',tabs=['Danh sách','Flashcard','Chọn nghĩa','Spelling','Điền từ'],states=['Chưa thuộc','Thuộc lần 1','Thuộc lần 2','Thuộc lần 3 · Đã thuộc'],parts={n:'Danh từ',v:'Động từ',adv:'Trạng từ',adj:'Tính từ',prep:'Giới từ',np:'Cụm danh từ','ph.v':'Cụm động từ',conj:'Liên từ'}
 function parse(s){let seen=new Set;return s.trim().split(/\r?\n/).map((line,i)=>{
 let a=line.split(/[|\t]/).map(x=>x.trim()),id=norm(a.slice(0,2).join('|'))
 if(a.length!==6||a.some(x=>!x)||a[4].split('~').length!==2||seen.has(id))throw Error('Kiểm tra dòng '+(i+1)+'. Cần 6 phần, đúng một dấu ~ và không trùng từ cùng từ loại.')
 seen.add(id);return a})}
-const builtin=['source','source2'].map(id=>parse($(id).textContent)),base=builtin[0]
+const builtin=['source','source2','source3'].map(id=>parse($(id).textContent)),base=builtin[0]
 let db={extra:[],scores:{},w:0},mode=2,filter='all',dir=0,query='',queue=[],i=0,miss=[],done=false,flipped=false,choices=[],words=[],w=0
 function validate(d){if(!Array.isArray(d.extra)||!d.extra.every(s=>typeof s==='string'&&parse(s).length)||!Number.isInteger(d.w)||d.w<0||d.w>builtin.length-1+d.extra.length||!d.scores||typeof d.scores!=='object'||Array.isArray(d.scores)||!Object.values(d.scores).every(x=>[-1,1,2,3].includes(x)))throw Error('Bản sao không hợp lệ.');return d}
 try{if(localStorage.getItem(key))db=validate(JSON.parse(localStorage.getItem(key)))}catch{}
@@ -358,10 +536,11 @@ $('week').onchange=e=>loadWeek(+e.target.value)
 function openData(){$('nextweek').textContent='Week '+(builtin.length+1+db.extra.length);$('error').textContent='';$('data').showModal()}
 function addWeek(){try{parse($('paste').value);db.extra.push($('paste').value);$('paste').value='';$('data').close();loadWeek(builtin.length-1+db.extra.length)}catch(e){$('error').textContent=e.message}}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='TOEIC-backup-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('importer').onchange=async e=>{try{let d=validate(JSON.parse(await e.target.files[0].text()));if(confirm('Thay thế tiến độ và các tuần bổ sung bằng bản sao này?')){db=d;$('data').close();loadWeek(db.w)}}catch{$('error').textContent='Không đọc được bản sao. Hãy chọn đúng file JSON đã xuất.'}e.target.value=''}
+$('importer').onchange=async e=>{try{let d=validate(JSON.parse(await e.target.files[0].text()));if(confirm('Thay thế tiến độ và các tuần bổ sung bằng bản sao này?')){db=d;$('data').close();loadWeek(db.w);if(onScore)for(let id in db.scores)onScore(id,db.scores[id])}}catch{$('error').textContent='Không đọc được bản sao. Hãy chọn đúng file JSON đã xuất.'}e.target.value=''}
 const score=x=>db.scores[x.id]||0,state=x=>states[Math.max(0,score(x))],pos=x=>esc(x.pos.split('/').map(p=>Object.hasOwn(parts,p)?parts[p]:p).join(' / ')),ipa=x=>'<span class="ipa">/'+esc(x.ipa)+'/</span>'
 function stats(){let n=words.length,k=words.filter(x=>score(x)==3).length,p=Math.floor(k*100/n);$('counts').innerHTML='<b>'+n+' mục</b> · '+k+' đã thuộc · '+(n-k)+' cần học';$('ring').style.setProperty('--a',p+'%');$('pct').textContent=p+'%'}
-function setScore(x,v){db.scores[x.id]=v;save();stats()}
+let onScore=null // toeic-sync.js gắn vào để đẩy lên database
+function setScore(x,v){db.scores[x.id]=v;save();stats();if(onScore)onScore(x.id,v)}
 function subset(){return words.filter(x=>filter==='all'||(filter==='weak'?score(x)<3:Math.max(0,score(x))===+filter))}
 function select(label,vals,val,fn){return '<select aria-label="'+label+'" onchange="'+fn+';start()">'+vals.map(([k,t])=>'<option value="'+k+'" '+(k==val?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>'}
 function switchMode(m){let keep=mode&&m&&mode!==m&&queue.length?queue:null;mode=m;query='';start(keep)}
@@ -379,7 +558,7 @@ function list(){let a=subset().filter(x=>norm(x.en+' '+x.vi).includes(norm(query
 
 function mix(a){a=a.slice();for(let j=a.length-1;j>0;j--){let r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a}
 function start(fixed,shuffle=false){stats();controls();if(!mode){queue=[];return list()}let pool=subset();queue=fixed|| (shuffle?mix(pool):pool.sort((a,b)=>score(a)-score(b)));i=0;miss=[];show()}
-function options(x){let a=[x],sets=['amazing awesome','bad badly awful','actor actress','among between','bicycle bike','attract attractive','benefit advantage','appear arise','angry angrily','blackboard board','boil boiled','bookcase bookshelf','bookshop bookstore','break broken','careful carefully','clear clearly','celebrate celebration'];let pool=mix(words.concat(w?base.map(([en,pos,ipa,vi])=>({en,pos,ipa,vi})):[])).sort((a,b)=>(b.pos===x.pos)-(a.pos===x.pos))
+function options(x){let a=[x],sets=['amazing awesome','bad badly awful','actor actress','among between','bicycle bike','attract attractive','benefit advantage','appear arise','angry angrily','blackboard board','boil boiled','bookcase bookshelf','bookshop bookstore','break broken','careful carefully','clear clearly','celebrate celebration','cook cooking','crowd crowded','decide decision','design designer','donate donation','draw drawer','drive driver','engineer engineering','electricity electronic'];let pool=mix(words.concat(w?base.map(([en,pos,ipa,vi])=>({en,pos,ipa,vi})):[])).sort((a,b)=>(b.pos===x.pos)-(a.pos===x.pos))
 for(let y of pool){if(a.some(z=>norm(y.en)==norm(z.en)||norm(y.vi)==norm(z.vi)||sets.some(s=>s.split(' ').includes(z.en)&&s.split(' ').includes(y.en))))continue;a.push(y);if(a.length==4)break}return mix(a)}
 function help(){return '<h3>Tiến độ ghi nhớ</h3><p>Đúng liên tiếp <b>1 → 2 → 3 lần</b>. Đủ 3 lần là đã thuộc.</p><p>Sai một lần → <b>Chưa thuộc</b>.</p><p>Chọn <b>Cần học</b> để ôn từ chưa đủ 3 lần.</p><div class="note">'+['','','Dùng phím 1–4 để chọn, sau đó nhấn Enter để tiếp tục.','Gõ từ theo nghĩa và IPA. Nhấn Enter để kiểm tra, Enter lần nữa để tiếp tục.','Điền từ còn thiếu. Nhấn Enter để kiểm tra, Enter lần nữa để tiếp tục.'][mode]+'</div>'}
 function show(){done=flipped=false;let x=queue[i],v=$('view')
@@ -394,7 +573,7 @@ if($('ans'))$('ans').focus({preventScroll:true});if(mode===1)$('side').innerHTML
 function detail(x){return '<h2>'+esc(x.en)+sound(x)+'</h2>'+ipa(x)+'<p>'+pos(x)+' · <b>'+esc(x.vi)+'</b></p>'+example(x)}
 function flip(){flipped=!flipped;let x=queue[i];if(!flipped)return show();document.querySelector('.flip').innerHTML='<div>'+detail(x)+'</div>'}
 function choose(j){if(done)return;document.querySelectorAll('.options button').forEach((b,k)=>{b.disabled=true;if(choices[k]===queue[i])b.className='ok';else if(k===j)b.className='bad'});grade(choices[j]===queue[i])}
-function check(){if(done)return;let t=norm($('ans').value);if(!t)return $('ans').focus();let word=norm(queue[i].en);grade(t===word||({'aeroplane':'airplane','any more':'anymore','any time':'anytime','all right':'alright','afterwards':'afterward','center':'centre','centimeter':'centimetre','colour':'color','cell phone':'cellphone','chilli':'chili','blonde':'blond'})[word]===t)}
+function check(){if(done)return;let t=norm($('ans').value);if(!t)return $('ans').focus();let word=norm(queue[i].en);grade(t===word||({'aeroplane':'airplane','any more':'anymore','any time':'anytime','all right':'alright','afterwards':'afterward','center':'centre','centimeter':'centimetre','colour':'color','cell phone':'cellphone','chilli':'chili','blonde':'blond','email':'e-mail'})[word]===t)}
 function grade(ok){if(done)return;done=true;let x=queue[i];if(!ok)miss.push(x);setScore(x,ok?Math.min(3,Math.max(0,score(x))+1):-1);if(db.auto!==false)speak(x.j,true)
 if(mode===1)return next()
 if($('ans')){$('ans').disabled=true;$('ans').classList.add(ok?'ok':'bad');$('ans').nextElementSibling.remove()}
@@ -411,4 +590,4 @@ if(k==='Enter'){e.preventDefault();if(done)next();else if(mode===1)flip();else i
 else if(!done&&mode===2&&/^[1-4]$/.test(k))choose(+k-1)
 else if(mode===1&&['1','2'].includes(k))grade(k==='2')})
 loadWeek(db.w)
-</script></html>
+</script><script src="toeic-sync.js"></script></html>

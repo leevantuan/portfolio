@@ -49,3 +49,6 @@ Deploy_Learn
 # Tiến độ bài Talk "Mẫu câu đi làm" khi chạy local (prod lưu ở Firestore progress/work-a1, work-a2, work-b1, work-b2)
 /data/work-*-progress.json
 /data/work-*-progress.json.tmp
+# Tiến độ bài Talk "TOEIC" khi chạy local (prod lưu ở Firestore progress/toeic)
+/data/toeic-progress.json
+/data/toeic-progress.json.tmp
