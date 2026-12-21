@@ -30,6 +30,8 @@ interface ViuStorageState {
 
 const ENGHUB_DONE_KEY = 'enghub_docs_done';
 const BOOK_PREF_KEY = 'docs-practice-book';
+const MAIN_THEME_KEY = 'work-theme-v1'; // chung với public/conversation (work-phrases.js, main-theme.js)
+const MAIN_THEME_COUNT = 10;
 /** Lưu tiến độ trên server: local = data/viu-progress.json (server/progress-server.mjs), prod Vercel = Redis (api/progress.mjs). */
 const LOCAL_PROGRESS_API = '/api/progress';
 /**
@@ -159,7 +161,42 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     this.originalFileUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.originalPath);
   }
 
+  // ---------- Bộ màu chung phần Chính (giống Mẫu câu đi làm / TOEIC / Luyện từ nối) ----------
+  // Dùng chung lựa chọn work-theme-v1: "tự đổi" thì mỗi lần mở trang sang bộ màu kế tiếp, cố định thì giữ bộ đó.
+  mainTheme = 1;
+  /** true khi URL có ?book=1|2: trang chỉ dành cho 1 cuốn, không hiện nút chuyển ViU 1 ↔ ViU 2. */
+  bookLocked = false;
+  private prevRootFontSize = '';
+
+  private loadMainTheme(step: boolean): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const t = { pick: 0, now: 0 };
+    try {
+      const o = JSON.parse(localStorage.getItem(MAIN_THEME_KEY) || 'null');
+      if (o) for (const k of ['pick', 'now'] as const) if (Number.isInteger(o[k]) && o[k] >= 0 && o[k] <= MAIN_THEME_COUNT) t[k] = o[k];
+    } catch { /* ignore */ }
+    t.now = t.pick || (step || !t.now ? (t.now % MAIN_THEME_COUNT) + 1 : t.now);
+    try { localStorage.setItem(MAIN_THEME_KEY, JSON.stringify(t)); } catch { /* ignore */ }
+    this.mainTheme = t.now;
+  }
+
+  /** Nút 🎨: sang bộ màu kế tiếp (nếu đang cố định 1 bộ thì chuyển về chế độ tự đổi). */
+  nextMainTheme(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    try {
+      const o = JSON.parse(localStorage.getItem(MAIN_THEME_KEY) || 'null') || {};
+      localStorage.setItem(MAIN_THEME_KEY, JSON.stringify({ pick: 0, now: Number.isInteger(o.now) ? o.now : this.mainTheme }));
+    } catch { /* ignore */ }
+    this.loadMainTheme(true);
+  }
+
   ngOnInit(): void {
+    this.loadMainTheme(true);
+    if (isPlatformBrowser(this.platformId)) {
+      // Cỡ chữ gốc 16px như các bài Chính khác (site dùng 15px); trả lại khi rời trang.
+      this.prevRootFontSize = document.documentElement.style.fontSize;
+      document.documentElement.style.fontSize = '16px';
+    }
     this.loadStorageState();
     this.initVoices();
     if (isPlatformBrowser(this.platformId)) {
@@ -171,6 +208,8 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     this.rebuildSession();
     // Chọn sách: ?book=2 trên URL > lựa chọn lần trước > ViU 1
     const q = this.route.snapshot.queryParamMap.get('book');
+    // Mở từ thẻ Talk (?book=1 / ?book=2): mỗi cuốn là 1 trang riêng, ẩn nút chuyển sách.
+    this.bookLocked = q === '1' || q === '2';
     let pref: string | null = null;
     if (isPlatformBrowser(this.platformId)) {
       try { pref = localStorage.getItem(BOOK_PREF_KEY); } catch { /* ignore */ }
@@ -251,6 +290,7 @@ export class DocsPageComponent implements OnInit, OnDestroy {
       window.removeEventListener('pagehide', this.pagehideHandler);
       document.removeEventListener('fullscreenchange', this.fullscreenHandler);
       this.flushPush();
+      document.documentElement.style.fontSize = this.prevRootFontSize;
     }
   }
 

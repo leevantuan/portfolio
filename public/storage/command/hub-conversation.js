@@ -22,6 +22,8 @@
   // "href": thẻ chuyển thẳng sang trang khác trong site (vd /practice?book=1) thay vì mở /conversation/<file>.html.
   function ext(x) { return typeof x.href === 'string' && /^\/(?!\/)[\w\/?=&.#-]*$/.test(x.href) ? x.href : ''; }
   function url(x) { return ext(x) || '#/talk/' + x.file; }
+  // "src": trang trong site mở trong khung bài như các bài khác (vd /practice?book=1), thay cho /conversation/<file>.html.
+  function srcOf(x) { return typeof x.src === 'string' && /^\/(?!\/)[\w\/?=&.-]*$/.test(x.src) ? x.src : BASE + x.file + '.html'; }
   // "logo": file SVG/ảnh trong /conversation (vd logos/toeic.svg) thay cho icon emoji; không có thì dùng icon.
   function logoSrc(x) { return typeof x.logo === 'string' && /^[\w\/.-]+\.(svg|png|webp)$/.test(x.logo) && x.logo.indexOf('..') < 0 ? BASE + x.logo : ''; }
   function icon(x, cls) { var l = logoSrc(x); return l ? '<img class="' + cls + '" src="' + l + '" alt="">' : esc(x.icon || ''); }
@@ -64,7 +66,7 @@
   }
 
   function open(x, idx) {
-    var src = BASE + x.file + '.html';
+    var src = srcOf(x);
     if (full && full.getAttribute('data-file') === x.file) return;
     close();
     full = document.createElement('div');
@@ -74,9 +76,9 @@
       '<div class="cv-bar">' +
         '<a class="cv-back" href="#/talk" aria-label="Quay lại danh sách Conversation"><svg class="m-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>Conversation</span></a>' +
         '<div class="cv-bt"><b>' + esc(x.title) + '</b><small>No. ' + no(idx) + ' · ' + esc(x.level || '') + '</small></div>' +
-        '<a class="cv-ext" href="' + src + '" target="_blank" rel="noopener" title="Mở ở tab mới" aria-label="Mở ở tab mới"><svg class="m-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>' +
+        '<a class="cv-ext" href="' + esc(src) + '" target="_blank" rel="noopener" title="Mở ở tab mới" aria-label="Mở ở tab mới"><svg class="m-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>' +
       '</div>' +
-      '<iframe src="' + src + '" title="' + esc(x.title) + '"></iframe>';
+      '<iframe src="' + esc(src) + '" title="' + esc(x.title) + '" allowfullscreen></iframe>';
     document.body.appendChild(full);
     document.body.classList.add('cv-full');
   }

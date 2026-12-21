@@ -45,3 +45,49 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ===== Đồng bộ phần Chính: 10 bộ màu sáng (giống public/conversation/main-theme.css) + font/cỡ chữ chung ===== */
+.viu-main[data-main-theme="1"]{--p-brand:#b3261e;--p-head:#f0d4d2;--p-accent:#2e7d32;--p-bg:#fdf3ee;--p-soft:#fae6df;--p-line:#eed3c9}
+.viu-main[data-main-theme="2"]{--p-brand:#5d4037;--p-head:#eddfcb;--p-accent:#c08a4e;--p-bg:#f8f3ec;--p-soft:#efe4d6;--p-line:#dfcfbb}
+.viu-main[data-main-theme="3"]{--p-brand:#7b1e3a;--p-head:#e5d2d8;--p-accent:#d9b65d;--p-bg:#fcf7ea;--p-soft:#f5ead0;--p-line:#e6d7b4}
+.viu-main[data-main-theme="4"]{--p-brand:#6a3fa0;--p-head:#e1d9ec;--p-accent:#b79ae0;--p-bg:#f7f3fd;--p-soft:#ebe2f8;--p-line:#d9cbed}
+.viu-main[data-main-theme="5"]{--p-brand:#1b2f55;--p-head:#d6def1;--p-accent:#d4a537;--p-bg:#f5f6fa;--p-soft:#e6eaf3;--p-line:#cfd6e5}
+.viu-main[data-main-theme="6"]{--p-brand:#0b6aa6;--p-head:#cee1ed;--p-accent:#6cc0ee;--p-bg:#eff8fd;--p-soft:#dceffa;--p-line:#bfdeef}
+.viu-main[data-main-theme="7"]{--p-brand:#b04a0c;--p-head:#efdbce;--p-accent:#f3a64c;--p-bg:#fff6ea;--p-soft:#ffe9cf;--p-line:#f2d4b0}
+.viu-main[data-main-theme="8"]{--p-brand:#14304f;--p-head:#cfe7e4;--p-accent:#17a398;--p-bg:#eff7f7;--p-soft:#dceeed;--p-line:#bfdcdb}
+.viu-main[data-main-theme="9"]{--p-brand:#3f4d5c;--p-head:#dbe4ef;--p-accent:#3d86d8;--p-bg:#f3f5f8;--p-soft:#e4e9ef;--p-line:#ced6df}
+.viu-main[data-main-theme="10"]{--p-brand:#2b6b3f;--p-head:#d5e1d9;--p-accent:#8cc63f;--p-bg:#f2f8f1;--p-soft:#e0efde;--p-line:#c5ddc3}
+
+/* Ghi đè biến màu của site (sáng/tối) chỉ trong trang này */
+.viu-main{
+  --bg:var(--p-bg);--surface:#fff;--surface-1:#fff;--surface-2:#fff;--surface-3:var(--p-soft);
+  --border:var(--p-line);--border-soft:var(--p-soft);--border-cyan:var(--p-accent);
+  --text-1:#18181b;--text-2:#4b4b55;--text-3:#6b6b75;
+  --accent:var(--p-brand);--accent-text:var(--p-brand);--accent-cyan:var(--p-brand);--accent-electric:var(--p-accent);
+  --accent-glow:color-mix(in srgb,var(--p-brand) 25%,transparent);--btn-ink:#fff;--grid-cyan:transparent;
+  color-scheme:light;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;
+}
+.viu-main h1,.viu-main h2,.viu-main h3,.viu-main h4,.viu-main .font-mono-tech{font-family:inherit;letter-spacing:normal}
+.viu-main > header{background:var(--p-head) !important;border-bottom:3px solid var(--p-accent) !important}
+.viu-main .rounded-sm{border-radius:10px}
+.viu-main .rounded-md,.viu-main .rounded-lg{border-radius:14px}
+
+/* Cỡ chữ theo thang của các bài Chính khác (work-phrases / TOEIC / Luyện từ nối: 12–16px, tiêu đề 20–28px).
+   Trang gốc dùng chữ rất nhỏ (10–12px) kiểu terminal nên nâng lên tương ứng. */
+.viu-main [class~="text-[10px]"]{font-size:12px;line-height:1.4}
+.viu-main [class~="text-[11px]"]{font-size:13px;line-height:1.45}
+.viu-main .text-xs{font-size:14px;line-height:1.45}
+.viu-main .text-sm{font-size:15px;line-height:1.5}
+.viu-main .text-base{font-size:16px}
+.viu-main .text-lg{font-size:18px}
+.viu-main .text-xl{font-size:21px}
+.viu-main .text-2xl{font-size:26px;letter-spacing:-.4px}
+.viu-main .uppercase{letter-spacing:.06em}
+@media (min-width:640px){.viu-main [class~="sm:text-sm"]{font-size:15px}.viu-main [class~="sm:text-base"]{font-size:16px}.viu-main [class~="sm:text-xl"]{font-size:21px}.viu-main [class~="sm:text-2xl"]{font-size:28px}.viu-main [class~="sm:text-3xl"]{font-size:30px}.viu-main [class~="sm:text-4xl"]{font-size:36px}}
+
+/* Header thương hiệu khi mở 1 cuốn (giống TOEIC Notes / Luyện từ nối) */
+.viu-brand{align-items:center;gap:11px;min-width:0}
+.viu-brand img{flex:none;border-radius:11px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.viu-brand strong{display:block;font-size:20px;line-height:1.15;letter-spacing:-.5px;color:var(--text-1);white-space:nowrap}
+.viu-brand span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--p-brand);white-space:nowrap}

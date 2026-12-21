@@ -46,3 +46,6 @@
 [data-lesson="linking"] .empty{background:var(--soft)}
 [data-lesson="linking"] .track{background:var(--soft)}[data-lesson="linking"] .track i{background:var(--accent)}
 [data-lesson="linking"] #msg{background:var(--brand)}
+
+/* ---------- Font & cỡ chữ chung cho mọi bài Chính (giống work-phrases.css) ---------- */
+[data-lesson] body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
