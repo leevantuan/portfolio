@@ -17,7 +17,13 @@
   var data = null, loadErr = '', loading = null;
   var full = null; // overlay element khi đang mở 1 bài
 
-  function items() { return data && Array.isArray(data.items) ? data.items.filter(function (x) { return x && /^[\w-]+$/.test(x.file || ''); }) : []; }
+  function all() { return data && Array.isArray(data.items) ? data.items.filter(function (x) { return x && /^[\w-]+$/.test(x.file || ''); }) : []; }
+  function isMain(x) { return x.group === 'main'; }
+  // "href": thẻ chuyển thẳng sang trang khác trong site (vd /practice?book=1) thay vì mở /conversation/<file>.html.
+  function ext(x) { return typeof x.href === 'string' && /^\/(?!\/)[\w\/?=&.#-]*$/.test(x.href) ? x.href : ''; }
+  function url(x) { return ext(x) || '#/talk/' + x.file; }
+  // Phần Chính (group: "main") đứng trước, phần Phụ sau — số thứ tự No. đi theo thứ tự này.
+  function items() { var l = all(); return l.filter(isMain).concat(l.filter(function (x) { return !isMain(x); })); }
   function find(file) { return items().filter(function (x) { return x.file === file; })[0] || null; }
   function fileOf(sub) { var m = /^talk\/([\w-]+)$/.exec(sub || ''); return m ? m[1] : null; }
 
@@ -35,9 +41,14 @@
   // ---------- sidebar ----------
   function fillNav() {
     var box = document.getElementById('cvNav'); if (!box) return;
-    box.innerHTML = items().map(function (x) {
-      return '<a class="ix-link" href="#/talk/' + x.file + '" data-r="/talk/' + x.file + '"><span class="ix-li"><span class="cv-ni" aria-hidden="true">' + esc(x.icon || '•') + '</span><span>' + esc(x.title) + '</span></span></a>';
-    }).join('');
+    var link = function (x) {
+      return '<a class="ix-link" href="' + esc(url(x)) + '" data-r="/talk/' + x.file + '"><span class="ix-li"><span class="cv-ni" aria-hidden="true">' + esc(x.icon || '•') + '</span><span>' + esc(x.title) + '</span></span></a>';
+    };
+    var main = items().filter(isMain), extra = items().filter(function (x) { return !isMain(x); });
+    var cur = fileOf((location.hash || '').replace(/^#\//, ''));
+    var openExtra = extra.some(function (x) { return x.file === cur; });
+    box.innerHTML = main.map(link).join('') +
+      (extra.length ? '<details class="cv-more"' + (openExtra ? ' open' : '') + '><summary>Phụ · ' + extra.length + ' bài</summary>' + extra.map(link).join('') + '</details>' : '');
     $$('[data-cv="count"]').forEach(function (el) { el.textContent = items().length + ' bài'; });
     var h = location.hash || '';
     $$('#cvNav [data-r]').forEach(function (a) { a.classList.toggle('cur', '#' + a.getAttribute('data-r') === h); });
@@ -75,19 +86,23 @@
       '<h1>Conversation</h1><p>Mỗi bài là một tình huống thực tế: thẻ câu nói theo 3 cấp độ, nghe – nói – luyện tập. Chọn một cuốn để mở toàn màn hình, bấm <b>← Conversation</b> để quay lại kệ sách.</p></section>';
     if (loadErr) return out + '<div class="card dv-hero"><p>' + esc(loadErr) + '</p></div>';
     if (!list.length) return out + '<div class="card dv-hero"><p>Chưa có bài hội thoại nào.</p></div>';
-    return out + '<div class="cv-shelf">' + list.map(function (x, i) {
-      return '<a class="cv-book" href="#/talk/' + x.file + '" style="--tone:' + tone(x.tone) + '">' +
-        '<span class="cv-top"><span class="cv-no">No. ' + no(i) + '</span><span class="cv-tag">' + esc(x.tag || '') + '</span></span>' +
+    var book = function (x) {
+      return '<a class="cv-book" href="' + esc(url(x)) + '" style="--tone:' + tone(x.tone) + '">' +
+        '<span class="cv-top"><span class="cv-no">No. ' + no(list.indexOf(x)) + '</span><span class="cv-tag">' + esc(x.tag || '') + '</span></span>' +
         '<span class="cv-ic" aria-hidden="true">' + esc(x.icon || '') + '</span>' +
         '<span class="cv-name"><b>' + esc(x.title) + '</b><small>' + esc(x.vi || '') + '</small></span>' +
         '<span class="cv-foot"><span class="cv-lv">' + esc(x.level || '') + '</span><span class="cv-go" aria-hidden="true">→</span></span>' +
       '</a>';
-    }).join('') + '</div>';
+    };
+    var main = list.filter(isMain), extra = list.filter(function (x) { return !isMain(x); });
+    return out +
+      (main.length ? '<h2 class="cv-sec">Chính · ' + main.length + ' bài</h2><div class="cv-shelf">' + main.map(book).join('') + '</div>' : '') +
+      (extra.length ? '<details class="cv-more cv-more-pg"><summary>Phụ · ' + extra.length + ' bài</summary><div class="cv-shelf">' + extra.map(book).join('') + '</div></details>' : '');
   }
 
   function tocFor() {
     return '<div class="toc-hd">Conversation</div><div class="toc">' + items().map(function (x, i) {
-      return '<a href="#/talk/' + x.file + '">' + no(i) + ' · ' + esc(x.title) + '</a>';
+      return '<a href="' + esc(url(x)) + '">' + no(i) + ' · ' + esc(x.title) + '</a>';
     }).join('') + '</div>';
   }
 
@@ -103,6 +118,7 @@
       return;
     }
     var f = fileOf(sub), x = f && find(f);
+    if (x && ext(x)) { location.replace(ext(x)); return; } // link cũ #/talk/viu1 → sang thẳng trang đích
     if (x) { open(x, items().indexOf(x)); document.title = title(sub) + ' · Study Hub'; }
     else close();
     if (f && !x) { location.replace('#/talk'); return; }

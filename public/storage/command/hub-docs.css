@@ -294,6 +294,14 @@
 .cv-title p{font-size:14px;color:var(--m-t2);margin:0;max-width:640px;line-height:1.6}
 .cv-title .pill{margin-bottom:12px}
 .cv-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cv-sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--m-t2);margin:0 0 12px}
+.cv-more>summary{cursor:pointer;list-style:none;color:var(--m-t2);font-size:13px;user-select:none}
+.cv-more>summary::-webkit-details-marker{display:none}
+.cv-more>summary::before{content:'▸ ';display:inline-block;width:1em}
+.cv-more[open]>summary::before{content:'▾ '}
+#cvNav .cv-more>summary{padding:6px 10px;font-size:12px}
+.cv-more-pg{margin-top:28px;padding-top:16px;border-top:1px dashed var(--m-border,#d4d4d8)}
+.cv-more-pg>summary{font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
 .cv-book{--tone:#E4E4E7;position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;min-height:0;padding:12px 12px 12px 20px;border-radius:4px 10px 10px 4px;background:var(--tone);color:#111;text-decoration:none;overflow:hidden;
  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.06),0 6px 14px -8px rgba(0,0,0,.25);transition:transform .18s,box-shadow .18s}
 .cv-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.06) 70%,rgba(255,255,255,.35))}
@@ -328,3 +336,12 @@ body.cv-full .m-head,body.cv-full #ixNav,body.cv-full #ixToc,body.cv-full #ixOv{
 .cv-full iframe{flex:1;display:block;width:100%;min-height:0;border:0;background:#fff}
 @media(max-width:420px){.cv-back span{display:none}.cv-back{padding:0}}
 @media(min-width:768px){.cv-bar{padding:0 16px}}
+/* Sidebar: nút thu gọn / mở từng nhóm */
+#ixNav .ix-grp{position:relative}
+#ixNav .ix-grp>.ix-gh{padding-right:34px}
+.ix-tg{position:absolute;top:5px;right:2px;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--m-t3);cursor:pointer;padding:0}
+.ix-tg:hover{background:var(--m-subtle);color:#111}
+.ix-tg svg{width:15px;height:15px;transition:transform .18s}
+.ix-grp.ix-shut .ix-tg svg{transform:rotate(-90deg)}
+.ix-grp.ix-shut>:not(.ix-gh):not(.ix-tg){display:none}
+.ix-grp.ix-shut{margin-bottom:4px}

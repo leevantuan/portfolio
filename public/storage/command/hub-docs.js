@@ -82,6 +82,35 @@
     $$('[data-a1="notes"]').forEach(function (el) { el.textContent = wDone() + '/' + wItems().length; });
   }
 
+  // ---------- sidebar: thu gọn / mở từng nhóm (English Hub, Cisco, Docs, Talk) ----------
+  // Lưu các nhóm đang mở trong localStorage; lần đầu chỉ mở nhóm của trang hiện tại.
+  var NAV_KEY = 'hub-nav-open';
+  function grpKey(g) { var h = g.querySelector('.ix-gh'); return h ? h.getAttribute('href') || '' : ''; }
+  function navOpenKeys() { try { var v = JSON.parse(localStorage.getItem(NAV_KEY)); return Array.isArray(v) ? v : null; } catch (e) { return null; } }
+  function navSave() {
+    try { localStorage.setItem(NAV_KEY, JSON.stringify($$('#ixNav .ix-grp:not(.ix-shut)').map(grpKey))); } catch (e) { /* ignore */ }
+  }
+  function navInit() {
+    var keys = navOpenKeys();
+    $$('#ixNav .ix-grp').forEach(function (g) {
+      var name = (g.querySelector('.ix-gh span:not(.sx-logo):not(.ix-c)') || {}).textContent || '';
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ix-tg'; b.setAttribute('aria-label', 'Thu gọn / mở ' + name);
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+      b.addEventListener('click', function () { g.classList.toggle('ix-shut'); b.setAttribute('aria-expanded', String(!g.classList.contains('ix-shut'))); navSave(); });
+      g.insertBefore(b, g.firstChild);
+      var open = keys ? keys.indexOf(grpKey(g)) >= 0 : false;
+      g.classList.toggle('ix-shut', !open);
+      b.setAttribute('aria-expanded', String(open));
+    });
+  }
+  function navOpenActive(r) {
+    var act = r.name === 'home' ? '' : r.name === 'conv' ? '/talk' : '/docs';
+    var h = act && document.querySelector('#ixNav .ix-gh[data-r="' + act + '"]');
+    var g = h && h.closest('.ix-grp');
+    if (g && g.classList.contains('ix-shut')) { g.classList.remove('ix-shut'); var b = g.querySelector('.ix-tg'); if (b) b.setAttribute('aria-expanded', 'true'); }
+  }
+
   // ---------- routing ----------
   function route() {
     var h = location.hash || '';
@@ -112,6 +141,7 @@
       var k = a.getAttribute('data-r');
       a.classList.toggle('cur', docs ? k === r.path : k === 'home');
     });
+    navOpenActive(r);
     var tt = r.name === 'conv' && window.HubConversation ? window.HubConversation.title(r.sub) : r.name === 'improve' && window.HubImprove ? window.HubImprove.title(r.sub) : r.name === 'v100' && window.HubVocab100 ? window.HubVocab100.title(r.sub) : { docs: 'Docs', viu1: 'Vocabulary In Use - 01', viu2: 'Vocabulary In Use - 02', plan: 'A1 - A2', notes: 'A1 - A2 · Lưu ý học' }[r.name];
     document.title = docs ? (tt + ' · Study Hub') : 'Study Hub · English & Cisco';
   }
@@ -164,14 +194,8 @@
   function viewDocsHome() {
     return crumb([['Docs']]) +
       '<section class="card dv-hero m-grid-surface"><div class="pill"><i></i><span>Docs · Practice Studio</span></div>' +
-      '<h1>Docs · Practice Studio</h1><p>Tài liệu luyện tập kèm UI làm bài: Vocabulary In Use (ViU 1, ViU 2), lộ trình từ vựng 100 ngày và bài Writing Introduce Yourself.</p></section>' +
+      '<h1>Docs · Practice Studio</h1><p>Tài liệu luyện tập kèm UI làm bài: lộ trình từ vựng 100 ngày và bài Writing Introduce Yourself.</p></section>' +
       '<div class="dv-grid">' +
-      '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">ViU</span><span><h2>Vocabulary In Use - 01</h2><p style="font-size:12px;color:var(--m-t3)">Elementary · 60 Unit · 1.224 mục từ</p></span></div>' +
-      '<p>Xem file gốc ViU_1 ngay trong Hub, hoặc mở Practice UI để làm quiz, flashcard và đánh dấu từ đã thuộc.</p>' +
-      '<div class="hb"><a class="bp" href="#/docs/viu1"><span>Xem file gốc</span><span>→</span></a><a class="bs" href="/docs"><span>Practice UI</span><span>↗</span></a></div></article>' +
-      '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">ViU</span><span><h2>Vocabulary In Use - 02</h2><p style="font-size:12px;color:var(--m-t3)">Pre-intermediate &amp; Intermediate · 100 Unit</p></span></div>' +
-      '<p>Cùng format ViU 1: thẻ từ có IPA + nghĩa + ví dụ, timeline, luyện tập, lịch ôn. Ví dụ tự soạn theo ngữ cảnh công việc IT &amp; đời sống.</p>' +
-      '<div class="hb"><a class="bp" href="#/docs/viu2"><span>Xem file gốc</span><span>→</span></a><a class="bs" href="/docs?book=2"><span>Practice UI</span><span>↗</span></a></div></article>' +
       '<article class="card hov dv-card"><div class="hh" style="margin:0"><span class="sx-logo lg">100</span><span><h2>Từ vựng chuyên sâu · 100 ngày</h2><p style="font-size:12px;color:var(--m-t3)">15 từ/ngày · A1 → B2 · công việc &amp; đời sống</p></span></div>' +
       '<p>Mỗi từ học đủ họ từ, V-s/V-ing/V2/V3, collocation, 8 cấu trúc theo level và nhóm câu đối chiếu; kèm hội thoại + bài viết mỗi ngày.</p>' +
       '<div class="hb"><a class="bp" href="#/docs/vocab-100"><span>Mở lộ trình</span><span>→</span></a></div></article>' +
@@ -328,7 +352,7 @@
         return '<a data-go="nt-' + (i + 1) + '">' + (i + 1) + '. ' + esc(s.title) + '</a>';
       }).join('') + '</div>' + box;
     }
-    return '<div class="toc-hd">Docs</div><div class="toc"><a href="#/docs/viu1">Vocabulary In Use - 01</a><a href="#/docs/viu2">Vocabulary In Use - 02</a><a href="#/docs/vocab-100">Từ vựng 100 ngày</a><a href="#/docs/improve">Introduce Yourself</a></div>';
+    return '<div class="toc-hd">Docs</div><div class="toc"><a href="#/docs/vocab-100">Từ vựng 100 ngày</a><a href="#/docs/improve">Introduce Yourself</a></div>';
   }
 
   // ---------- actions ----------
@@ -409,5 +433,6 @@
   window.addEventListener('hashchange', function () { render(false); });
   window.addEventListener('storage', function (e) { if (e.key === KEY) { P = loadP(); if (route().name !== 'home') render(true); else updateCounts(); } });
   ensureData().then(updateCounts);
+  navInit();
   render(false);
 })();
