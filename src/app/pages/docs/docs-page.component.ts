@@ -173,20 +173,18 @@ export class DocsPageComponent implements OnInit, OnDestroy {
     const t = { pick: 0, now: 0 };
     try {
       const o = JSON.parse(localStorage.getItem(MAIN_THEME_KEY) || 'null');
-      if (o) for (const k of ['pick', 'now'] as const) if (Number.isInteger(o[k]) && o[k] >= 0 && o[k] <= MAIN_THEME_COUNT) t[k] = o[k];
+      if (o && Number.isInteger(o.now) && o.now >= 0 && o.now <= MAIN_THEME_COUNT) t.now = o.now;
     } catch { /* ignore */ }
-    t.now = t.pick || (step || !t.now ? (t.now % MAIN_THEME_COUNT) + 1 : t.now);
+    if (step || !t.now) { // bốc ngẫu nhiên 1 bộ màu khác bộ đang dùng
+      const r = 1 + Math.floor(Math.random() * (t.now ? MAIN_THEME_COUNT - 1 : MAIN_THEME_COUNT));
+      t.now = t.now && r >= t.now ? r + 1 : r;
+    }
     try { localStorage.setItem(MAIN_THEME_KEY, JSON.stringify(t)); } catch { /* ignore */ }
     this.mainTheme = t.now;
   }
 
-  /** Nút 🎨: sang bộ màu kế tiếp (nếu đang cố định 1 bộ thì chuyển về chế độ tự đổi). */
+  /** Nút 🎨: bốc bộ màu ngẫu nhiên khác. */
   nextMainTheme(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    try {
-      const o = JSON.parse(localStorage.getItem(MAIN_THEME_KEY) || 'null') || {};
-      localStorage.setItem(MAIN_THEME_KEY, JSON.stringify({ pick: 0, now: Number.isInteger(o.now) ? o.now : this.mainTheme }));
-    } catch { /* ignore */ }
     this.loadMainTheme(true);
   }
 

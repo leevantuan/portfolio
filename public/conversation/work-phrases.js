@@ -37,12 +37,14 @@ const byId=id=>CARDS[id-1];
 // ---------- bộ màu: dùng chung cho 4 cấp độ, màu khai báo trong work-phrases.css theo data-theme ----------
 const THEMES=[['🍕','Pizza'],['☕','Quán cà phê'],['🍷','Nhà hàng'],['🛍️','Mua sắm'],['🏨','Khách sạn'],['✈️','Sân bay'],['💬','Trò chuyện'],['💻','Hỗ trợ IT'],['💼','Phỏng vấn'],['🌿','Nơi làm việc']];
 const THEME_KEY='work-theme-v1',T={pick:0,now:0}; // pick 0 = tự đổi mỗi lượt, 1–10 = cố định; now = bộ màu đang dùng
-try{const o=JSON.parse(localStorage.getItem(THEME_KEY)||'null');if(o)for(const k in T)if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<=THEMES.length)T[k]=o[k]}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(THEME_KEY)||'null');if(o&&Number.isInteger(o.now)&&o.now>=0&&o.now<=THEMES.length)T.now=o.now}catch(e){}
+// mỗi lần mở bài / lượt mới: bốc ngẫu nhiên 1 bộ màu khác bộ đang dùng. Chọn cố định ở "Bộ màu" chỉ áp dụng trong lần mở này.
+const rndTheme=now=>{const n=THEMES.length;if(!now)return 1+Math.floor(Math.random()*n);const r=1+Math.floor(Math.random()*(n-1));return r>=now?r+1:r};
 function setTheme(step){ // step: sang bộ màu kế tiếp nếu đang để tự đổi
-  T.now=T.pick||(step||!T.now?T.now%THEMES.length+1:T.now);
+  T.now=T.pick||(step||!T.now?rndTheme(T.now):T.now);
   const h=document.documentElement;h.dataset.theme=T.now;
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(h).getPropertyValue('--head').trim();
-  try{localStorage.setItem(THEME_KEY,JSON.stringify(T))}catch(e){}
+  try{localStorage.setItem(THEME_KEY,JSON.stringify({pick:0,now:T.now}))}catch(e){}
 }
 const themeIcon=()=>THEMES[T.now-1][0];
 setTheme(true);
@@ -270,7 +272,7 @@ $('listGroup').innerHTML=['all','new','learning','known'].map(opt).join('');
 $('group').value=S.group;$('size').value=S.size;$('order').value=S.order;
 if($('size').selectedIndex<0)$('size').value=S.size=20;
 if($('order').selectedIndex<0)$('order').value=S.order='random';
-$('theme').innerHTML='<option value="0">Tự đổi mỗi lượt</option>'+THEMES.map(([i,n],k)=>`<option value="${k+1}">${i} ${n}</option>`).join('');
+$('theme').innerHTML='<option value="0">Ngẫu nhiên mỗi lượt</option>'+THEMES.map(([i,n],k)=>`<option value="${k+1}">${i} ${n}</option>`).join('');
 $('theme').value=T.pick;
 $('theme').onchange=e=>{T.pick=+e.target.value;setTheme();document.querySelectorAll('.ti').forEach(x=>x.textContent=themeIcon())};
 $('group').onchange=e=>{S.group=e.target.value;save();startRound()};
