@@ -4,8 +4,9 @@
  *   - web thật : Firestore project tuanlee-cfa7b, document progress/toeic, 1 trường chuỗi `json`
  *     (rules phải cho phép progress/toeic)
  * Chỉ đồng bộ db.scores (id từ -> -1 | 1 | 2 | 3). Tuần tự thêm (db.extra) vẫn chỉ nằm trên trình duyệt này.
- * Mỗi lần lưu: đọc bản trên database, chồng các từ vừa đổi trên máy này lên, rồi ghi lại.
- * Nhờ vậy điện thoại và máy tính không ghi đè mất từ của nhau. Mất mạng thì các từ chờ nằm trong localStorage.
+ * Database là bản chuẩn: mở bài là lấy điểm từ database, bỏ điểm cũ trong cache trình duyệt.
+ * Chỉ các từ vừa chấm mà chưa kịp đẩy lên (pending, vd lúc mất mạng) mới được chồng lên bản database rồi ghi lại.
+ * Nhờ vậy điện thoại và máy tính không ghi đè mất từ của nhau.
  * Phải nạp SAU script chính của bài (dùng db, save, stats, mode, list, start, i, done, onScore…).
  */
 (function () {
@@ -25,12 +26,16 @@
     try { var v = localStorage.getItem(PENDING_KEY); return v == null ? null : clean(JSON.parse(v)); } catch (e) { return null; }
   }
   function storePending() { try { localStorage.setItem(PENDING_KEY, JSON.stringify(pending)); } catch (e) { /* storage bị chặn */ } }
-  var pending = loadPending() || clean(db.scores); // lần đầu nối: đẩy toàn bộ những gì đã học trên máy này
+  // máy đã từng chạy bản đồng bộ cũ thì pending đang giữ các từ chưa đẩy được lên (vd do rules chặn) → vẫn đẩy lên
+  var pending = loadPending() || {};
   storePending();
 
   var timer = null, busy = false, again = false;
   var TEXT = { saving: 'Đang lưu…', db: '✓ Đã lưu database', local: 'Chưa nối được database, đang lưu trên máy này' };
-  function show(s) { var el = document.getElementById('sync'); el.textContent = TEXT[s]; el.className = s === 'local' ? 'warn' : ''; }
+  function show(s) {
+    var el = document.getElementById('sync'); el.textContent = TEXT[s]; el.className = s === 'local' ? 'warn' : '';
+    var sv = document.getElementById('save'); if (sv) sv.hidden = s !== 'local'; // "Đã lưu trên trình duyệt này" chỉ hiện khi không nối được database
+  }
 
   function read() {
     return fetch(URL_, { cache: 'no-store' }).then(function (res) {
@@ -68,11 +73,9 @@
     var sent = {};
     read().then(function (remote) {
       sent = Object.assign({}, pending);
-      // không có thao tác xoá điểm, nên từ chỉ có trên máy này (vd database bị làm trống) cũng được đẩy lên lại
-      var missing = Object.keys(clean(db.scores)).some(function (id) { return !remote[id]; });
-      var merged = Object.assign({}, clean(db.scores), remote, sent);
+      var merged = Object.assign({}, remote, sent); // database + các từ chưa đẩy lên; cache trình duyệt không tính
       apply(merged);
-      return missing || Object.keys(sent).length ? write(merged) : null;
+      return Object.keys(sent).length ? write(merged) : null;
     }).then(function () {
       for (var id in sent) if (pending[id] === sent[id]) delete pending[id];
       storePending(); show('db');

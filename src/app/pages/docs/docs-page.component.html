@@ -1,6 +1,8 @@
 <div class="viu-main min-h-screen bg-[var(--bg)] text-[var(--text-1)] flex flex-col" [attr.data-main-theme]="mainTheme">
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)]">
+  <!-- Trang riêng ViU 1/2 (mở trong Talk): ẩn header trên màn rộng vì thanh "‹ Conversation" của Talk đã đủ;
+       vẫn giữ trên điện thoại để có nút ☰ chọn Unit. -->
+  <header class="sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)]" [ngClass]="{ 'lg:hidden': bookLocked }">
     <div class="max-w-none 2xl:px-10 mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 font-mono-tech text-xs">
       <div class="flex items-center gap-3 min-w-0">
         <button
@@ -28,15 +30,11 @@
             <span>{{ book.level }} · {{ units.length }} Unit</span>
           </div>
         </div>
-        <a *ngIf="!bookLocked" href="/storage/command/index.html#/docs" (click)="goBack($event)" [ngClass]="showOriginal ? 'flex' : 'hidden lg:flex'" class="text-[var(--text-1)] hover:text-[var(--accent-text)] font-bold no-underline items-center gap-1.5 shrink-0" title="Quay lại trang trước">
+        <a *ngIf="!bookLocked" href="/storage/command/index.html#/talk" (click)="goBack($event)" [ngClass]="showOriginal ? 'flex' : 'hidden lg:flex'" class="text-[var(--text-1)] hover:text-[var(--accent-text)] font-bold no-underline items-center gap-1.5 shrink-0" title="Quay lại trang trước">
           <span>←</span>
           <span>Quay lại</span>
         </a>
         <ng-container *ngIf="!bookLocked">
-          <span class="text-[var(--text-3)] hidden sm:inline">/</span>
-          <a routerLink="/storage" class="text-[var(--text-2)] hover:text-[var(--accent-text)] no-underline hidden sm:inline shrink-0">
-            Storage Vault
-          </a>
           <span class="text-[var(--text-3)] hidden sm:inline">/</span>
           <a href="/storage/command/index.html" class="text-[var(--text-2)] hover:text-[var(--accent-text)] no-underline hidden sm:inline shrink-0">
             Study Hub
@@ -133,7 +131,7 @@
   <!-- INTERACTIVE PRACTICE WORKSPACE -->
   <main *ngIf="!showOriginal" class="flex-1 max-w-none 2xl:px-10 w-full mx-auto px-3 sm:px-6 py-3 sm:py-8">
     <!-- Hero / Quick Summary + chọn sách -->
-    <div class="p-3 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] mb-3 lg:mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-4">
+    <div class="p-3 sm:p-5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] mb-3 lg:mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-4" [class.viu-hero-locked]="bookLocked">
       <div class="min-w-0">
         <div class="hidden sm:block font-mono-tech text-[11px] font-bold tracking-wider text-[var(--accent-text)] uppercase mb-1">
           {{ bookLocked ? book.short + " · " + book.level + " / Luyện từ vựng" : "// DOCS WORKSPACE · /docs · PRACTICE STUDIO" }}
@@ -193,7 +191,7 @@
         <!-- Mobile drawer: quay lại + điều khiển Unit -->
         <div class="lg:hidden mb-3 space-y-2 font-mono-tech">
           <div class="flex items-center justify-between gap-2">
-            <a href="/storage/command/index.html#/docs" (click)="goBack($event)" class="h-9 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--text-1)] no-underline inline-flex items-center gap-1.5">
+            <a href="/storage/command/index.html#/talk" (click)="goBack($event)" class="h-9 px-3 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--text-1)] no-underline inline-flex items-center gap-1.5">
               <span>←</span><span>Quay lại</span>
             </a>
             <button type="button" (click)="mobileNavOpen = false" class="h-9 w-9 rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--text-1)] cursor-pointer" aria-label="Đóng menu">✕</button>

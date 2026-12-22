@@ -91,3 +91,6 @@
 .viu-brand img{flex:none;border-radius:11px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .viu-brand strong{display:block;font-size:20px;line-height:1.15;letter-spacing:-.5px;color:var(--text-1);white-space:nowrap}
 .viu-brand span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--p-brand);white-space:nowrap}
+
+/* ViU 1/2 trên điện thoại: khung tiêu đề không còn gì hiển thị (tiêu đề chỉ hiện từ sm) → ẩn để khỏi thành ô trống */
+@media (max-width:639px){.viu-main .viu-hero-locked{display:none}}

@@ -6,14 +6,15 @@
 const LEVEL=document.documentElement.dataset.level; // a1 | a2 | b1 | b2
 const KEY='work-'+LEVEL+'-v1';
 document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="wrap">
-  <h1>Mẫu câu đi làm · ${LEVEL.toUpperCase()}</h1>
+  <section class="hero"><div><small class="cap">Mẫu câu đi làm &nbsp;/&nbsp; Câu giao tiếp</small><h1>Level ${LEVEL.toUpperCase()}</h1><div class="prog"><span id="progText"></span><span id="sync" role="status"></span></div></div>
+  <svg viewBox="0 0 300 120" aria-hidden="true"><path d="M0 82Q87 131 99 73C112 11 41 56 87 83Q134 111 190 58" fill="none" stroke="#ffffff80" stroke-width="2" stroke-dasharray="5 6"/><path class="ac" d="M150 44L279 7 218 99 201 66 176 85 179 58Z"/><path fill="#fff7db" d="M150 44L279 7 179 58ZM201 66L279 7 218 99Z"/><path fill="#d18a37" d="M176 85L201 66 279 7 190 59Z"/><path class="ac" d="M131 13l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM260 73l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></svg>
+  <div class="ring" id="ring"><b id="pct"></b></div></section>
   <div class="tabrow">
     <div class="tabs" role="group" aria-label="Cách học">
-      <button data-tab="write">Viết câu</button><button data-tab="flash">Thẻ nhớ</button><button data-tab="list">Danh sách</button>
+      <button data-tab="flash">Flashcard</button><button data-tab="write">Viết câu</button><button data-tab="list">Danh sách</button>
     </div>
     <button class="gear" id="gear" aria-label="Tuỳ chọn lượt học" aria-expanded="false" aria-controls="roundOpts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
   </div>
-  <div class="prog"><span id="progText"></span><span class="bar" aria-hidden="true"><i class="k" id="barK"></i><i class="l" id="barL"></i></span><span id="sync" role="status"></span></div>
   <div class="opts" id="roundOpts">
     <label>Nhóm câu<select id="group"></select></label>
     <label>Số câu<select id="size"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="0">Tất cả</option></select></label>
@@ -57,7 +58,7 @@ let onMark=null; // work-phrases-sync.js gắn vào để đẩy lên database
 function mark(id,v){S.marks[id]=v;save();paintTop();if(onMark)onMark(id,v)}
 const GROUPS={todo:['Cần học',s=>s!=='known'],new:['Chưa học',s=>s==='new'],learning:['Chưa thuộc',s=>s==='learning'],known:['Đã thuộc',s=>s==='known'],all:[`Tất cả ${CARDS.length} câu`,()=>true]};
 if(!GROUPS[S.group])S.group='todo';
-if(!['write','flash','list'].includes(S.tab))S.tab='write';
+S.tab='flash'; // mỗi lần mở bài luôn vào Flashcard
 
 // ---------- chấm bài: bỏ qua hoa/thường, dấu câu, viết tắt, dấu nối, khoảng trắng ----------
 const NUM={1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten',30:'thirty'};
@@ -161,15 +162,15 @@ function setMark(v){
 // ---------- giao diện ----------
 function paintTop(){
   const n=CARDS.length,k=CARDS.filter(c=>stOf(c.id)==='known').length,l=CARDS.filter(c=>stOf(c.id)==='learning').length;
-  $('progText').textContent=`Đã thuộc ${k} · Chưa thuộc ${l} · Chưa học ${n-k-l}`;
-  $('barK').style.width=k/n*100+'%';$('barL').style.width=l/n*100+'%';
+  $('progText').innerHTML=`<b>${n} câu</b> · ${k} đã thuộc · ${l} chưa thuộc · ${n-k-l} chưa học`;
+  const p=Math.floor(k*100/n);$('ring').style.setProperty('--a',p+'%');$('pct').textContent=p+'%';
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
   $('roundOpts').hidden=S.tab==='list';document.body.classList.toggle('list-tab',S.tab==='list');$('voiceOpt').hidden=S.tab!=='write'||!canSpeak;$('frontOpt').hidden=S.tab!=='flash';$('listOpts').hidden=S.tab!=='list';
 }
 const badge=id=>`<span class="st ${stOf(id)}">${ST[stOf(id)]}</span>`;
 const meta=c=>`<div class="meta"><span><span class="ti" aria-hidden="true">${themeIcon()}</span>Câu ${pos+1}/${Q.length}</span>${badge(c.id)}</div>`;
 const sayBtn=`<button data-act="say">Nghe</button>`;
-const markBtns=`<button class="grow" data-act="learning">Chưa thuộc</button><button class="grow good" data-act="known">Đã thuộc</button>`;
+const navBtns=()=>`<button class="grow" data-act="prev" ${pos?'':'disabled'}>← Back</button><button class="grow main" data-act="next">Next →</button>`;
 function render(){
   paintTop();
   if(S.tab==='list')return renderList();
@@ -209,8 +210,8 @@ function renderFlash(){
   const c=cur(),en=`<b lang="en">${esc(c.en)}</b><span class="ipa">${esc(c.ipa)}</span>`,vi=`<b>${esc(c.vi)}</b>`;
   const [a,b]=S.front==='vi'?[vi,en]:[en,vi];
   $('view').innerHTML=`<div class="card">${meta(c)}<button class="flash" data-act="flip"><span class="ti" aria-hidden="true">${themeIcon()}</span>${flipped?b+`<span class="small">${S.front==='vi'?esc(c.vi):esc(c.en)}</span>`:a+'<span class="small">Tự nói ra rồi bấm để lật thẻ</span>'}</button>
-  <div class="row two">${markBtns}</div><div class="row acts"><button data-act="prev" ${pos?'':'disabled'}>Câu trước</button><button data-act="next">Câu tiếp</button>${canSpeak?sayBtn:''}</div>
-  ${flipped?why(c):''}<p class="small keys">Phím cách: lật thẻ · 1: chưa thuộc · 2: đã thuộc · ← →: đổi câu</p></div>`;
+  <div class="row two">${navBtns()}</div>${canSpeak?'<div class="row acts">'+sayBtn+'</div>':''}
+  ${flipped?why(c):''}<p class="small keys">Phím cách: lật thẻ · 1 hoặc ←: Back · 2 hoặc →: Next</p></div>`;
 }
 function renderEnd(){
   const ids=Object.keys(score).map(Number),miss=ids.filter(i=>!score[i]);
@@ -260,7 +261,7 @@ document.addEventListener('keydown',e=>{
   if(e.target.id==='ans'){if(e.key==='Enter'){e.preventDefault();if(!e.repeat)check()}else if(phase==='done'&&(e.key==='1'||e.key==='2')){e.preventDefault();setMark(e.key==='2'?'known':'learning')}return}
   if(S.tab==='list'||/^(INPUT|SELECT)$/.test(e.target.tagName)||pos>=Q.length)return;
   if(S.tab!=='flash')return;
-  const act=e.key==='1'?'learning':e.key==='2'?'known':e.key===' '&&(e.target===document.body||e.target.dataset.act==='flip')?'flip':e.key==='ArrowLeft'?'prev':e.key==='ArrowRight'?'next':'';
+  const act=e.key==='1'?'prev':e.key==='2'?'next':e.key===' '&&(e.target===document.body||e.target.dataset.act==='flip')?'flip':e.key==='ArrowLeft'?'prev':e.key==='ArrowRight'?'next':'';
   if(act){e.preventDefault();ACT[act]()}
 });
 const opt=k=>`<option value="${k}">${GROUPS[k][0]}</option>`;

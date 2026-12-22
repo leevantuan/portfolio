@@ -2,7 +2,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SessionService } from '../../shared/session.service';
 import { VIU_GROUPS, VIU_GROUP_ICONS, VIU_UNITS, ViuUnit, ViuWordItem } from './viu-data';
 
@@ -69,7 +69,7 @@ const VIU2_DATA_URL = '/data/viu2-units.json';
 @Component({
   selector: 'app-docs-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './docs-page.component.html',
   styleUrl: './docs-page.component.css',
 })
