@@ -316,6 +316,7 @@
 .cv-name b{display:block;font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .cv-name small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-size:12px;line-height:1.4;color:rgba(17,17,17,.65)}
 .cv-foot{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px;font:500 10.5px/1 var(--m-mono);color:rgba(17,17,17,.7)}
+.cv-prog{margin:0 8px 0 auto;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.6);font-weight:700;color:#111;letter-spacing:.02em}
 .cv-go{font-size:14px;transition:transform .18s}.cv-book:hover .cv-go{transform:translateX(3px)}
 @media(min-width:560px){.cv-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 @media(min-width:768px){.cv-title{padding:28px 30px;margin-bottom:22px}.cv-title h1{font-size:28px}.cv-book{padding:16px 16px 16px 24px}.cv-ic{font-size:42px}.cv-name b{font-size:18px}}

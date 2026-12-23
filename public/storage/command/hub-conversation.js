@@ -27,6 +27,49 @@
   // "logo": file SVG/ảnh trong /conversation (vd logos/toeic.svg) thay cho icon emoji; không có thì dùng icon.
   function logoSrc(x) { return typeof x.logo === 'string' && /^[\w\/.-]+\.(svg|png|webp)$/.test(x.logo) && x.logo.indexOf('..') < 0 ? BASE + x.logo : ''; }
   function icon(x, cls) { var l = logoSrc(x); return l ? '<img class="' + cls + '" src="' + l + '" alt="">' : esc(x.icon || ''); }
+
+  // ---------- số từ đã thuộc trên bìa ----------
+  // "progress": { "name": "toeic", "key": "<localStorage>", "total": 1008, "weeks": 6 } → bìa ghi "đã thuộc/tổng".
+  // Đã thuộc = điểm 3, chỉ tính các tuần có sẵn (id "tuần-số" với tuần < weeks), không tính tuần tự thêm.
+  // Lấy từ database giống bài học (localhost: /api/progress/<name>, web thật: Firestore progress/<name>);
+  // chưa nối được database thì tạm đếm theo bản lưu trên trình duyệt này.
+  var learned = {}; // name -> số đã thuộc (bản database gần nhất)
+  var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  function prog(x) {
+    var p = x.progress;
+    return p && /^[\w-]+$/.test(p.name || '') && p.total > 0 && p.weeks > 0 ? p : null;
+  }
+  function countLearned(scores, p) {
+    var n = 0;
+    for (var id in scores || {}) { var m = /^(\d+)-\d+$/.exec(id); if (m && +m[1] < p.weeks && scores[id] === 3) n++; }
+    return n;
+  }
+  function readJson(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function pendingOf(p) { return readJson(p.name + '-pending-v1') || {}; } // từ vừa chấm chưa kịp đẩy lên database
+  function progText(x) {
+    var p = prog(x), d = p.key ? readJson(p.key) : null;
+    var n = p.name in learned ? learned[p.name] : countLearned(Object.assign({}, d && d.scores, pendingOf(p)), p);
+    return Math.min(n, p.total) + '/' + p.total;
+  }
+  function fillProgress() {
+    items().filter(prog).forEach(function (x) {
+      var p = prog(x);
+      fetch(isLocal ? '/api/progress/' + p.name : 'https://firestore.googleapis.com/v1/projects/tuanlee-cfa7b/databases/(default)/documents/progress/' + p.name, { cache: 'no-store' })
+        .then(function (res) {
+          if (res.status === 404) return {};
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json().then(function (body) {
+            if (!isLocal) body = JSON.parse((body.fields && body.fields.json && body.fields.json.stringValue) || 'null');
+            return (body && body.data && body.data.scores) || {};
+          });
+        })
+        .then(function (scores) {
+          learned[p.name] = countLearned(Object.assign({}, scores, pendingOf(p)), p);
+          $$('[data-prog="' + p.name + '"]').forEach(function (el) { el.textContent = progText(x); });
+        })
+        .catch(function () { /* giữ số đếm trên trình duyệt */ });
+    });
+  }
   // Phần Chính (group: "main") đứng trước, phần Phụ sau — số thứ tự No. đi theo thứ tự này.
   function items() { var l = all(); return l.filter(isMain).concat(l.filter(function (x) { return !isMain(x); })); }
   function find(file) { return items().filter(function (x) { return x.file === file; })[0] || null; }
@@ -96,7 +139,9 @@
         '<span class="cv-top"><span class="cv-no">No. ' + no(list.indexOf(x)) + '</span><span class="cv-tag">' + esc(x.tag || '') + '</span></span>' +
         '<span class="cv-ic" aria-hidden="true">' + icon(x, 'cv-logo') + '</span>' +
         '<span class="cv-name"><b>' + esc(x.title) + '</b><small>' + esc(x.vi || '') + '</small></span>' +
-        '<span class="cv-foot"><span class="cv-lv">' + esc(x.level || '') + '</span><span class="cv-go" aria-hidden="true">→</span></span>' +
+        '<span class="cv-foot"><span class="cv-lv">' + esc(x.level || '') + '</span>' +
+          (prog(x) ? '<b class="cv-prog" data-prog="' + prog(x).name + '" title="Đã thuộc / tổng số từ">' + progText(x) + '</b>' : '') +
+          '<span class="cv-go" aria-hidden="true">→</span></span>' +
       '</a>';
     };
     var main = list.filter(isMain), extra = list.filter(function (x) { return !isMain(x); });
@@ -130,6 +175,7 @@
     if (!x || !vDocs.querySelector('.cv-shelf')) {
       vDocs.innerHTML = viewCover();
       tocDocs.innerHTML = tocFor();
+      fillProgress();
       if (!x && !keepScroll) window.scrollTo(0, 0);
     }
   }
