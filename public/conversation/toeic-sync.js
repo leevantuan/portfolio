@@ -8,10 +8,12 @@
  * Chỉ các từ vừa chấm mà chưa kịp đẩy lên (pending, vd lúc mất mạng) mới được chồng lên bản database rồi ghi lại.
  * Nhờ vậy điện thoại và máy tính không ghi đè mất từ của nhau.
  * Phải nạp SAU script chính của bài (dùng db, save, stats, mode, list, start, i, done, onScore…).
+ * Mỗi cuốn một document: <script src="toeic-sync.js" data-name="toeic2"> → progress/toeic2 (mặc định "toeic" = Season 1).
  */
 (function () {
   'use strict';
-  var NAME = 'toeic';
+  var me = document.currentScript;
+  var NAME = me && /^[\w-]+$/.test(me.dataset.name || '') ? me.dataset.name : 'toeic';
   var PENDING_KEY = NAME + '-pending-v1'; // { id: điểm } chưa đẩy lên database
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var URL_ = local ? '/api/progress/' + NAME

@@ -3,7 +3,7 @@
 //   PUT  /api/progress  -> body { data }, ghi đè
 //   GET/PUT /api/progress/intern -> tiến độ bài Talk "The Intern" (từ đã nhớ + đang học tới đâu), lưu riêng
 //   GET/PUT /api/progress/work-a1, work-a2, work-b1, work-b2 -> tiến độ bài Talk "Mẫu câu đi làm" từng cấp độ (câu chưa thuộc / đã thuộc), lưu riêng
-//   GET/PUT /api/progress/toeic -> tiến độ bài Talk "TOEIC" (số lần thuộc từng từ), lưu riêng
+//   GET/PUT /api/progress/toeic, toeic2 -> tiến độ bài Talk "TOEIC" Season 1 / Season 2 (số lần thuộc từng từ), lưu riêng
 //   GET  /healthz       -> { ok, store }  (health check cho Render)
 // Nơi lưu (server/progress-store.mjs): Neon nếu có DATABASE_URL, Redis nếu có env Upstash,
 // không thì file data/viu-progress.json (chạy local bằng `npm start`).
@@ -25,6 +25,7 @@ const DOCS = {
   '/api/progress/work-b1': { key: 'work-b1-progress', file: resolve(ROOT, 'data', 'work-b1-progress.json'), app: 'work-b1' },
   '/api/progress/work-b2': { key: 'work-b2-progress', file: resolve(ROOT, 'data', 'work-b2-progress.json'), app: 'work-b2' },
   '/api/progress/toeic': { key: 'toeic-progress', file: resolve(ROOT, 'data', 'toeic-progress.json'), app: 'toeic' },
+  '/api/progress/toeic2': { key: 'toeic2-progress', file: resolve(ROOT, 'data', 'toeic2-progress.json'), app: 'toeic2' },
 };
 export const PROGRESS_PORT = Number(process.env.PROGRESS_PORT || 4300);
 const MAX_BODY = 5 * 1024 * 1024;
