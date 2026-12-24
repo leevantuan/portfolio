@@ -20,7 +20,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="w
     <label>Nhóm câu<select id="group"></select></label>
     <label>Số câu<select id="size"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="0">Tất cả</option></select></label>
     <label>Thứ tự<select id="order"><option value="random">Ngẫu nhiên</option><option value="seq">Lần lượt</option></select></label>
-    <label id="listenOpt">Câu hỏi<select id="listen"><option value="0">Hiện tiếng Việt</option><option value="1">Ẩn, chỉ nghe</option></select></label>
+    <label id="listenOpt">Câu hỏi<select id="listen"><option value="vi">Hiện tiếng Việt</option><option value="listen">Ẩn, chỉ nghe</option><option value="both">Hiện tiếng Việt và nghe</option></select></label>
     <label id="voiceOpt">Tự đọc câu<select id="voice"><option value="1">Bật</option><option value="0">Tắt</option></select></label>
     <label id="frontOpt">Mặt trước<select id="front"><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option></select></label>
     <label>Bộ màu<select id="theme"></select></label>
@@ -53,7 +53,7 @@ setTheme(true);
 
 // ---------- lưu trên trình duyệt ----------
 // Không có mark là chưa học. A1, A2, B1 thêm hai bậc trước 'known' để giữ tiến độ cũ.
-const S={marks:{},tab:'write',group:'todo',size:20,order:'random',front:'vi',voice:true,listen:false};
+const S={marks:{},tab:'write',group:'todo',size:20,order:'random',front:'vi',voice:true,ask:'vi'};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')for(const k in S)if(typeof o[k]===typeof S[k]&&o[k]!==null)S[k]=o[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const ST={new:'Chưa học',learning:'Chưa thuộc',known:'Đã thuộc'};
@@ -324,9 +324,10 @@ if(GUIDED){
   window.addEventListener('resize',closeSyntaxNote);
 }
 
-// Chế độ chỉ nghe: ẩn câu tiếng Việt, tự đọc câu tiếng Anh một lần khi sang câu mới.
+// S.ask: 'vi' = hiện câu tiếng Việt, 'listen' = ẩn đi chỉ nghe, 'both' = hiện và nghe.
+// Hai chế độ có nghe tự đọc câu tiếng Anh một lần khi sang câu mới.
 // Chỉ sửa đúng phần câu hỏi, không dựng lại thẻ, để không mất chữ đang gõ.
-const isListening=()=>S.listen&&canSpeak;
+const isListening=()=>S.ask==='listen'&&canSpeak;
 function paintQuestion(){
   const c=cur(),vi=$('wTop').querySelector('.vi'),row=$('wBot').querySelector('.peek'),on=isListening();
   if(vi){
@@ -337,7 +338,7 @@ function paintQuestion(){
     row.hidden=!on;
     row.querySelector('[data-act="show"]').textContent=hints.show?'Ẩn câu hỏi':'Hiện câu hỏi';
   }
-  if(on&&phase==='ask'&&!hints.played){hints.played=true;speak(c.en)}
+  if(S.ask!=='vi'&&phase==='ask'&&!hints.played){hints.played=true;speak(c.en)}
 }
 
 // Ô nhập được giữ nguyên qua các bước, để Enter liên tục được và bàn phím điện thoại không đóng mở
@@ -359,7 +360,7 @@ function renderWrite(){
     a.value=typed;
   }else if(fixing){
     h+=guidedCorrection(hints.target);
-    b=`<div class="row acts peek">${sayBtn}<button data-act="show"></button></div>`; // chỉ hiện ở chế độ chỉ nghe
+    b=`<div class="row acts">${canSpeak?sayBtn:''}<span class="peek"><button data-act="show"></button></span></div>`;
     a.value=typed;
   }else if(guided){
     const t=result.c,analysis=sentenceAnalysis(t),canReset=stOf(c.id)!=='learning';
@@ -428,7 +429,7 @@ const ACT={
   accept:acceptMine,
   mask(){typed=$('ans').value;hints.used=true;hints.mask=!hints.mask;render()},
   ipa(){typed=$('ans').value;hints.used=true;hints.ipa=!hints.ipa;render()},
-  say(){const c=S.tab==='write'&&result&&result.c||cur();speak(c.en);if(phase==='ask'&&!(S.tab==='write'&&isListening()))hints.used=true;const a=$('ans');if(a&&!COARSE)a.focus()},
+  say(){const c=S.tab==='write'&&result&&result.c||cur();speak(c.en);const a=$('ans');if(a&&!COARSE)a.focus()},
   show(){hints.show=!hints.show;paintQuestion()},
   learning:()=>setMark('learning'),known:()=>setMark('known'),
   flip(){flipped=!flipped;render();const f=document.querySelector('.flash');if(f)f.focus({preventScroll:true})},
@@ -488,8 +489,9 @@ $('group').onchange=e=>{S.group=e.target.value;changeRoundOptions()};
 $('size').onchange=e=>{S.size=+e.target.value;changeRoundOptions()};
 $('order').onchange=e=>{S.order=e.target.value;changeRoundOptions()};
 $('voice').value=S.voice?'1':'0';$('front').value=S.front==='en'?'en':'vi';
-$('listen').value=S.listen?'1':'0';
-$('listen').onchange=e=>{S.listen=e.target.value==='1';save();if($('ans')&&pos<Q.length)paintQuestion()};
+$('listen').value=S.ask;
+if($('listen').selectedIndex<0)$('listen').value=S.ask='vi';
+$('listen').onchange=e=>{S.ask=e.target.value;save();if($('ans')&&pos<Q.length)paintQuestion()};
 $('voice').onchange=e=>{S.voice=e.target.value==='1';save()};
 $('front').onchange=e=>{S.front=e.target.value;save();flipped=false;render()};
 $('search').oninput=$('listGroup').onchange=()=>renderList();

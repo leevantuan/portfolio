@@ -106,7 +106,7 @@ button.main{background:var(--brand);border-color:var(--brand)}button:hover,.ans:
   .card{padding:12px;border-radius:14px}
   .vi{font-size:23px;margin:10px 0}
   .ans{height:52px;font-size:18px;padding:0 12px}.form button{min-width:88px;padding:8px 10px}
-  .row{gap:6px;margin-top:8px}.row.acts{flex-wrap:nowrap}.write-tab .row.acts{flex-wrap:wrap}.peek:not(.row){display:flex;flex:1 1 auto}.row.acts button{flex:1 1 auto;padding:6px 4px;white-space:nowrap;font-size:14px}
+  .row{gap:6px;margin-top:8px}.row.acts{flex-wrap:nowrap}.write-tab .row.acts{flex-wrap:wrap}.peek{display:flex;flex:1 1 auto}.row.acts button{flex:1 1 auto;padding:6px 4px;white-space:nowrap;font-size:14px}
   .small{font-size:13px}.fb{padding:10px 12px;margin-bottom:8px}.fb .en{font-size:20px;margin-top:0}.fb .ipa{font-size:15px}.hint{margin-bottom:8px}
   .flash{min-height:42dvh;margin-top:10px}
   .row.two button{min-height:58px;font-size:17px}
