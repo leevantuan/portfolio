@@ -10,14 +10,17 @@
 (function () {
   'use strict';
   var NAME = 'work-' + LEVEL;
-  var PENDING_KEY = NAME + '-pending-v1'; // { id: 'learning' | 'known' } chưa đẩy lên database
+  var PENDING_KEY = NAME + '-pending-v1'; // { id: 'learning' | 'k1' | 'k2' | 'known' } chưa đẩy lên database
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var URL_ = local ? '/api/progress/' + NAME
     : 'https://firestore.googleapis.com/v1/projects/tuanlee-cfa7b/databases/(default)/documents/progress/' + NAME;
 
   function clean(m) { // chỉ giữ id và trạng thái hợp lệ
     var out = {};
-    for (var id in m || {}) if (byId(id) && (m[id] === 'learning' || m[id] === 'known')) out[id] = m[id];
+    for (var id in m || {}) {
+      var state = m[id];
+      if (byId(id) && (state === 'learning' || state === 'known' || (GUIDED && (state === 'k1' || state === 'k2')))) out[id] = state;
+    }
     return out;
   }
   function loadPending() {

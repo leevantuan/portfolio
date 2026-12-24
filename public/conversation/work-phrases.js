@@ -4,6 +4,7 @@
  */
 'use strict';
 const LEVEL=document.documentElement.dataset.level; // a1 | a2 | b1 | b2
+const GUIDED=['a1','a2','b1'].includes(LEVEL);
 const KEY='work-'+LEVEL+'-v1';
 document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="wrap">
   <section class="hero"><div><small class="cap">Mẫu câu đi làm &nbsp;/&nbsp; Câu giao tiếp</small><h1>Level ${LEVEL.toUpperCase()}</h1><div class="prog"><span id="progText"></span><span id="sync" role="status"></span></div></div>
@@ -50,15 +51,21 @@ const themeIcon=()=>THEMES[T.now-1][0];
 setTheme(true);
 
 // ---------- lưu trên trình duyệt ----------
-// marks[id]: 'learning' = đã học nhưng chưa thuộc, 'known' = đã thuộc; không có = chưa học
+// Không có mark là chưa học. A1, A2, B1 thêm hai bậc trước 'known' để giữ tiến độ cũ.
 const S={marks:{},tab:'write',group:'todo',size:20,order:'random',front:'vi',voice:true};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')for(const k in S)if(typeof o[k]===typeof S[k]&&o[k]!==null)S[k]=o[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const ST={new:'Chưa học',learning:'Chưa thuộc',known:'Đã thuộc'};
+if(GUIDED)Object.assign(ST,{k1:'Thuộc lần 1',k2:'Thuộc lần 2',known:'Thuộc lần 3 · Đã thuộc'});
 const stOf=id=>S.marks[id]||'new';
+const isLearning=s=>s==='learning'||(GUIDED&&(s==='k1'||s==='k2'));
+function nextMark(state){
+  if(!GUIDED||state==='known'||state==='k2')return 'known';
+  return state==='k1'?'k2':'k1';
+}
 let onMark=null; // work-phrases-sync.js gắn vào để đẩy lên database
 function mark(id,v){S.marks[id]=v;save();paintTop();if(onMark)onMark(id,v)}
-const GROUPS={todo:['Cần học',s=>s!=='known'],new:['Chưa học',s=>s==='new'],learning:['Chưa thuộc',s=>s==='learning'],known:['Đã thuộc',s=>s==='known'],all:[`Tất cả ${CARDS.length} câu`,()=>true]};
+const GROUPS={todo:['Cần học',s=>s!=='known'],new:['Chưa học',s=>s==='new'],learning:[GUIDED?'Đang học':'Chưa thuộc',isLearning],known:['Đã thuộc',s=>s==='known'],all:[`Tất cả ${CARDS.length} câu`,()=>true]};
 if(!GROUPS[S.group])S.group='todo';
 S.tab='flash'; // mỗi lần mở bài luôn vào Flashcard
 
@@ -87,7 +94,7 @@ function typo(a,b){ // lỗi gõ 1 chữ trong từ dài; không bỏ qua đuôi
 }
 function gradeOne(ans,en){
   const a=words(ans),b=words(en);
-  const separator=isA1Write()?' ':''; // không nhận "Igotowork" thay cho bốn từ
+  const separator=isGuidedWrite()?' ':''; // không nhận "Igotowork" thay cho bốn từ
   if(a.join(separator)===b.join(separator))return 'ok';
   const x=noArt(a),y=noArt(b);
   if(x.length!==y.length)return 'bad';
@@ -128,28 +135,28 @@ function startRound(ids){
 }
 function resetCard(){phase='ask';hints={};typed='';result=null;flipped=false;warnVi=false;lastFix='';shownAt=Date.now()}
 function next(){
-  if(isA1Write()&&phase!=='done')return;
-  if(isA1Write()&&hints.restart)return startRound();
+  if(isGuidedWrite()&&phase!=='done')return;
+  if(isGuidedWrite()&&hints.restart)return startRound();
   pos++;resetCard();render()
 }
 function prev(){if(pos){pos--;resetCard();render()}}
 const cur=()=>byId(Q[pos]);
-const isA1Write=()=>LEVEL==='a1'&&S.tab==='write';
+const isGuidedWrite=()=>GUIDED&&S.tab==='write';
 
-// Flashcard dùng hàng đợi riêng khi tạm rời một câu Viết A1 đang sửa.
-let pausedA1=null;
+// Flashcard dùng hàng đợi riêng khi tạm rời một câu Viết đang sửa.
+let pausedWrite=null;
 function changeTab(tab){
   if(tab===S.tab)return;
-  if(isA1Write()&&phase==='fix'){
-    pausedA1={Q,pos,score,hints,typed,result,warnVi,draft:$('ans').value};
+  if(isGuidedWrite()&&phase==='fix'){
+    pausedWrite={Q,pos,score,hints,typed,result,warnVi,draft:$('ans').value};
   }
   S.tab=tab;save();
-  if(isA1Write()&&pausedA1){
-    ({Q,pos,score,hints,typed,result,warnVi}=pausedA1);
+  if(isGuidedWrite()&&pausedWrite){
+    ({Q,pos,score,hints,typed,result,warnVi}=pausedWrite);
     phase='fix';flipped=false;
     render();
-    $('ans').value=pausedA1.draft;
-    pausedA1=null;
+    $('ans').value=pausedWrite.draft;
+    pausedWrite=null;
   }else if(tab==='list'){
     render();$('main').scrollTop=0;
   }else startRound();
@@ -157,17 +164,17 @@ function changeTab(tab){
 const restartTip='Tùy chọn mới sẽ áp dụng khi bạn sửa đúng và nhấn Tiếp.';
 function changeRoundOptions(){
   save();
-  if(isA1Write()&&phase==='fix'){
+  if(isGuidedWrite()&&phase==='fix'){
     hints.restart=true;
     tip(restartTip);
     return;
   }
-  if(LEVEL==='a1'&&pausedA1)pausedA1.hints.restart=true;
+  if(GUIDED&&pausedWrite)pausedWrite.hints.restart=true;
   startRound();
 }
 
 // Chỉ giữ bộ thẻ và các vị trí đã mở khi vẫn sửa cùng một biến thể.
-function helpA1(c){
+function helpGuided(c){
   hints.used=true;
   const tokens=c.en.split(/\s+/);
   if(hints.target!==c){
@@ -193,7 +200,7 @@ function helpA1(c){
 function check(){
   if(phase==='done')return next();
   const c=cur(),v=$('ans').value,blank=!words(v).length;
-  if(phase==='fix'&&!isA1Write()){
+  if(phase==='fix'&&!isGuidedWrite()){
     if(blank||v===lastFix||grade(v,c).r!=='bad')return next();
     lastFix=v;tip('Chưa khớp câu mẫu. Sửa lại, hoặc Enter lần nữa để qua câu.');return;
   }
@@ -202,27 +209,28 @@ function check(){
   typed=v;const g=grade(v,c);
   // bộ gõ tiếng Việt đang bật: báo lại, không tính là sai
   if(g.r==='bad'&&!warnVi&&/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i.test(v)){warnVi=true;tip('Có vẻ bộ gõ tiếng Việt đang bật. Tắt đi rồi sửa lại câu nhé.');$('ans').focus();return}
-  result=g;finish(isA1Write()?g.r==='ok':g.r!=='bad');
+  result=g;finish(isGuidedWrite()?g.r==='ok':g.r!=='bad');
 }
 function finish(ok){
   const c=cur();
-  const strict=isA1Write();
-  if(strict&&!ok)helpA1(result?.c||c);
+  const strict=isGuidedWrite();
+  if(strict&&!ok)helpGuided(result?.c||c);
   if(!(c.id in score))score[c.id]=ok&&(!strict||!hints.used);
-  // đúng → Đã thuộc, sai → Chưa thuộc; đúng nhờ gợi ý thì vẫn là Chưa thuộc
-  const known=ok&&!hints.used&&(!strict||score[c.id]);
-  if(!strict||phase!=='fix'||stOf(c.id)!=='learning')mark(c.id,known?'known':'learning');
+  // Sửa đúng hoặc gặp lại câu đã sai trong cùng lượt không được tăng bậc.
+  const advance=ok&&!hints.used&&(!strict||score[c.id]);
+  const state=stOf(c.id);
+  if(!strict||phase!=='fix'||state!=='learning')mark(c.id,advance?nextMark(state):'learning');
   phase=ok?'done':'fix';
   if(!ok&&!Q.slice(pos+1).includes(c.id))Q.splice(Math.min(pos+4,Q.length),0,c.id); // câu sai quay lại sau vài câu
   if(S.voice&&(!strict||ok))speak((result&&result.c||c).en);
   render();
 }
 function acceptMine(){
-  if(isA1Write())return;
+  if(isGuidedWrite())return;
   const c=cur();score[c.id]=true;const i=Q.indexOf(c.id,pos+1);if(i>0)Q.splice(i,1);mark(c.id,'known');next()
 }
 function setMark(v){
-  if(isA1Write()&&(phase!=='done'||v==='known'&&(hints.used||!score[Q[pos]])))return;
+  if(isGuidedWrite()&&(phase!=='done'||v==='known'&&(hints.used||!score[Q[pos]])))return;
   const id=Q[pos];mark(id,v);
   if(v==='known')Q=Q.filter((x,i)=>i<=pos||x!==id);
   next();
@@ -230,8 +238,8 @@ function setMark(v){
 
 // ---------- giao diện ----------
 function paintTop(){
-  const n=CARDS.length,k=CARDS.filter(c=>stOf(c.id)==='known').length,l=CARDS.filter(c=>stOf(c.id)==='learning').length;
-  $('progText').innerHTML=`<b>${n} câu</b> · ${k} đã thuộc · ${l} chưa thuộc · ${n-k-l} chưa học`;
+  const n=CARDS.length,k=CARDS.filter(c=>stOf(c.id)==='known').length,l=CARDS.filter(c=>isLearning(stOf(c.id))).length;
+  $('progText').innerHTML=`<b>${n} câu</b> · ${k} đã thuộc · ${l} ${GUIDED?'đang học':'chưa thuộc'} · ${n-k-l} chưa học`;
   const p=Math.floor(k*100/n);$('ring').style.setProperty('--a',p+'%');$('pct').textContent=p+'%';
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
   $('roundOpts').hidden=S.tab==='list';document.body.classList.toggle('list-tab',S.tab==='list');$('voiceOpt').hidden=S.tab!=='write'||!canSpeak;$('frontOpt').hidden=S.tab!=='flash';$('listOpts').hidden=S.tab!=='list';
@@ -251,7 +259,7 @@ function render(){
 }
 function tip(t){$('tip').textContent=t;$('tip').hidden=!t}
 
-function correctionA1(c){
+function guidedCorrection(c){
   const tokens=c.en.split(/\s+/);
   const bank=hints.bank.map(w=>`<span lang="en">${esc(w)}</span>`).join('');
   const slots=hints.revealed.size?tokens.map((w,i)=>hints.revealed.has(i)?w:'___').join(' '):'';
@@ -263,15 +271,15 @@ function correctionA1(c){
     ${hints.extra?'<p>Hãy bỏ phần thừa ở cuối câu.</p>':''}</div>`;
 }
 
-const A1_ROLES={S:'Chủ ngữ',V:'Động từ',O:'Tân ngữ',C:'Bổ ngữ',A:'Trạng ngữ',X:'Khác'};
-const A1_POS={n:'Danh',v:'Động',aux:'Trợ động',adj:'Tính',adv:'Trạng',det:'Hạn định',pron:'Đại',prep:'Giới',conj:'Liên',int:'Thán',part:'Tiểu từ'};
-function syntaxA1(card){
+const SYNTAX_ROLES={S:'Chủ ngữ',V:'Động từ',O:'Tân ngữ',C:'Bổ ngữ',A:'Trạng ngữ',X:'Khác'};
+const SYNTAX_POS={n:'Danh',v:'Động',aux:'Trợ động',adj:'Tính',adv:'Trạng',det:'Hạn định',pron:'Đại',prep:'Giới',conj:'Liên',int:'Thán',part:'Tiểu từ'};
+function sentenceAnalysis(card){
   const parts=window.WORK_SYNTAX?.[card.id]?.parts;
   if(!parts?.length)return '';
   const blocks=parts.map(({role,note,words},i)=>{
-    const id='a1-note-'+i,title=A1_ROLES[role]||A1_ROLES.X;
+    const id='a1-note-'+i,title=SYNTAX_ROLES[role]||SYNTAX_ROLES.X;
     const tokens=words.map(({w,pos,ipa})=>`<span class="a1-token" data-pos="${esc(pos)}">
-      <small>${esc(ipa)}</small><b lang="en">${esc(w)}</b><span>${esc(A1_POS[pos]||pos)}</span>
+      <small>${esc(ipa)}</small><b lang="en">${esc(w)}</b><span>${esc(SYNTAX_POS[pos]||pos)}</span>
     </span>`).join('');
     return `<div class="a1-part" data-role="${esc(role)}">
       <button type="button" aria-describedby="${esc(id)}">${tokens}</button>
@@ -283,16 +291,16 @@ function syntaxA1(card){
   </section>`;
 }
 
-function closeA1Note(){
+function closeSyntaxNote(){
   const note=document.querySelector('.a1-note:not([hidden])');
   if(note)note.hidden=true;
 }
-function bindA1Notes(){
+function bindSyntaxNotes(){
   const line=document.querySelector('.a1-line');
   for(const part of line.children){
     const button=part.querySelector('button'),note=part.querySelector('.a1-note');
     function open(){
-      closeA1Note();
+      closeSyntaxNote();
       note.hidden=false;
       const center=button.offsetLeft+button.offsetWidth/2;
       const left=Math.max(0,Math.min(center-note.offsetWidth/2,line.clientWidth-note.offsetWidth));
@@ -308,10 +316,11 @@ function bindA1Notes(){
     button.onblur=()=>{note.hidden=true};
   }
 }
-if(LEVEL==='a1'){
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeA1Note()});
-  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.a1-part'))closeA1Note()});
-  window.addEventListener('resize',closeA1Note);
+if(GUIDED){
+  document.documentElement.classList.add('guided');
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSyntaxNote()});
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.a1-part'))closeSyntaxNote()});
+  window.addEventListener('resize',closeSyntaxNote);
 }
 
 // Ô nhập được giữ nguyên qua các bước, để Enter liên tục được và bàn phím điện thoại không đóng mở
@@ -319,30 +328,30 @@ function renderWrite(){
   const c=cur();
   if(!$('ans'))$('view').innerHTML=`<div class="card"><div id="wTop"></div><div class="form"><input class="ans" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="main" data-act="check" id="go"></button></div><p class="small" id="tip" role="status" style="margin-top:6px" hidden></p><div id="wBot"></div><p class="small keys">Enter: kiểm tra, Enter lần nữa: câu tiếp. Đúng tự vào Đã thuộc, sai tự vào Chưa thuộc.</p></div>`;
   const a=$('ans'),had=document.activeElement===a;
-  const a1=isA1Write(),fixing=a1&&phase==='fix';
-  if(a1){
+  const guided=isGuidedWrite(),fixing=guided&&phase==='fix';
+  if(guided){
     const done=phase==='done';
     $('view').querySelector('.form').hidden=done;
-    $('view').querySelector('.keys').textContent=done?'Nhấn Enter để đổi câu':'Enter để kiểm tra. Khi đã đúng, nhấn Enter lần nữa để tiếp tục. Chỉ thuộc khi đúng ngay và không dùng gợi ý.';
+    $('view').querySelector('.keys').textContent=done?'Nhấn Enter để đổi câu':'Nhấn Enter để kiểm tra. Đúng ngay 3 lần liên tiếp mà không dùng gợi ý để được tính là đã thuộc.';
   }
   let h=`${meta(c)}<p class="vi">${esc(c.vi)}</p>`,b;
-  tip(a1&&hints.restart?restartTip:'');
+  tip(guided&&hints.restart?restartTip:'');
   if(phase==='ask'){
     if(hints.mask||hints.ipa)h+=`<div class="hint">${hints.mask?`<span class="mask">${esc(mask(c.en))}</span>`:''}${hints.ipa?`<span class="ipa">${esc(c.ipa)}</span>`:''}</div>`;
     b=`<div class="row acts"><button data-act="mask">Gợi ý</button><button data-act="ipa">IPA</button>${canSpeak?sayBtn:''}<button data-act="giveup">Không nhớ</button></div>`;
     a.value=typed;
   }else if(fixing){
-    h+=correctionA1(hints.target);
+    h+=guidedCorrection(hints.target);
     b='';
     a.value=typed;
-  }else if(a1){
-    const t=result.c,analysis=syntaxA1(t),known=stOf(c.id)==='known';
+  }else if(guided){
+    const t=result.c,analysis=sentenceAnalysis(t),canReset=stOf(c.id)!=='learning';
     if(analysis)h=meta(c);
     const fallback=analysis?'':`<p class="en" lang="en">${esc(t.en)}</p><p class="ipa">${esc(t.ipa)}</p>`;
     const other=t!==c?`<p class="small">Cách nói khác cùng nghĩa: <b lang="en">${esc(c.en)}</b> <span class="ipa">${esc(c.ipa)}</span></p>`:'';
     if(fallback||other)h+=`<div class="fb ok" role="status">${fallback}${other}</div>`;
     h+=analysis;
-    b=`<div class="row acts">${canSpeak?sayBtn:''}${known?'<button data-act="learning">Vẫn chưa thuộc</button>':''}<button class="main" data-act="next">Tiếp</button></div>${why(t)}`;
+    b=`<div class="row acts">${canSpeak?sayBtn:''}${canReset?'<button data-act="learning">Vẫn chưa thuộc</button>':''}<button class="main" data-act="next">Tiếp</button></div>${why(t)}`;
     a.value='';
   }else{
     const t=result&&result.c||c,r=result?result.r:'bad',d=compare(typed,t.en);
@@ -353,8 +362,8 @@ function renderWrite(){
     a.value='';
   }
   $('wTop').innerHTML=h;$('wBot').innerHTML=b;
-  if(a1&&$('wTop').querySelector('.a1-line'))bindA1Notes();
-  if(a1&&phase==='done')return $('wBot').querySelector('[data-act="next"]').focus({preventScroll:true});
+  if(guided&&$('wTop').querySelector('.a1-line'))bindSyntaxNotes();
+  if(guided&&phase==='done')return $('wBot').querySelector('[data-act="next"]').focus({preventScroll:true});
   const [label,go]=phase==='ask'?['Viết câu tiếng Anh','Kiểm tra']:phase==='fix'?['Gõ lại câu đúng',fixing?'Kiểm tra':'Tiếp']:['Enter để qua câu','Tiếp'];
   a.placeholder=label;a.setAttribute('aria-label',label);a.enterKeyHint=phase==='ask'||fixing?'done':'next';$('go').textContent=go;
   // điện thoại: chỉ tự mở bàn phím khi sang câu mới, không che mất đáp án
@@ -378,9 +387,9 @@ function renderEnd(){
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 const svg=p=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const tgHtml=id=>svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')+`<span>${stOf(id)==='known'?'Đã thuộc':'Đánh dấu thuộc'}</span>`;
-const isPausedA1=id=>LEVEL==='a1'&&pausedA1!==null&&id===pausedA1.Q[pausedA1.pos];
+const isPausedWrite=id=>GUIDED&&pausedWrite!==null&&id===pausedWrite.Q[pausedWrite.pos];
 function listToggle(c){
-  if(isPausedA1(c.id)){
+  if(isPausedWrite(c.id)){
     const lock=svg('<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>');
     return `<button class="tg" data-tg="${c.id}" aria-disabled="true" aria-label="Chờ sửa ở tab Viết: ${esc(c.en)}">${lock}<span>Chờ sửa</span></button>`;
   }
@@ -388,7 +397,7 @@ function listToggle(c){
 }
 function listBadge(id){
   const label=stOf(id)==='new'?'':badge(id);
-  return isPausedA1(id)?label+' <span id="pausedTip" role="status"></span>':label;
+  return isPausedWrite(id)?label+' <span id="pausedTip" role="status"></span>':label;
 }
 function renderList(){
   const q=fold($('search').value.trim()),f=GROUPS[$('listGroup').value][1];
@@ -419,7 +428,7 @@ document.addEventListener('click',e=>{
   else if(d.say)speak(byId(+d.say).en);
   else if(d.tg){
     const id=+d.tg;
-    if(isPausedA1(id)){
+    if(isPausedWrite(id)){
       $('pausedTip').textContent='Câu này đang chờ sửa ở tab Viết.';
       return;
     }
@@ -433,7 +442,7 @@ document.addEventListener('click',e=>{
 $('view').addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.dataset.why&&!d.querySelector('.why'))d.insertAdjacentHTML('beforeend',why(byId(+d.dataset.why)))},true);
 document.addEventListener('keydown',e=>{
   if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
-  if(isA1Write()&&phase==='done'){
+  if(isGuidedWrite()&&phase==='done'){
     const onNext=e.target.dataset.act==='next';
     if(e.key==='Enter'){
       if(e.repeat&&onNext)e.preventDefault();
