@@ -20,6 +20,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="w
     <label>Nhóm câu<select id="group"></select></label>
     <label>Số câu<select id="size"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="0">Tất cả</option></select></label>
     <label>Thứ tự<select id="order"><option value="random">Ngẫu nhiên</option><option value="seq">Lần lượt</option></select></label>
+    <label id="listenOpt">Câu hỏi<select id="listen"><option value="0">Hiện tiếng Việt</option><option value="1">Ẩn, chỉ nghe</option></select></label>
     <label id="voiceOpt">Tự đọc câu<select id="voice"><option value="1">Bật</option><option value="0">Tắt</option></select></label>
     <label id="frontOpt">Mặt trước<select id="front"><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option></select></label>
     <label>Bộ màu<select id="theme"></select></label>
@@ -52,20 +53,19 @@ setTheme(true);
 
 // ---------- lưu trên trình duyệt ----------
 // Không có mark là chưa học. A1, A2, B1 thêm hai bậc trước 'known' để giữ tiến độ cũ.
-const S={marks:{},tab:'write',group:'todo',size:20,order:'random',front:'vi',voice:true};
+const S={marks:{},tab:'write',group:'todo',size:20,order:'random',front:'vi',voice:true,listen:false};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')for(const k in S)if(typeof o[k]===typeof S[k]&&o[k]!==null)S[k]=o[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const ST={new:'Chưa học',learning:'Chưa thuộc',known:'Đã thuộc'};
 if(GUIDED)Object.assign(ST,{k1:'Thuộc lần 1',k2:'Thuộc lần 2',known:'Thuộc lần 3 · Đã thuộc'});
 const stOf=id=>S.marks[id]||'new';
-const isLearning=s=>s==='learning'||(GUIDED&&(s==='k1'||s==='k2'));
 function nextMark(state){
   if(!GUIDED||state==='known'||state==='k2')return 'known';
   return state==='k1'?'k2':'k1';
 }
 let onMark=null; // work-phrases-sync.js gắn vào để đẩy lên database
 function mark(id,v){S.marks[id]=v;save();paintTop();if(onMark)onMark(id,v)}
-const GROUPS={todo:['Cần học',s=>s!=='known'],new:['Chưa học',s=>s==='new'],learning:[GUIDED?'Đang học':'Chưa thuộc',isLearning],known:['Đã thuộc',s=>s==='known'],all:[`Tất cả ${CARDS.length} câu`,()=>true]};
+const GROUPS={todo:['Cần học',s=>s!=='known'],new:['Chưa học',s=>s==='new'],learning:['Chưa thuộc',s=>s==='learning'],...(GUIDED&&{k1:[ST.k1,s=>s==='k1'],k2:[ST.k2,s=>s==='k2']}),known:[ST.known,s=>s==='known'],all:[`Tất cả ${CARDS.length} câu`,()=>true]};
 if(!GROUPS[S.group])S.group='todo';
 S.tab='flash'; // mỗi lần mở bài luôn vào Flashcard
 
@@ -238,11 +238,12 @@ function setMark(v){
 
 // ---------- giao diện ----------
 function paintTop(){
-  const n=CARDS.length,k=CARDS.filter(c=>stOf(c.id)==='known').length,l=CARDS.filter(c=>isLearning(stOf(c.id))).length;
-  $('progText').innerHTML=`<b>${n} câu</b> · ${k} đã thuộc · ${l} ${GUIDED?'đang học':'chưa thuộc'} · ${n-k-l} chưa học`;
+  const n=CARDS.length,count=s=>CARDS.filter(c=>stOf(c.id)===s).length,k=count('known');
+  const levels=GUIDED?`Thuộc lần 1: ${count('k1')} · lần 2: ${count('k2')} · lần 3 (đã thuộc): ${k}`:`${k} đã thuộc`;
+  $('progText').innerHTML=`<b>${n} câu</b> · ${levels} · ${count('learning')} chưa thuộc · ${count('new')} chưa học`;
   const p=Math.floor(k*100/n);$('ring').style.setProperty('--a',p+'%');$('pct').textContent=p+'%';
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
-  $('roundOpts').hidden=S.tab==='list';document.body.classList.toggle('list-tab',S.tab==='list');$('voiceOpt').hidden=S.tab!=='write'||!canSpeak;$('frontOpt').hidden=S.tab!=='flash';$('listOpts').hidden=S.tab!=='list';
+  $('roundOpts').hidden=S.tab==='list';document.body.classList.toggle('list-tab',S.tab==='list');document.body.classList.toggle('write-tab',S.tab==='write');$('listenOpt').hidden=S.tab!=='write'||!canSpeak;$('voiceOpt').hidden=S.tab!=='write'||!canSpeak;$('frontOpt').hidden=S.tab!=='flash';$('listOpts').hidden=S.tab!=='list';
 }
 const badge=id=>`<span class="st ${stOf(id)}">${ST[stOf(id)]}</span>`;
 const meta=c=>`<div class="meta"><span><span class="ti" aria-hidden="true">${themeIcon()}</span>Câu ${pos+1}/${Q.length}</span>${badge(c.id)}</div>`;
@@ -323,6 +324,22 @@ if(GUIDED){
   window.addEventListener('resize',closeSyntaxNote);
 }
 
+// Chế độ chỉ nghe: ẩn câu tiếng Việt, tự đọc câu tiếng Anh một lần khi sang câu mới.
+// Chỉ sửa đúng phần câu hỏi, không dựng lại thẻ, để không mất chữ đang gõ.
+const isListening=()=>S.listen&&canSpeak;
+function paintQuestion(){
+  const c=cur(),vi=$('wTop').querySelector('.vi'),row=$('wBot').querySelector('.peek'),on=isListening();
+  if(vi){
+    const hide=on&&!hints.show&&(phase==='ask'||isGuidedWrite());
+    vi.textContent=hide?'🎧 Nghe và viết lại câu':c.vi;
+  }
+  if(row){
+    row.hidden=!on;
+    row.querySelector('[data-act="show"]').textContent=hints.show?'Ẩn câu hỏi':'Hiện câu hỏi';
+  }
+  if(on&&phase==='ask'&&!hints.played){hints.played=true;speak(c.en)}
+}
+
 // Ô nhập được giữ nguyên qua các bước, để Enter liên tục được và bàn phím điện thoại không đóng mở
 function renderWrite(){
   const c=cur();
@@ -338,11 +355,11 @@ function renderWrite(){
   tip(guided&&hints.restart?restartTip:'');
   if(phase==='ask'){
     if(hints.mask||hints.ipa)h+=`<div class="hint">${hints.mask?`<span class="mask">${esc(mask(c.en))}</span>`:''}${hints.ipa?`<span class="ipa">${esc(c.ipa)}</span>`:''}</div>`;
-    b=`<div class="row acts"><button data-act="mask">Gợi ý</button><button data-act="ipa">IPA</button>${canSpeak?sayBtn:''}<button data-act="giveup">Không nhớ</button></div>`;
+    b=`<div class="row acts"><button data-act="mask">Gợi ý</button><button data-act="ipa">IPA</button>${canSpeak?sayBtn:''}<button data-act="giveup">Không nhớ</button><span class="peek"><button data-act="show"></button></span></div>`;
     a.value=typed;
   }else if(fixing){
     h+=guidedCorrection(hints.target);
-    b='';
+    b=`<div class="row acts peek">${sayBtn}<button data-act="show"></button></div>`; // chỉ hiện ở chế độ chỉ nghe
     a.value=typed;
   }else if(guided){
     const t=result.c,analysis=sentenceAnalysis(t),canReset=stOf(c.id)!=='learning';
@@ -361,7 +378,7 @@ function renderWrite(){
     b=`<div class="row acts">${canSpeak?sayBtn:''}${phase==='fix'?(typed?'<button data-act="accept">Tính là đúng</button>':''):`<button data-act="${k?'learning':'known'}">${k?'Vẫn chưa thuộc':'Đã thuộc'}</button>`}</div>${why(t)}`;
     a.value='';
   }
-  $('wTop').innerHTML=h;$('wBot').innerHTML=b;
+  $('wTop').innerHTML=h;$('wBot').innerHTML=b;paintQuestion();
   if(guided&&$('wTop').querySelector('.a1-line'))bindSyntaxNotes();
   if(guided&&phase==='done')return $('wBot').querySelector('[data-act="next"]').focus({preventScroll:true});
   const [label,go]=phase==='ask'?['Viết câu tiếng Anh','Kiểm tra']:phase==='fix'?['Gõ lại câu đúng',fixing?'Kiểm tra':'Tiếp']:['Enter để qua câu','Tiếp'];
@@ -411,7 +428,8 @@ const ACT={
   accept:acceptMine,
   mask(){typed=$('ans').value;hints.used=true;hints.mask=!hints.mask;render()},
   ipa(){typed=$('ans').value;hints.used=true;hints.ipa=!hints.ipa;render()},
-  say(){const c=S.tab==='write'&&result&&result.c||cur();speak(c.en);if(phase==='ask')hints.used=true;const a=$('ans');if(a&&!COARSE)a.focus()},
+  say(){const c=S.tab==='write'&&result&&result.c||cur();speak(c.en);if(phase==='ask'&&!(S.tab==='write'&&isListening()))hints.used=true;const a=$('ans');if(a&&!COARSE)a.focus()},
+  show(){hints.show=!hints.show;paintQuestion()},
   learning:()=>setMark('learning'),known:()=>setMark('known'),
   flip(){flipped=!flipped;render();const f=document.querySelector('.flash');if(f)f.focus({preventScroll:true})},
   retry(){setTheme(true);startRound(shuffle(Object.keys(score).map(Number).filter(i=>!score[i])))},
@@ -459,7 +477,7 @@ document.addEventListener('keydown',e=>{
 });
 const opt=k=>`<option value="${k}">${GROUPS[k][0]}</option>`;
 $('group').innerHTML=Object.keys(GROUPS).map(opt).join('');
-$('listGroup').innerHTML=['all','new','learning','known'].map(opt).join('');
+$('listGroup').innerHTML=['all','new','learning',...(GUIDED?['k1','k2']:[]),'known'].map(opt).join('');
 $('group').value=S.group;$('size').value=S.size;$('order').value=S.order;
 if($('size').selectedIndex<0)$('size').value=S.size=20;
 if($('order').selectedIndex<0)$('order').value=S.order='random';
@@ -470,6 +488,8 @@ $('group').onchange=e=>{S.group=e.target.value;changeRoundOptions()};
 $('size').onchange=e=>{S.size=+e.target.value;changeRoundOptions()};
 $('order').onchange=e=>{S.order=e.target.value;changeRoundOptions()};
 $('voice').value=S.voice?'1':'0';$('front').value=S.front==='en'?'en':'vi';
+$('listen').value=S.listen?'1':'0';
+$('listen').onchange=e=>{S.listen=e.target.value==='1';save();if($('ans')&&pos<Q.length)paintQuestion()};
 $('voice').onchange=e=>{S.voice=e.target.value==='1';save()};
 $('front').onchange=e=>{S.front=e.target.value;save();flipped=false;render()};
 $('search').oninput=$('listGroup').onchange=()=>renderList();
