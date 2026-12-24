@@ -87,7 +87,8 @@ function typo(a,b){ // lỗi gõ 1 chữ trong từ dài; không bỏ qua đuôi
 }
 function gradeOne(ans,en){
   const a=words(ans),b=words(en);
-  if(a.join('')===b.join(''))return 'ok';
+  const separator=isA1Write()?' ':''; // không nhận "Igotowork" thay cho bốn từ
+  if(a.join(separator)===b.join(separator))return 'ok';
   const x=noArt(a),y=noArt(b);
   if(x.length!==y.length)return 'bad';
   const diff=x.filter((w,i)=>w!==y[i]&&!typo(w,y[i])).length,typos=x.filter((w,i)=>w!==y[i]).length;
@@ -126,36 +127,102 @@ function startRound(ids){
   Q=ids;pos=0;score={};resetCard();render();
 }
 function resetCard(){phase='ask';hints={};typed='';result=null;flipped=false;warnVi=false;lastFix='';shownAt=Date.now()}
-function next(){pos++;resetCard();render()}
+function next(){
+  if(isA1Write()&&phase!=='done')return;
+  if(isA1Write()&&hints.restart)return startRound();
+  pos++;resetCard();render()
+}
 function prev(){if(pos){pos--;resetCard();render()}}
 const cur=()=>byId(Q[pos]);
+const isA1Write=()=>LEVEL==='a1'&&S.tab==='write';
 
-// Enter lúc nào cũng đi tiếp: chấm → câu sau. Ô trống = không nhớ; ở bước gõ lại thì ô trống = bỏ qua.
+// Flashcard dùng hàng đợi riêng khi tạm rời một câu Viết A1 đang sửa.
+let pausedA1=null;
+function changeTab(tab){
+  if(tab===S.tab)return;
+  if(isA1Write()&&phase==='fix'){
+    pausedA1={Q,pos,score,hints,typed,result,warnVi,draft:$('ans').value};
+  }
+  S.tab=tab;save();
+  if(isA1Write()&&pausedA1){
+    ({Q,pos,score,hints,typed,result,warnVi}=pausedA1);
+    phase='fix';flipped=false;
+    render();
+    $('ans').value=pausedA1.draft;
+    pausedA1=null;
+  }else if(tab==='list'){
+    render();$('main').scrollTop=0;
+  }else startRound();
+}
+const restartTip='Tùy chọn mới sẽ áp dụng khi bạn sửa đúng và nhấn Tiếp.';
+function changeRoundOptions(){
+  save();
+  if(isA1Write()&&phase==='fix'){
+    hints.restart=true;
+    tip(restartTip);
+    return;
+  }
+  if(LEVEL==='a1'&&pausedA1)pausedA1.hints.restart=true;
+  startRound();
+}
+
+// Chỉ giữ bộ thẻ và các vị trí đã mở khi vẫn sửa cùng một biến thể.
+function helpA1(c){
+  hints.used=true;
+  const tokens=c.en.split(/\s+/);
+  if(hints.target!==c){
+    const firstAttempt=!hints.target;
+    hints.target=c;
+    hints.bank=shuffle(tokens.slice());
+    if(hints.bank.join(' ')===c.en)hints.bank.push(hints.bank.shift());
+    hints.revealed=new Set();
+    hints.extra=false;
+    if(firstAttempt)return;
+  }
+  // So khớp sau khi chuẩn hoá nhưng vẫn đếm "I'm" là một thẻ.
+  const answer=words(typed),target=words(c.en);
+  const first=target.findIndex((w,i)=>answer[i]!==w);
+  hints.extra=first<0&&answer.length>target.length;
+  if(hints.extra)return;
+  let count=0;
+  const index=tokens.findIndex(token=>{count+=words(token).length;return count>first});
+  const next=tokens.findIndex((_,i)=>i>=index&&!hints.revealed.has(i));
+  if(next>=0)hints.revealed.add(next);
+}
+
 function check(){
   if(phase==='done')return next();
   const c=cur(),v=$('ans').value,blank=!words(v).length;
-  if(phase==='fix'){
+  if(phase==='fix'&&!isA1Write()){
     if(blank||v===lastFix||grade(v,c).r!=='bad')return next();
     lastFix=v;tip('Chưa khớp câu mẫu. Sửa lại, hoặc Enter lần nữa để qua câu.');return;
   }
+  if(blank&&phase==='fix'){tip('Hãy viết đủ câu bằng các từ gợi ý.');return}
   if(blank){if(Date.now()-shownAt>500)ACT.giveup();return} // chặn lỡ tay bấm đúp Enter
   typed=v;const g=grade(v,c);
   // bộ gõ tiếng Việt đang bật: báo lại, không tính là sai
   if(g.r==='bad'&&!warnVi&&/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i.test(v)){warnVi=true;tip('Có vẻ bộ gõ tiếng Việt đang bật. Tắt đi rồi sửa lại câu nhé.');$('ans').focus();return}
-  result=g;finish(g.r!=='bad');
+  result=g;finish(isA1Write()?g.r==='ok':g.r!=='bad');
 }
 function finish(ok){
   const c=cur();
-  if(!(c.id in score))score[c.id]=ok;
+  const strict=isA1Write();
+  if(strict&&!ok)helpA1(result?.c||c);
+  if(!(c.id in score))score[c.id]=ok&&(!strict||!hints.used);
   // đúng → Đã thuộc, sai → Chưa thuộc; đúng nhờ gợi ý thì vẫn là Chưa thuộc
-  mark(c.id,ok&&!hints.used?'known':'learning');
+  const known=ok&&!hints.used&&(!strict||score[c.id]);
+  if(!strict||phase!=='fix'||stOf(c.id)!=='learning')mark(c.id,known?'known':'learning');
   phase=ok?'done':'fix';
   if(!ok&&!Q.slice(pos+1).includes(c.id))Q.splice(Math.min(pos+4,Q.length),0,c.id); // câu sai quay lại sau vài câu
-  if(S.voice)speak((result&&result.c||c).en);
+  if(S.voice&&(!strict||ok))speak((result&&result.c||c).en);
   render();
 }
-function acceptMine(){const c=cur();score[c.id]=true;const i=Q.indexOf(c.id,pos+1);if(i>0)Q.splice(i,1);mark(c.id,'known');next()}
+function acceptMine(){
+  if(isA1Write())return;
+  const c=cur();score[c.id]=true;const i=Q.indexOf(c.id,pos+1);if(i>0)Q.splice(i,1);mark(c.id,'known');next()
+}
 function setMark(v){
+  if(isA1Write()&&(phase!=='done'||v==='known'&&(hints.used||!score[Q[pos]])))return;
   const id=Q[pos];mark(id,v);
   if(v==='known')Q=Q.filter((x,i)=>i<=pos||x!==id);
   next();
@@ -183,17 +250,100 @@ function render(){
   $('main').scrollTop=0;
 }
 function tip(t){$('tip').textContent=t;$('tip').hidden=!t}
+
+function correctionA1(c){
+  const tokens=c.en.split(/\s+/);
+  const bank=hints.bank.map(w=>`<span lang="en">${esc(w)}</span>`).join('');
+  const slots=hints.revealed.size?tokens.map((w,i)=>hints.revealed.has(i)?w:'___').join(' '):'';
+  const message=!typed?'Dùng các từ gợi ý để viết câu.':result.r==='near'?'Gần đúng, hãy sửa lại.':'Chưa đúng, hãy thử lại.';
+  return `<div class="fb bad a1-fix" role="status"><strong>${esc(message)}</strong>
+    ${typed?`<p class="you" lang="en">${compare(typed,c.en).you}</p>`:''}
+    <div class="a1-bank" aria-label="Từ gợi ý">${bank}</div>
+    ${slots?`<p class="a1-slots" lang="en">${esc(slots)}</p>`:''}
+    ${hints.extra?'<p>Hãy bỏ phần thừa ở cuối câu.</p>':''}</div>`;
+}
+
+const A1_ROLES={S:'Chủ ngữ',V:'Động từ',O:'Tân ngữ',C:'Bổ ngữ',A:'Trạng ngữ',X:'Khác'};
+const A1_POS={n:'Danh',v:'Động',aux:'Trợ động',adj:'Tính',adv:'Trạng',det:'Hạn định',pron:'Đại',prep:'Giới',conj:'Liên',int:'Thán',part:'Tiểu từ'};
+function syntaxA1(card){
+  const parts=window.WORK_SYNTAX?.[card.id]?.parts;
+  if(!parts?.length)return '';
+  const blocks=parts.map(({role,note,words},i)=>{
+    const id='a1-note-'+i,title=A1_ROLES[role]||A1_ROLES.X;
+    const tokens=words.map(({w,pos,ipa})=>`<span class="a1-token" data-pos="${esc(pos)}">
+      <small>${esc(ipa)}</small><b lang="en">${esc(w)}</b><span>${esc(A1_POS[pos]||pos)}</span>
+    </span>`).join('');
+    return `<div class="a1-part" data-role="${esc(role)}">
+      <button type="button" aria-describedby="${esc(id)}">${tokens}</button>
+      <div id="${esc(id)}" class="a1-note" role="tooltip" hidden><div><strong>${esc(title)}</strong>${esc(note)}</div></div>
+    </div>`;
+  }).join('');
+  return `<section class="a1-analysis" aria-label="Phân tích câu">
+    <div class="a1-line">${blocks}</div><p>${esc(card.vi)}</p>
+  </section>`;
+}
+
+function closeA1Note(){
+  const note=document.querySelector('.a1-note:not([hidden])');
+  if(note)note.hidden=true;
+}
+function bindA1Notes(){
+  const line=document.querySelector('.a1-line');
+  for(const part of line.children){
+    const button=part.querySelector('button'),note=part.querySelector('.a1-note');
+    function open(){
+      closeA1Note();
+      note.hidden=false;
+      const center=button.offsetLeft+button.offsetWidth/2;
+      const left=Math.max(0,Math.min(center-note.offsetWidth/2,line.clientWidth-note.offsetWidth));
+      note.style.left=left+'px';
+      note.style.setProperty('--pointer',center-left+'px');
+      const above=button.getBoundingClientRect().top-$('main').getBoundingClientRect().top>=note.offsetHeight;
+      note.classList.toggle('below',!above);
+      note.style.top=(button.offsetTop+(above?-note.offsetHeight:button.offsetHeight))+'px';
+    }
+    part.onpointerenter=e=>{if(e.pointerType==='mouse')open()};
+    part.onpointerleave=e=>{if(e.pointerType==='mouse'&&document.activeElement!==button)note.hidden=true};
+    button.onfocus=button.onclick=open;
+    button.onblur=()=>{note.hidden=true};
+  }
+}
+if(LEVEL==='a1'){
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeA1Note()});
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.a1-part'))closeA1Note()});
+  window.addEventListener('resize',closeA1Note);
+}
+
 // Ô nhập được giữ nguyên qua các bước, để Enter liên tục được và bàn phím điện thoại không đóng mở
 function renderWrite(){
   const c=cur();
   if(!$('ans'))$('view').innerHTML=`<div class="card"><div id="wTop"></div><div class="form"><input class="ans" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="main" data-act="check" id="go"></button></div><p class="small" id="tip" role="status" style="margin-top:6px" hidden></p><div id="wBot"></div><p class="small keys">Enter: kiểm tra, Enter lần nữa: câu tiếp. Đúng tự vào Đã thuộc, sai tự vào Chưa thuộc.</p></div>`;
   const a=$('ans'),had=document.activeElement===a;
+  const a1=isA1Write(),fixing=a1&&phase==='fix';
+  if(a1){
+    const done=phase==='done';
+    $('view').querySelector('.form').hidden=done;
+    $('view').querySelector('.keys').textContent=done?'Nhấn Enter để đổi câu':'Enter để kiểm tra. Khi đã đúng, nhấn Enter lần nữa để tiếp tục. Chỉ thuộc khi đúng ngay và không dùng gợi ý.';
+  }
   let h=`${meta(c)}<p class="vi">${esc(c.vi)}</p>`,b;
-  tip('');
+  tip(a1&&hints.restart?restartTip:'');
   if(phase==='ask'){
     if(hints.mask||hints.ipa)h+=`<div class="hint">${hints.mask?`<span class="mask">${esc(mask(c.en))}</span>`:''}${hints.ipa?`<span class="ipa">${esc(c.ipa)}</span>`:''}</div>`;
     b=`<div class="row acts"><button data-act="mask">Gợi ý</button><button data-act="ipa">IPA</button>${canSpeak?sayBtn:''}<button data-act="giveup">Không nhớ</button></div>`;
     a.value=typed;
+  }else if(fixing){
+    h+=correctionA1(hints.target);
+    b='';
+    a.value=typed;
+  }else if(a1){
+    const t=result.c,analysis=syntaxA1(t),known=stOf(c.id)==='known';
+    if(analysis)h=meta(c);
+    const fallback=analysis?'':`<p class="en" lang="en">${esc(t.en)}</p><p class="ipa">${esc(t.ipa)}</p>`;
+    const other=t!==c?`<p class="small">Cách nói khác cùng nghĩa: <b lang="en">${esc(c.en)}</b> <span class="ipa">${esc(c.ipa)}</span></p>`:'';
+    if(fallback||other)h+=`<div class="fb ok" role="status">${fallback}${other}</div>`;
+    h+=analysis;
+    b=`<div class="row acts">${canSpeak?sayBtn:''}${known?'<button data-act="learning">Vẫn chưa thuộc</button>':''}<button class="main" data-act="next">Tiếp</button></div>${why(t)}`;
+    a.value='';
   }else{
     const t=result&&result.c||c,r=result?result.r:'bad',d=compare(typed,t.en);
     const head=r==='ok'?'Đúng rồi':r==='near'?'Gần đúng, chú ý chỗ gạch chân':typed?'Chưa đúng':'Câu mẫu';
@@ -203,10 +353,12 @@ function renderWrite(){
     a.value='';
   }
   $('wTop').innerHTML=h;$('wBot').innerHTML=b;
-  const [label,go]=phase==='ask'?['Viết câu tiếng Anh','Kiểm tra']:phase==='fix'?['Gõ lại câu đúng','Tiếp']:['Enter để qua câu','Tiếp'];
-  a.placeholder=label;a.setAttribute('aria-label',label);a.enterKeyHint=phase==='ask'?'done':'next';$('go').textContent=go;
+  if(a1&&$('wTop').querySelector('.a1-line'))bindA1Notes();
+  if(a1&&phase==='done')return $('wBot').querySelector('[data-act="next"]').focus({preventScroll:true});
+  const [label,go]=phase==='ask'?['Viết câu tiếng Anh','Kiểm tra']:phase==='fix'?['Gõ lại câu đúng',fixing?'Kiểm tra':'Tiếp']:['Enter để qua câu','Tiếp'];
+  a.placeholder=label;a.setAttribute('aria-label',label);a.enterKeyHint=phase==='ask'||fixing?'done':'next';$('go').textContent=go;
   // điện thoại: chỉ tự mở bàn phím khi sang câu mới, không che mất đáp án
-  if(had||!COARSE||phase==='ask')a.focus({preventScroll:true});
+  if(had||!COARSE||phase==='ask'||fixing)a.focus({preventScroll:true});
 }
 function renderFlash(){
   const c=cur(),en=`<b lang="en">${esc(c.en)}</b><span class="ipa">${esc(c.ipa)}</span>`,vi=`<b>${esc(c.vi)}</b>`;
@@ -226,11 +378,22 @@ function renderEnd(){
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 const svg=p=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const tgHtml=id=>svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')+`<span>${stOf(id)==='known'?'Đã thuộc':'Đánh dấu thuộc'}</span>`;
-const listBadge=id=>stOf(id)==='new'?'':badge(id);
+const isPausedA1=id=>LEVEL==='a1'&&pausedA1!==null&&id===pausedA1.Q[pausedA1.pos];
+function listToggle(c){
+  if(isPausedA1(c.id)){
+    const lock=svg('<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>');
+    return `<button class="tg" data-tg="${c.id}" aria-disabled="true" aria-label="Chờ sửa ở tab Viết: ${esc(c.en)}">${lock}<span>Chờ sửa</span></button>`;
+  }
+  return `<button class="tg" aria-label="Đã thuộc: ${esc(c.en)}" data-tg="${c.id}" aria-pressed="${stOf(c.id)==='known'}">${tgHtml(c.id)}</button>`;
+}
+function listBadge(id){
+  const label=stOf(id)==='new'?'':badge(id);
+  return isPausedA1(id)?label+' <span id="pausedTip" role="status"></span>':label;
+}
 function renderList(){
   const q=fold($('search').value.trim()),f=GROUPS[$('listGroup').value][1];
   const list=CARDS.filter(c=>f(stOf(c.id))&&(!q||fold(c.en+' '+c.vi).includes(q)));
-  $('view').innerHTML=`<p class="small" style="margin-bottom:8px">${list.length} câu</p>`+(list.length?`<div class="card" style="padding-block:4px">${list.map(c=>`<div class="item"><span class="n">${c.id}</span><div><b lang="en">${esc(c.en)}</b><div class="ipa">${esc(c.ipa)}</div><div class="v">${esc(c.vi)} <span data-st="${c.id}">${listBadge(c.id)}</span></div><details data-why="${c.id}"><summary>Cụm từ và giải thích</summary></details></div><div class="act">${canSpeak?`<button data-say="${c.id}" aria-label="Nghe: ${esc(c.en)}">${svg('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')}</button>`:''}<button class="tg" aria-label="Đã thuộc: ${esc(c.en)}" data-tg="${c.id}" aria-pressed="${stOf(c.id)==='known'}">${tgHtml(c.id)}</button></div></div>`).join('')}</div>`:'<div class="card">Không tìm thấy câu nào.</div>');
+  $('view').innerHTML=`<p class="small" style="margin-bottom:8px">${list.length} câu</p>`+(list.length?`<div class="card" style="padding-block:4px">${list.map(c=>`<div class="item"><span class="n">${c.id}</span><div><b lang="en">${esc(c.en)}</b><div class="ipa">${esc(c.ipa)}</div><div class="v">${esc(c.vi)} <span data-st="${c.id}">${listBadge(c.id)}</span></div><details data-why="${c.id}"><summary>Cụm từ và giải thích</summary></details></div><div class="act">${canSpeak?`<button data-say="${c.id}" aria-label="Nghe: ${esc(c.en)}">${svg('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')}</button>`:''}${listToggle(c)}</div></div>`).join('')}</div>`:'<div class="card">Không tìm thấy câu nào.</div>');
 }
 
 const ACT={
@@ -243,7 +406,7 @@ const ACT={
   learning:()=>setMark('learning'),known:()=>setMark('known'),
   flip(){flipped=!flipped;render();const f=document.querySelector('.flash');if(f)f.focus({preventScroll:true})},
   retry(){setTheme(true);startRound(shuffle(Object.keys(score).map(Number).filter(i=>!score[i])))},
-  all(){S.group='all';$('group').value='all';save();startRound()},
+  all(){S.group='all';$('group').value='all';changeRoundOptions()},
 };
 // bấm nút không làm mất con trỏ ở ô nhập
 $('view').addEventListener('mousedown',e=>{if($('ans')&&e.target.closest('button'))e.preventDefault()});
@@ -252,14 +415,33 @@ $('gear').onclick=()=>{const o=$('roundOpts').classList.toggle('open');$('gear')
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.act)ACT[d.act]();
-  else if(d.tab){if(d.tab!==S.tab){S.tab=d.tab;save();if(S.tab==='list'){render();$('main').scrollTop=0}else startRound()}}
+  else if(d.tab)changeTab(d.tab);
   else if(d.say)speak(byId(+d.say).en);
-  else if(d.tg){const id=+d.tg;mark(id,stOf(id)==='known'?'learning':'known');b.setAttribute('aria-pressed',stOf(id)==='known');b.innerHTML=tgHtml(id);document.querySelector(`[data-st="${id}"]`).innerHTML=listBadge(id)}
+  else if(d.tg){
+    const id=+d.tg;
+    if(isPausedA1(id)){
+      $('pausedTip').textContent='Câu này đang chờ sửa ở tab Viết.';
+      return;
+    }
+    mark(id,stOf(id)==='known'?'learning':'known');
+    b.setAttribute('aria-pressed',stOf(id)==='known');
+    b.innerHTML=tgHtml(id);
+    document.querySelector(`[data-st="${id}"]`).innerHTML=listBadge(id);
+  }
 });
 // danh sách: chỉ dựng phần giải thích khi mở ra
 $('view').addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.dataset.why&&!d.querySelector('.why'))d.insertAdjacentHTML('beforeend',why(byId(+d.dataset.why)))},true);
 document.addEventListener('keydown',e=>{
   if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(isA1Write()&&phase==='done'){
+    const onNext=e.target.dataset.act==='next';
+    if(e.key==='Enter'){
+      if(e.repeat&&onNext)e.preventDefault();
+      if(!e.repeat&&!e.target.closest('button,select')){e.preventDefault();next()}
+      return;
+    }
+    if(onNext&&(e.key==='1'||e.key==='2')){e.preventDefault();setMark(e.key==='2'?'known':'learning');return}
+  }
   if(e.target.id==='ans'){if(e.key==='Enter'){e.preventDefault();if(!e.repeat)check()}else if(phase==='done'&&(e.key==='1'||e.key==='2')){e.preventDefault();setMark(e.key==='2'?'known':'learning')}return}
   if(S.tab==='list'||/^(INPUT|SELECT)$/.test(e.target.tagName)||pos>=Q.length)return;
   if(S.tab!=='flash')return;
@@ -275,9 +457,9 @@ if($('order').selectedIndex<0)$('order').value=S.order='random';
 $('theme').innerHTML='<option value="0">Ngẫu nhiên mỗi lượt</option>'+THEMES.map(([i,n],k)=>`<option value="${k+1}">${i} ${n}</option>`).join('');
 $('theme').value=T.pick;
 $('theme').onchange=e=>{T.pick=+e.target.value;setTheme();document.querySelectorAll('.ti').forEach(x=>x.textContent=themeIcon())};
-$('group').onchange=e=>{S.group=e.target.value;save();startRound()};
-$('size').onchange=e=>{S.size=+e.target.value;save();startRound()};
-$('order').onchange=e=>{S.order=e.target.value;save();startRound()};
+$('group').onchange=e=>{S.group=e.target.value;changeRoundOptions()};
+$('size').onchange=e=>{S.size=+e.target.value;changeRoundOptions()};
+$('order').onchange=e=>{S.order=e.target.value;changeRoundOptions()};
 $('voice').value=S.voice?'1':'0';$('front').value=S.front==='en'?'en':'vi';
 $('voice').onchange=e=>{S.voice=e.target.value==='1';save()};
 $('front').onchange=e=>{S.front=e.target.value;save();flipped=false;render()};
